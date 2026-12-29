@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ataques físicos · Cajeros automáticos · Cajeros automáticos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="El cajero automático de punta a punta, contado para cualquier área: el *hardware*, los depósitos y el reciclaje de billetes, CEN/XFS y el *software* del cajero, el retiro paso a paso, la red de cajeros, el monitoreo del parque, el abastecimiento de efectivo y los ataques físicos y lógicos, del *skimming* al *jackpotting*.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="ataques-fisicos">
+<header class="topbar"><a class="brand" href="index.html">Cajeros <b>automáticos</b></a><span class="eyebrow">Curso visual e interactivo · Banca y finanzas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 10 DE 12</span><h1>Ataques físicos: <i>skimming</i>, atrapadores y explosivos</h1><p class="lede">Miércoles, 06:52, con la persiana a medio subir. Un hombre pega algo sobre la ranura del 147 y algo más en el marco de la pantalla. A las 06:53 el cajero ya no acepta tarjetas.</p><p class="descargas"><a href="10-ataques-fisicos.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Miércoles 14 de julio de 2027, 06:52. El vestíbulo del <b>Centro Comercial Los Apamates</b> abre a medias para la limpieza y el <code>BEJ00147</code> todavía no atiende (abre a las 07:00). Un hombre se acerca al cajero, pega una <b>boquilla falsa</b> con un lector de banda sobre la ranura de la tarjeta y una <b>microcámara</b> en el marco de la pantalla. A las <b>06:53</b> el detector antiskimming (<i>anti-skimming</i>, contra los copiadores de tarjetas) del lector marca «cuerpo extraño»: el cajero se pone <b>fuera de servicio para tarjetas</b> y avisa al centro de monitoreo.</p><p><b>Yolimar Bracho</b>, operadora del turno de noche, mira la imagen de la cámara de la ranura, ve la pieza añadida y a las <b>06:58</b> llama a la seguridad del centro comercial. El hombre se va. La policía retira el aparato a las <b>07:20</b> y el 147 abre a las <b>08:05</b>, una hora tarde. <b>Ninguna tarjeta fue copiada</b>: el cajero no aceptó ninguna con el cuerpo extraño puesto. Este capítulo mira quién ataca el cajero por fuera, cómo y qué lo frena. Los ataques por dentro de la computadora son el <a href="11-ataques-logicos.html">capítulo 11</a>.</p></div><figure class="fig fig-mapa" id="10-diagrama-1"><div class="lienzo"><svg viewBox="0 0 600 420" role="img" aria-label="Frente de un cajero dividido en zonas de ataque. En la ranura de la tarjeta, lector falso y lámina para el chip; sobre la pantalla o en el marco, la cámara oculta; sobre el teclado, el teclado superpuesto; en la boca de los billetes, el atrapador; en la bóveda, el arranque, el corte y los explosivos.">
+<defs><marker id="ca10-1-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="ca10-1-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="ca10-1-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="ca10-1-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="ca10-1-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="ca10-1-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="ca10-1-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="200" y="20" width="200" height="380" rx="12" class="caja"/>
+<rect x="225" y="40" width="150" height="80" rx="8" class="d-sis"/>
+<text x="300.0" y="76.5" text-anchor="middle" class="t t-b" style="font-size:12.0px">Pantalla</text>
+<text x="300.0" y="91.5" text-anchor="middle" class="t" style="font-size:11.0px">marco y cámara</text>
+<rect x="225" y="135" width="70" height="32" rx="8" class="c-apl"/>
+<text x="260.0" y="155.0" text-anchor="middle" class="t t-b" style="font-size:12.0px">Ranura</text>
+<rect x="305" y="135" width="70" height="32" rx="8" class="caja"/>
+<text x="340.0" y="155.0" text-anchor="middle" class="t t-b" style="font-size:12.0px">Recibo</text>
+<rect x="225" y="180" width="150" height="44" rx="8" class="c-tra"/>
+<text x="300.0" y="206.0" text-anchor="middle" class="t t-b" style="font-size:12.0px">Teclado (EPP)</text>
+<rect x="225" y="238" width="150" height="32" rx="8" class="c-enl"/>
+<text x="300.0" y="258.0" text-anchor="middle" class="t t-b" style="font-size:12.0px">Boca de billetes</text>
+<rect x="215" y="290" width="170" height="95" rx="8" class="c-fis"/>
+<text x="300.0" y="334.0" text-anchor="middle" class="t t-b" style="font-size:12.0px">Bóveda</text>
+<text x="300.0" y="349.0" text-anchor="middle" class="t" style="font-size:11.0px">dispensador y casetes</text>
+<rect x="10" y="30" width="160" height="56" rx="8" class="c-red"/>
+<text x="90.0" y="54.5" text-anchor="middle" class="t t-b" style="font-size:12.0px">Cámara oculta</text>
+<text x="90.0" y="69.5" text-anchor="middle" class="t" style="font-size:11.0px">mira el PIN</text>
+<rect x="10" y="120" width="160" height="62" rx="8" class="c-red"/>
+<text x="90.0" y="140.0" text-anchor="middle" class="t t-b" style="font-size:12.0px">Skimming</text>
+<text x="90.0" y="155.0" text-anchor="middle" class="t" style="font-size:11.0px">copia la banda;</text>
+<text x="90.0" y="170.0" text-anchor="middle" class="t" style="font-size:11.0px">shimming: oye el chip</text>
+<rect x="430" y="170" width="160" height="62" rx="8" class="c-red"/>
+<text x="510.0" y="197.5" text-anchor="middle" class="t t-b" style="font-size:12.0px">Teclado falso</text>
+<text x="510.0" y="212.5" text-anchor="middle" class="t" style="font-size:11.0px">anota las teclas</text>
+<rect x="10" y="230" width="160" height="56" rx="8" class="c-red"/>
+<text x="90.0" y="254.5" text-anchor="middle" class="t t-b" style="font-size:12.0px">Atrapador</text>
+<text x="90.0" y="269.5" text-anchor="middle" class="t" style="font-size:11.0px">retiene los billetes</text>
+<rect x="430" y="300" width="160" height="62" rx="8" class="c-red"/>
+<text x="510.0" y="320.0" text-anchor="middle" class="t t-b" style="font-size:12.0px">Bóveda</text>
+<text x="510.0" y="335.0" text-anchor="middle" class="t" style="font-size:11.0px">arranque, corte</text>
+<text x="510.0" y="350.0" text-anchor="middle" class="t" style="font-size:11.0px">y explosivos</text>
+<path d="M172 60 L223 70" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#ca10-1-w)"/>
+<path d="M172 151 L223 151" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#ca10-1-w)"/>
+<path d="M428 201 L377 202" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#ca10-1-w)"/>
+<path d="M172 258 L223 254" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#ca10-1-w)"/>
+<path d="M428 331 L387 335" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#ca10-1-w)"/>
+</svg></div><figcaption><b>Dónde golpea cada ataque.</b> La parte alta del cajero es lo que toca el cliente y ahí se roban datos y tarjetas; la boca, los billetes del cliente; la parte baja, la bóveda, donde está el efectivo del banco.</figcaption></figure><figure class="fig fig-flujo" id="10-diagrama-5"><div class="lienzo"><svg viewBox="0 0 640 520" role="img" aria-label="Secuencia del miércoles 14 de julio. A las 06:52 un hombre pega una boquilla falsa y una microcámara en el 147; a las 06:53 el detector antiskimming marca cuerpo extraño y el cajero queda fuera de servicio para tarjetas y avisa al monitoreo; Yolimar mira la cámara de la ranura y a las 06:58 llama a la seguridad del centro comercial; el hombre se va; a las 07:20 la policía retira el aparato; el cajero abre a las 08:05.">
+<defs><marker id="ca10-5-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="ca10-5-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="ca10-5-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="ca10-5-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="ca10-5-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="ca10-5-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="ca10-5-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="10.0" y="8" width="120" height="46" rx="8" class="c-red"/>
+<text x="70.0" y="35.0" text-anchor="middle" class="t t-b" style="font-size:12.0px">Hombre</text>
+<rect x="175.0" y="8" width="120" height="46" rx="8" class="c-enl"/>
+<text x="235.0" y="35.0" text-anchor="middle" class="t t-b" style="font-size:12.0px">Cajero 147</text>
+<rect x="340.0" y="8" width="120" height="46" rx="8" class="c-apl"/>
+<text x="400.0" y="27.5" text-anchor="middle" class="t t-b" style="font-size:12.0px">Yolimar</text>
+<text x="400.0" y="42.5" text-anchor="middle" class="t" style="font-size:11.0px">monitoreo</text>
+<rect x="505.0" y="8" width="120" height="46" rx="8" class="c-tra"/>
+<text x="565.0" y="27.5" text-anchor="middle" class="t t-b" style="font-size:12.0px">Seguridad</text>
+<text x="565.0" y="42.5" text-anchor="middle" class="t" style="font-size:11.0px">y policía</text>
+<line x1="70" y1="54" x2="70" y2="434" class="vida"/>
+<line x1="235" y1="54" x2="235" y2="434" class="vida"/>
+<line x1="400" y1="54" x2="400" y2="434" class="vida"/>
+<line x1="565" y1="54" x2="565" y2="434" class="vida"/>
+<text x="152.5" y="76" text-anchor="middle" class="t" style="font-size:11px">① 06:52 boquilla falsa y cámara</text>
+<path d="M74 82 L231 82" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#ca10-5-w)"/>
+<rect x="100.0" y="112" width="270" height="44" rx="8" class="c-enl"/>
+<text x="235.0" y="130.5" text-anchor="middle" class="t t-b" style="font-size:11.5px">06:53 el detector marca «cuerpo extraño»:</text>
+<text x="235.0" y="145.5" text-anchor="middle" class="t" style="font-size:10.5px">sin tarjetas hasta que se revise</text>
+<text x="317.5" y="182" text-anchor="middle" class="t" style="font-size:11px">② 06:53 alerta</text>
+<path d="M239 188 L396 188" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#ca10-5-enl)"/>
+<text x="317.5" y="224" text-anchor="middle" class="t" style="font-size:11px">③ mira la cámara de la ranura</text>
+<path d="M396 230 L239 230" style="fill:none;stroke:var(--c-apl);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca10-5-apl)"/>
+<text x="482.5" y="266" text-anchor="middle" class="t" style="font-size:11px">④ 06:58 llama</text>
+<path d="M404 272 L561 272" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#ca10-5-apl)"/>
+<rect x="17.5" y="302" width="270" height="28" rx="8" class="c-enl"/>
+<text x="152.5" y="320.0" text-anchor="middle" class="t t-b" style="font-size:11.5px">El hombre se va al ver movimiento</text>
+<text x="400.0" y="356" text-anchor="middle" class="t" style="font-size:11px">⑤ 07:20 retiran el aparato</text>
+<path d="M561 362 L239 362" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#ca10-5-tra)"/>
+<text x="317.5" y="398" text-anchor="middle" class="t" style="font-size:11px">⑥ 08:05 vuelve a servicio</text>
+<path d="M239 404 L396 404" style="fill:none;stroke:var(--c-enl);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca10-5-enl)"/>
+</svg></div><figcaption><b>La mañana del miércoles 14.</b> Seis momentos entre el hombre, el cajero, el monitoreo y la policía. La defensa que ganó tiempo fue el detector, y la que cerró el caso fue alguien mirando la cámara y llamando.</figcaption></figure></section>
+<section><h2><i>Skimming</i> y <i>shimming</i>: copiar la banda o espiar el chip desde la ranura</h2><div class="analogia"><b>Imagínalo así</b><p>Imagina a alguien que coloca una ventanilla falsa delante de la verdadera. Tú entregas tu documento, él lo fotocopia y lo pasa a la ventanilla de atrás, que te atiende como siempre. No notas nada porque todo salió bien.</p></div><div class="prose"><p>El <b>skimming</b> (copiado de la banda) es eso: un aparato delgado sobre la ranura lee la <b>banda magnética</b> mientras la tarjeta entra o sale. La banda guarda datos fijos, sin un secreto que cambie en cada uso, así que con la copia se graba otra tarjeta igual (el detalle está en <a href="https://aaramirez.github.io/puntos-de-venta/06-de-la-banda-al-chip.html" target="_blank" rel="noopener">Puntos de venta, cap. 6</a>).</p><p>El <b>shimming</b> (de <i>shim</i>, lámina o cuña) ataca el <b>chip</b>: se desliza una lámina finísima dentro de la ranura que escucha la conversación entre el chip y el cajero. No permite fabricar un chip igual, porque las claves no salen de la tarjeta. El riesgo está en usar lo escuchado donde se verifique mal: para eso los emisores ponen en el chip un valor de verificación distinto del de la banda (<b>iCVV</b>, <i>Integrated Circuit Card Verification Value</i>) y lo comprueban. Hay además versiones activas que <b>retransmiten</b> en tiempo real la conversación a otro terminal (un <b>relevo</b>, <i>relay</i>), que la asociación europea <b>EAST</b> (<i>European Association for Secure Transactions</i>, asociación europea para las transacciones seguras) describe entre los fraudes de terminal.</p><p>Los lectores <b>sin contacto</b> (<i>contactless</i>) ayudan: si la tarjeta no entra en ninguna ranura, no hay ranura donde copiar. No eliminan todos los riesgos, pero sí el de una lámina o una boquilla.</p><p>El daño llega días o meses después, lejos del cajero: con la banda copiada y el PIN se hacen retiros en cajeros que todavía aceptan banda, a menudo en otro país. Ese rastro se sigue en el <a href="12-reclamos-y-fraude.html">capítulo 12</a>.</p></div></section>
+<section><h2>Cámaras ocultas y teclados superpuestos: robar el PIN</h2><div class="prose"><p>La copia de la banda sirve de poco sin la clave. Hay dos maneras de robar el <b>PIN</b> (<i>Personal Identification Number</i>):</p><div class="tbl"><table><thead><tr><th>Aparato</th><th>Dónde va</th><th>Cómo se nota</th></tr></thead><tbody><tr><td><b>Microcámara</b> (<i>pinhole camera</i>)</td><td>en el marco de la pantalla, en un portafolletos o sobre el teclado</td><td>un orificio, una pieza que no coincide con el color o que sobresale</td></tr><tr><td><b>Teclado superpuesto</b> (<i>keypad overlay</i>)</td><td>encima del teclado verdadero</td><td>teclas más altas o blandas, marco más grueso, bordes que se levantan</td></tr></tbody></table></div><p>El <b>EPP</b> (<i>Encrypting PIN Pad</i>, teclado cifrador) protege el PIN <i>dentro</i> del cajero (ver <a href="02-el-hardware.html">capítulo 2</a>), pero no puede evitar que lo vean desde arriba ni que una tapa falsa anote las teclas antes de que lleguen a él. La defensa más barata es del cliente: <b>cubrir la mano</b> al teclear.</p></div><figure class="fig fig-flujo" id="10-diagrama-2"><div class="lienzo"><svg viewBox="0 0 600 430" role="img" aria-label="Cómo termina un robo de datos de banda con PIN: la clienta inserta la tarjeta, la boquilla falsa copia la banda, la cámara oculta graba el PIN, el ladrón recoge los aparatos, graba una tarjeta de banda y la usa en un cajero que acepta banda, y el emisor ve una operación que la clienta no hizo.">
+<defs><marker id="ca10-2-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="ca10-2-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="ca10-2-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="ca10-2-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="ca10-2-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="ca10-2-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="ca10-2-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="5.0" y="8" width="120" height="46" rx="8" class="c-apl"/>
+<text x="65.0" y="35.0" text-anchor="middle" class="t t-b" style="font-size:12.0px">Clienta</text>
+<rect x="160.0" y="8" width="120" height="46" rx="8" class="c-red"/>
+<text x="220.0" y="27.5" text-anchor="middle" class="t t-b" style="font-size:12.0px">Aparatos</text>
+<text x="220.0" y="42.5" text-anchor="middle" class="t" style="font-size:11.0px">falsos</text>
+<rect x="315.0" y="8" width="120" height="46" rx="8" class="c-red"/>
+<text x="375.0" y="35.0" text-anchor="middle" class="t t-b" style="font-size:12.0px">Ladrón</text>
+<rect x="465.0" y="8" width="120" height="46" rx="8" class="c-enl"/>
+<text x="525.0" y="27.5" text-anchor="middle" class="t t-b" style="font-size:12.0px">Otro cajero</text>
+<text x="525.0" y="42.5" text-anchor="middle" class="t" style="font-size:11.0px">que lee banda</text>
+<line x1="65" y1="54" x2="65" y2="382" class="vida"/>
+<line x1="220" y1="54" x2="220" y2="382" class="vida"/>
+<line x1="375" y1="54" x2="375" y2="382" class="vida"/>
+<line x1="525" y1="54" x2="525" y2="382" class="vida"/>
+<text x="142.5" y="76" text-anchor="middle" class="t" style="font-size:11px">① inserta: se copia la banda</text>
+<path d="M69 82 L216 82" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#ca10-2-apl)"/>
+<text x="142.5" y="116" text-anchor="middle" class="t" style="font-size:11px">② teclea: la cámara ve el PIN</text>
+<path d="M69 122 L216 122" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#ca10-2-apl)"/>
+<rect x="7.5" y="150" width="270" height="44" rx="8" class="c-enl"/>
+<text x="142.5" y="168.5" text-anchor="middle" class="t t-b" style="font-size:11.5px">③ La operación sale normal: ella</text>
+<text x="142.5" y="183.5" text-anchor="middle" class="t" style="font-size:10.5px">no nota nada y se lleva su tarjeta</text>
+<text x="297.5" y="220" text-anchor="middle" class="t" style="font-size:11px">④ recoge los datos</text>
+<path d="M224 226 L371 226" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#ca10-2-w)"/>
+<rect x="315.0" y="254" width="270" height="28" rx="8" class="c-enl"/>
+<text x="450.0" y="272.0" text-anchor="middle" class="t t-b" style="font-size:11.5px">⑤ Graba una tarjeta de banda</text>
+<text x="450.0" y="308" text-anchor="middle" class="t" style="font-size:11px">⑥ retira con la copia y el PIN</text>
+<path d="M379 314 L521 314" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#ca10-2-w)"/>
+<text x="295.0" y="348" text-anchor="middle" class="t" style="font-size:11px">⑦ aviso: un retiro que ella no hizo</text>
+<path d="M521 354 L69 354" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca10-2-g)"/>
+</svg></div><figcaption><b>Del cajero al retiro que la clienta no hizo.</b> La operación original sale normal; el robo se descubre después. Por eso detectar el aparato antes de que se use vale más que cualquier reclamo posterior.</figcaption></figure></section>
+<section><h2>Atrapadores de billetes y de tarjetas: el cajero que no entrega</h2><div class="prose"><p>Un <b>atrapador de billetes</b> (<i>cash trapping</i>) es una pieza puesta delante de la boca. El cajero cuenta, debita y empuja los billetes, que quedan presos detrás. La persona cree que falló, se va y el ladrón vuelve a retirar la pieza y el fajo. Un <b>atrapador de tarjetas</b> (<i>card trapping</i>) hace lo mismo con la tarjeta, a veces con la ayuda de un «buen samaritano» que aconseja teclear el PIN de nuevo para recuperarla.</p></div><figure class="fig fig-flujo" id="10-diagrama-3"><div class="lienzo"><svg viewBox="0 0 560 400" role="img" aria-label="El engaño del atrapador de billetes: el ladrón coloca una pieza en la boca, la clienta pide efectivo, el cajero cuenta y entrega, los billetes quedan presos detrás de la pieza, la clienta cree que falló y se va, y el ladrón regresa a sacarlos.">
+<defs><marker id="ca10-3-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="ca10-3-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="ca10-3-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="ca10-3-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="ca10-3-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="ca10-3-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="ca10-3-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="15.0" y="8" width="120" height="46" rx="8" class="c-red"/>
+<text x="75.0" y="35.0" text-anchor="middle" class="t t-b" style="font-size:12.0px">Ladrón</text>
+<rect x="220.0" y="8" width="120" height="46" rx="8" class="c-enl"/>
+<text x="280.0" y="35.0" text-anchor="middle" class="t t-b" style="font-size:12.0px">Cajero 147</text>
+<rect x="425.0" y="8" width="120" height="46" rx="8" class="c-apl"/>
+<text x="485.0" y="35.0" text-anchor="middle" class="t t-b" style="font-size:12.0px">Clienta</text>
+<line x1="75" y1="54" x2="75" y2="334" class="vida"/>
+<line x1="280" y1="54" x2="280" y2="334" class="vida"/>
+<line x1="485" y1="54" x2="485" y2="334" class="vida"/>
+<text x="177.5" y="76" text-anchor="middle" class="t" style="font-size:11px">① pone la pieza en la boca</text>
+<path d="M79 82 L276 82" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#ca10-3-w)"/>
+<text x="382.5" y="118" text-anchor="middle" class="t" style="font-size:11px">② pide 100</text>
+<path d="M481 124 L284 124" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#ca10-3-apl)"/>
+<rect x="247.5" y="154" width="270" height="28" rx="8" class="c-enl"/>
+<text x="382.5" y="172.0" text-anchor="middle" class="t t-b" style="font-size:11.5px">③ El cajero cuenta, entrega y debita</text>
+<text x="382.5" y="208" text-anchor="middle" class="t" style="font-size:11px">④ no sale nada: quedan presos</text>
+<path d="M284 214 L481 214" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca10-3-g)"/>
+<rect x="247.5" y="244" width="270" height="28" rx="8" class="c-enl"/>
+<text x="382.5" y="262.0" text-anchor="middle" class="t t-b" style="font-size:11.5px">⑤ Cree que falló y se va</text>
+<text x="177.5" y="298" text-anchor="middle" class="t" style="font-size:11px">⑥ vuelve y retira pieza y billetes</text>
+<path d="M79 304 L276 304" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#ca10-3-w)"/>
+</svg></div><figcaption><b>El engaño del atrapador de billetes.</b> El sistema hizo su trabajo: entregó y debitó. Lo que falla es que el billete nunca llega a la mano.</figcaption></figure><div class="prose"><p>Si te pasa: <b>no te vayas</b> ni aceptes ayuda de un desconocido, llama al banco desde ahí (la línea de Banco Ejemplo es 0800-555-0200) y, si la tarjeta no sale, bloquéala. Para el banco, los sensores de la boca y la cámara son la evidencia: sin ellos, un atrapado se parece demasiado a un retiro normal. Cómo se resuelve el reclamo está en el <a href="12-reclamos-y-fraude.html">capítulo 12</a>.</p></div></section>
+<section><h2>Ataques a la bóveda: arranque, corte y explosivos</h2><div class="prose"><p>Lo que no se roba a un cliente se busca en la bóveda, donde puede haber decenas de miles. Los tres caminos:</p><ul><li><b>Arranque</b> (<i>rip-out</i>): llevarse el cajero entero, a veces con un vehículo, y abrirlo en otro sitio.</li><li><b>Corte, taladro o palanca</b> (<i>in-situ burglary</i>): abrir la bóveda allí mismo con herramientas.</li><li><b>Explosivos</b>: con gas (<i>gas attack</i>) que se enciende dentro, o con explosivos sólidos. Son rápidos y violentos: dañan el local y ponen en riesgo a quien vive o pasa cerca.</li></ul><p>La <b>EAST</b> publica cifras de Europa. En <b>2025</b>, los ataques físicos a cajeros bajaron a <b>2 986</b> (desde 5 593 en 2024, sobre todo porque bajaron los de tipo no especificado) y los de explosivos, a <b>565</b> (desde 602). Pero las pérdidas subieron a <b>19 millones de euros</b> (desde 12), y el <b>71 %</b> de ellas fue por explosivos: <b>13,5 millones</b> (8,6 en 2024). Las pérdidas publicadas no incluyen los daños al equipo ni al edificio, que suelen superar el efectivo robado.</p></div><div class="caso"><b>Un caso real</b><p>El 29 de abril de 2026, Eurojust informó que una operación conjunta de autoridades de Países Bajos, Alemania y Suiza, con apoyo de Europol, desmanteló un grupo neerlandés sospechoso de más de una decena de ataques con explosivos a cajeros en Alemania y Suiza. Hubo nueve detenidos. Según el comunicado, usaban una mezcla con polvo de aluminio y, cuando los bancos de Países Bajos tomaron medidas preventivas, trasladaron su actividad a los países vecinos.</p></div><div class="prose"><p>La lección: el delincuente va donde la defensa es más débil.</p></div></section>
+<section><h2>Las defensas: antiskimming, lectores sin contacto, entintado de billetes, sensores y alarmas</h2><div class="prose"><p>Ninguna defensa sola alcanza. Se apilan <b>capas</b> (<i>defense in depth</i>), y cada una hace una de cuatro cosas: <b>avisar</b>, <b>sujetar</b>, <b>resistir</b> o <b>quitar el valor</b>.</p><div class="tbl"><table><thead><tr><th>Defensa</th><th>Contra qué</th><th>Qué hace</th></tr></thead><tbody><tr><td><b>Detector antiskimming</b></td><td>boquillas sobre la ranura</td><td>detecta un objeto pegado y deja de aceptar tarjetas</td></tr><tr><td><b>Lector motorizado con movimiento irregular</b> (<i>jitter</i>)</td><td>copia de la banda</td><td>mueve la tarjeta a tirones para estropear la lectura de un aparato añadido</td></tr><tr><td><b>Sin contacto y chip</b></td><td>copia</td><td>la tarjeta no entra en la ranura, o lo que se copia no basta</td></tr><tr><td><b>Protector del teclado</b></td><td>cámaras</td><td>estorba la vista sobre el PIN</td></tr><tr><td><b>Sensores de boca y cámara</b></td><td>atrapadores</td><td>registran que el fajo no salió y graban</td></tr><tr><td><b>Sensores de puerta, vibración, inclinación y temperatura</b></td><td>corte, arranque, gas</td><td>avisan al instante al monitoreo</td></tr><tr><td><b>Anclaje</b></td><td>arranque</td><td>fija el cajero al piso</td></tr><tr><td><b>Bóveda certificada</b></td><td>corte y explosivos</td><td>resiste un tiempo definido por la norma</td></tr><tr><td><b>Entintado</b> (<i>ink staining</i>)</td><td>arranque y explosivos</td><td>mancha los billetes si se fuerza la protección</td></tr></tbody></table></div><p>La <b>bóveda</b> se clasifica con la norma europea <b>EN 1143-1</b> (hay grados específicos para cajas de cajero: L y I a VIII; la marca <b>EX</b>, para los grados II a VIII, indica que además resistió un ensayo con explosivos) o con <b>UL 291</b>, de <i>Underwriters Laboratories</i> (<b>UL</b>, organismo que ensaya y certifica productos), en Estados Unidos. El 147 tiene una bóveda de <b>grado IV</b> con sensores y entintado. La certificación no promete que nadie la abra: promete que cuesta tiempo y herramientas, y ese tiempo sirve si alguien está escuchando la alarma.</p><p>El entintado merece una línea aparte. Es un <b>sistema inteligente de neutralización de billetes</b> (<b>IBNS</b>, <i>Intelligent Banknote Neutralisation System</i>): al forzar el casete, tinta (o pegamento) arruina los billetes. El Banco Central Europeo pide no aceptar billetes manchados, porque probablemente son robados. Así el ladrón se lleva papel que no puede gastar.</p></div><figure class="fig fig-capas" id="10-diagrama-4"><div class="lienzo"><svg viewBox="0 0 560 440" role="img" aria-label="Capas que protegen los billetes, de fuera hacia dentro: cámaras y sensores que avisan; anclaje al piso que impide arrancar el cajero; bóveda certificada que resiste el corte; entintado que mancha los billetes si se rompe la protección. Debajo, qué ataque choca con cada capa.">
+<defs><marker id="ca10-4-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="ca10-4-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="ca10-4-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="ca10-4-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="ca10-4-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="ca10-4-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="ca10-4-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="20" y="20" width="330" height="66" rx="8" class="c-apl"/>
+<text x="185.0" y="49.5" text-anchor="middle" class="t t-b" style="font-size:12.0px">Avisar: cámaras y sensores</text>
+<text x="185.0" y="64.5" text-anchor="middle" class="t" style="font-size:11.0px">puerta, vibración, inclinación, temperatura</text>
+<path d="M372 53 L356 53" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#ca10-4-w)"/>
+<text x="380" y="49" text-anchor="start" class="t t-m" style="font-size:11px">frena:</text>
+<text x="380" y="65" text-anchor="start" class="t t-b" style="font-size:11.5px">todos</text>
+<path d="M185 88 L185 108" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#ca10-4-g)"/>
+<rect x="34" y="110" width="302" height="66" rx="8" class="c-tra"/>
+<text x="185.0" y="139.5" text-anchor="middle" class="t t-b" style="font-size:12.0px">Sujetar: anclaje al piso</text>
+<text x="185.0" y="154.5" text-anchor="middle" class="t" style="font-size:11.0px">fijado según la norma de la bóveda</text>
+<path d="M372 143 L342 143" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#ca10-4-w)"/>
+<text x="380" y="139" text-anchor="start" class="t t-m" style="font-size:11px">frena:</text>
+<text x="380" y="155" text-anchor="start" class="t t-b" style="font-size:11.5px">arranque</text>
+<path d="M185 178 L185 198" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#ca10-4-g)"/>
+<rect x="48" y="200" width="274" height="66" rx="8" class="c-enl"/>
+<text x="185.0" y="229.5" text-anchor="middle" class="t t-b" style="font-size:12.0px">Resistir: bóveda certificada</text>
+<text x="185.0" y="244.5" text-anchor="middle" class="t" style="font-size:11.0px">EN 1143-1 o UL 291</text>
+<path d="M372 233 L328 233" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#ca10-4-w)"/>
+<text x="380" y="229" text-anchor="start" class="t t-m" style="font-size:11px">frena:</text>
+<text x="380" y="245" text-anchor="start" class="t t-b" style="font-size:11.5px">corte, taladro, palanca</text>
+<path d="M185 268 L185 288" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#ca10-4-g)"/>
+<rect x="62" y="290" width="246" height="66" rx="8" class="c-red"/>
+<text x="185.0" y="319.5" text-anchor="middle" class="t t-b" style="font-size:12.0px">Inutilizar: entintado</text>
+<text x="185.0" y="334.5" text-anchor="middle" class="t" style="font-size:11.0px">la tinta mancha los billetes</text>
+<path d="M372 323 L314 323" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#ca10-4-w)"/>
+<text x="380" y="319" text-anchor="start" class="t t-m" style="font-size:11px">frena:</text>
+<text x="380" y="335" text-anchor="start" class="t t-b" style="font-size:11.5px">arranque, explosivo</text>
+<rect x="90" y="385" width="380" height="44" rx="8" class="caja"/>
+<text x="280.0" y="411.0" text-anchor="middle" class="t t-b" style="font-size:12.0px">Los billetes: lo que se quiere quitar al ladrón es su valor</text>
+</svg></div><figcaption><b>Las capas que protegen los billetes.</b> De arriba abajo, avisar, sujetar, resistir y quitar el valor. A la derecha, qué ataque se topa con cada capa.</figcaption></figure><div class="lab" id="10-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Capas de defensa</h3></div><p class="hint">Activa y desactiva defensas para los 220 cajeros y calcula el año. Antes de calcular, apuesta: ¿qué defensa quita más pérdida por cada dólar que cuesta? Busca la combinación con el total (pérdida más defensas) más bajo.</p><style>
+[id="10-lab-2"] .ca10b-d{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px}
+[id="10-lab-2"] .ca10b-d label{display:flex;gap:8px;align-items:flex-start;font:500 .86rem var(--f-display);border:1px solid var(--line);border-radius:8px;padding:8px}
+[id="10-lab-2"] td{font-size:.84rem;padding:4px 6px;font-variant-numeric:tabular-nums}
+[id="10-lab-2"] .ca10b-bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+[id="10-lab-2"] .ca10b-bar i{display:block;height:100%;background:var(--warm)}
+[id="10-lab-2"] .ca10b-oculto{display:none}
+</style>
+<p class="hint">Los 220 cajeros de Banco Ejemplo durante un año. Frecuencias, pérdidas y precios son <b>inventados</b> para comparar combinaciones; no son estadísticas reales.</p>
+<div class="ca10b-d" id="ca10b-def"></div>
+<div class="btns"><button type="button" class="primary" id="ca10b-go">Calcular el año</button><button type="button" id="ca10b-all">Activar todas</button><button type="button" id="ca10b-none">Quitar todas</button></div>
+<div id="ca10b-out" class="ca10b-oculto">
+  <div class="tbl"><table><thead><tr><th>Ataque</th><th>Qué le pasa</th><th>Pérdida esperada al año</th></tr></thead><tbody id="ca10b-t"></tbody></table></div>
+  <div class="readout texto" id="ca10b-r" aria-live="polite"></div>
+</div></div><div class="prose"><p>Banco Ejemplo, como cualquier banco, no puede poner todo en todos los cajeros. Elige por riesgo: un cajero de pared en una gasolinera de carretera, aislado, pide más que uno de vestíbulo en un centro comercial con guardia.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Lee la mañana del 14 en un registro de eventos</h3></div><p>En la carpeta <code>cajeros-automaticos</code> del <a href="01-el-mapa-del-cajero.html">cap. 1</a>, con el entorno activado:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>cd $HOME\cajeros-automaticos</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\Activate.ps1</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/cajeros-automaticos</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Guarda este programa como <code>ca10_eventos.py</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># Registro (simulado) del 147 el miercoles 14-7-2027.</span>
+<span class="ln">import datetime as dt</span>
+<span class="ln"></span>
+<span class="ln">EVENTOS = [</span>
+<span class="ln">    ("06:52", "camara", "movimiento frente a la ranura"),</span>
+<span class="ln">    ("06:53", "lector", "CUERPO_EXTRANO"),</span>
+<span class="ln">    ("06:53", "cajero", "FUERA_DE_SERVICIO_TARJETAS"),</span>
+<span class="ln">    ("06:58", "monitoreo", "llamada a seguridad del centro comercial"),</span>
+<span class="ln">    ("07:00", "vestibulo", "apertura prevista"),</span>
+<span class="ln">    ("07:20", "sitio", "aparato retirado con la policia"),</span>
+<span class="ln">    ("08:05", "cajero", "EN_SERVICIO"),</span>
+<span class="ln">]</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def hora(t):</span>
+<span class="ln">    return dt.datetime.strptime("2027-07-14 " + t, "%Y-%m-%d %H:%M")</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def primero(texto):</span>
+<span class="ln">    return next(hora(t) for t, _, m in EVENTOS if texto in m)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">deteccion = primero("CUERPO_EXTRANO")</span>
+<span class="ln">print("Minutos de deteccion a llamada:", (primero("llamada") - deteccion).seconds // 60)</span>
+<span class="ln">print("Minutos sin aceptar tarjetas:", (primero("EN_SERVICIO") - deteccion).seconds // 60)</span>
+<span class="ln">print("Minutos de atraso sobre la apertura:", (primero("EN_SERVICIO") - hora("07:00")).seconds // 60)</span>
+<span class="ln">tarjetas = [m for _, o, m in EVENTOS if "TARJETA_INSERTADA" in m]</span>
+<span class="ln">print("Tarjetas insertadas en la ventana:", len(tarjetas))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 28 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python ca10_eventos.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Añade un evento <code>("06:52", "lector", "TARJETA_INSERTADA")</code> antes de la detección y piensa qué tendría que hacer el banco con esa tarjeta.</span></li><li><span>Cambia la llamada a las <code>07:15</code> y mira cuánto crece el tiempo hasta avisar.</span></li></ol><p><b>Qué observar:</b> cinco minutos entre la detección y la llamada, 72 minutos sin aceptar tarjetas y 65 de atraso sobre la apertura. El costo del ataque frustrado es un cajero fuera de servicio una hora; el de uno que sí copia tarjetas se cuenta en semanas. Si hubiera entrado una tarjeta antes de la detección, habría que revisarla y, ante la duda, reponerla.</p></div></section>
+<section><h2>Qué puede revisar el cliente y qué revisa el personal en cada visita</h2><div class="prose"><p>Nadie necesita ser técnico para mirar antes de usar:</p><p><b>El cliente</b>, en diez segundos: 1. ¿La ranura o el teclado se ven distintos, más gruesos, flojos o mal pegados? Tira suavemente de la boquilla: lo de fábrica no se mueve. 2. ¿Hay una cámara o un orificio raro apuntando al teclado? 3. Cubre el PIN con la otra mano. 4. Si algo no sale, no te vayas: llama al banco.</p><p><b>El personal</b> (técnico, transportadora, guardia o empleado de la sucursal), en cada visita: - comparar el frente con una <b>foto de referencia</b> del cajero sano; - revisar ranura, teclado, boca, marco de la pantalla y folletos o publicidad cercana; - comprobar que las cámaras, los sensores y el detector antiskimming <b>reportan</b> (una defensa apagada no existe); - confirmar que el anclaje y las cerraduras están intactos y anotar la revisión.</p><p>Si hay un aparato puesto, <b>no se toca</b>: se saca el cajero de servicio, se avisa a seguridad y a la policía y se guarda el video. El aparato es evidencia.</p></div><div class="lab" id="10-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Encuentra el lector falso</h3></div><p class="hint">Compara fotos simuladas de cajeros contra la referencia y encuentra las piezas que no son del fabricante. Ojo: alguna foto puede estar sana.</p><style>
+[id="10-lab-1"] .ca10a-fotos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px}
+[id="10-lab-1"] figure{margin:0;display:grid;gap:4px}
+[id="10-lab-1"] figcaption{font:600 .82rem var(--f-display);color:var(--muted)}
+[id="10-lab-1"] svg{width:100%;height:auto;display:block;background:var(--paper);border-radius:10px}
+[id="10-lab-1"] .ca10a-p{cursor:pointer;outline:none}
+[id="10-lab-1"] .ca10a-hit{fill:transparent;stroke:transparent;stroke-width:3;rx:6}
+[id="10-lab-1"] .ca10a-p:focus-visible .ca10a-hit{stroke:var(--accent)}
+[id="10-lab-1"] .ca10a-p[aria-pressed="true"] .ca10a-hit{stroke:var(--warm);stroke-dasharray:7 4}
+[id="10-lab-1"] .ca10a-l{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+[id="10-lab-1"] .ca10a-d{fill:var(--ink)}
+[id="10-lab-1"] .ca10a-g{fill:var(--muted)}
+[id="10-lab-1"] text{font:600 11px var(--f-display);fill:var(--muted)}
+</style>
+<p class="hint">A la izquierda, un cajero como salió de fábrica. A la derecha, la foto a revisar. Toca (o usa Tab y Enter) las piezas que no son del fabricante; si no hay ninguna, no marques nada. Luego pulsa «Comprobar». Son dibujos simulados.</p>
+<div class="btns" role="group" aria-label="Foto a revisar"><button type="button" id="ca10a-1" aria-pressed="true">Foto 1</button><button type="button" id="ca10a-2" aria-pressed="false">Foto 2</button><button type="button" id="ca10a-3" aria-pressed="false">Foto 3</button></div>
+<div class="ca10a-fotos">
+  <figure><figcaption>Referencia</figcaption><div id="ca10a-ref"></div></figure>
+  <figure><figcaption id="ca10a-cap">Foto 1</figcaption><div id="ca10a-foto"></div></figure>
+</div>
+<div class="btns"><button type="button" class="primary" id="ca10a-go">Comprobar</button><button type="button" id="ca10a-r">Borrar marcas</button></div>
+<div class="readout texto" id="ca10a-out" aria-live="polite">Marca lo que veas raro y comprueba.</div></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Revisa las cifras públicas</h3></div><p>Abre el <a href="https://www.association-secure-transactions.eu/data-relay-attacks-drive-up-european-terminal-related-fraud-incidents/" target="_blank" rel="noopener">comunicado de EAST sobre 2025</a> y busca el apartado de ataques físicos.</p><ol class="steps"><li><span>Calcula la pérdida media por ataque con explosivos: 13,5 millones entre 565.</span></li><li><span>Calcula qué parte de los ataques físicos fueron no especificados en 2024 y en 2025.</span></li><li><span>Compara el número de ataques con las pérdidas de un año al otro.</span></li></ol><p><b>Qué observar:</b> el número total de ataques cae a la mitad y aun así las pérdidas suben: contar incidentes no dice cuánto se pierde. La media por ataque con explosivos ronda los 24 000 euros, y la publicación no incluye los daños al edificio.</p></div><div class="ml"><b>En la práctica</b><p>Si atiendes a alguien que dice que un cajero «tenía una pieza rara», trátalo como urgente: pide el identificador del cajero y la hora, y pásalo al centro de monitoreo. Si un cliente dice que alguien lo ayudó a recuperar su tarjeta, bloquéala sin esperar. Para quien compra o mantiene cajeros, la pregunta no es solo qué defensas trae el aparato, sino quién las mira cuando suenan.</p></div><div class="prose"><p><b>Lo que te llevas:</b> Por fuera se ataca al cliente para robar su tarjeta y su PIN; por dentro, a la bóveda: cada defensa vuelve un ataque más caro o inútil.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué diferencia hay entre <i>skimming</i> y <i>shimming</i>?</summary><p>El primero copia la banda con un lector sobre la ranura; el segundo mete una lámina que escucha al chip.</p></details><details><summary>¿Por qué no basta el EPP para proteger el PIN?</summary><p>Porque cifra lo que se teclea en él, pero no impide que una cámara lo vea o que una tapa falsa anote las teclas antes.</p></details><details><summary>¿Qué hizo que ninguna tarjeta se copiara en el 147?</summary><p>El detector antiskimming marcó el cuerpo extraño y el cajero dejó de aceptar tarjetas antes de que alguien lo usara.</p></details><details><summary>¿Qué hace el entintado?</summary><p>Mancha los billetes cuando se fuerza la protección, para que no se puedan gastar.</p></details><details><summary>¿Qué indica la marca EX de EN 1143-1?</summary><p>Que la bóveda se ensayó además contra explosivos.</p></details><details><summary>¿Qué hace un cliente si el cajero no le entrega el dinero?</summary><p>No irse, no aceptar ayuda de desconocidos y llamar al banco.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Cómo «ve» un detector antiskimming que hay algo pegado en la ranura?<small>Pista: busca «anti-skimming sensor ATM electromagnetic».</small></li><li>¿Qué diferencia hay entre los valores de verificación de la banda, del chip y del reverso de la tarjeta?<small>Pista: busca «CVV1 CVV2 iCVV».</small></li><li>¿Qué gas usan los ataques con explosivos a cajeros y cómo lo neutraliza una bóveda?<small>Pista: busca «ATM gas attack neutralisation system».</small></li><li>¿Cómo reembolsa un banco central los billetes entintados de quien los recibió de buena fe?<small>Pista: busca «ink-stained banknotes exchange ECB».</small></li><li>¿Qué prueban exactamente los grados de resistencia de una caja fuerte?<small>Pista: busca «resistance unit RU safe testing».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://www.association-secure-transactions.eu/data-relay-attacks-drive-up-european-terminal-related-fraud-incidents/" target="_blank" rel="noopener">EAST: comunicado con las cifras de 2025 (inglés) <small>informe</small></a><a class="vid" href="https://www.association-secure-transactions.eu/industry-information/terminal-physical-attack-definitions-terminology/" target="_blank" rel="noopener">EAST: definiciones de ataques físicos a cajeros (inglés) <small>referencia</small></a><a class="vid" href="https://www.eurojust.europa.eu/news/nine-arrests-connected-atm-bombings-across-europe" target="_blank" rel="noopener">Eurojust: nueve detenidos por ataques con explosivos a cajeros (inglés) <small>caso</small></a><a class="vid" href="https://www.ecb.europa.eu/euro/banknotes/ink-stained/html/index.en.html" target="_blank" rel="noopener">Banco Central Europeo: billetes manchados de tinta (inglés) <small>lectura</small></a><a class="vid" href="https://www.pcisecuritystandards.org/standards/pts-poi/" target="_blank" rel="noopener">PCI SSC (<i>Payment Card Industry Security Standards Council</i>, consejo de normas de seguridad de las tarjetas): seguridad de dispositivos de ingreso de PIN (inglés) <small>norma</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const D=[
+    ['anti','Detector antiskimming (contra copiadores) y lector motorizado',22000],
+    ['emv','Chip EMV (estándar de Europay, Mastercard y Visa) verificado y banda limitada',6000],
+    ['tapa','Protector del teclado y revisión diaria',3000],
+    ['boca','Sensores en la boca y cámara con alerta',9000],
+    ['sens','Sensores de bóveda y alarma conectada',15000],
+    ['ancla','Anclaje reforzado',12000],
+    ['tinta','Entintado de billetes',18000],
+    ['ex','Bóveda ensayada contra explosivos (EX)',30000]];
+  // ataques: nombre, intentos al año, dinero, daño al equipo, efecto de cada defensa sobre el éxito (x) y sobre el dinero (d)
+  const A=[
+    ['Copia de banda y PIN',6,9000,0,{anti:.1,tapa:.4},{emv:.2}],
+    ['Atrapador de billetes',24,180,0,{boca:.2},{}],
+    ['Atrapador de tarjetas',8,900,0,{anti:.5,boca:.6},{}],
+    ['Arranque del cajero',0.4,42000,15000,{ancla:.15,sens:.7},{tinta:.15}],
+    ['Corte de la bóveda',0.3,40000,8000,{sens:.4},{tinta:.15}],
+    ['Explosivos',0.15,45000,60000,{ex:.2},{tinta:.15}]];
+  const ent=v=>Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+  let on=new Set(),visto=false;
+  $('#ca10b-def').innerHTML=D.map(d=>'<label><input type="checkbox" data-id="'+d[0]+'"><span>'+d[1]+'<br><small>'+ent(d[2])+' al año</small></span></label>').join('');
+  const boxes=[...$('#ca10b-def').querySelectorAll('input')];
+  function calc(){
+    let tot=0,max=0;
+    const filas=A.map(([n,f,din,dan,ex,dm])=>{
+      let p=1,m=1;Object.entries(ex).forEach(([k,v])=>{if(on.has(k))p*=v;});Object.entries(dm).forEach(([k,v])=>{if(on.has(k))m*=v;});
+      const base=f*(din+dan),perd=f*p*(din*m+dan);tot+=perd;max+=base;
+      const est=p<=.25?'casi siempre falla':(m<=.25?'entra, pero se lleva poco útil':(p<1||m<1?'sigue, con menos éxito':'sigue igual'));
+      return [n,est,perd,base];});
+    const gasto=D.reduce((s,d)=>s+(on.has(d[0])?d[2]:0),0);
+    $('#ca10b-t').innerHTML=filas.map(([n,est,perd,base])=>'<tr><td>'+n+'</td><td>'+est+'</td><td>'+ent(perd)+'<div class="ca10b-bar"><i style="width:'+(base?perd/base*100:0)+'%"></i></div></td></tr>').join('');
+    $('#ca10b-r').innerHTML='<span class="big">Total del año: '+ent(tot+gasto)+'</span><span>Pérdida esperada '+ent(tot)+' + defensas '+ent(gasto)+'. Sin ninguna defensa, la pérdida esperada sería '+ent(max)+'.</span>'+
+      (gasto>max-tot?'<span class="warn">Las defensas activas cuestan más de lo que ahorran en dinero; queda por pesar el daño a las personas y a la imagen.</span>':'');
+  }
+  const lee=()=>{on=new Set(boxes.filter(b=>b.checked).map(b=>b.dataset.id));if(visto)calc();};
+  boxes.forEach(b=>b.addEventListener('change',lee));
+  $('#ca10b-go').addEventListener('click',()=>{visto=true;$('#ca10b-out').classList.remove('ca10b-oculto');lee();});
+  $('#ca10b-all').addEventListener('click',()=>{boxes.forEach(b=>b.checked=true);lee();});
+  $('#ca10b-none').addEventListener('click',()=>{boxes.forEach(b=>b.checked=false);lee();});
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const rect=(x,y,w,h,c,r)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(r===undefined?4:r)+'" class="'+c+'"/>';
+  const circ=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" class="'+c+'"/>';
+  // Cada pieza: id, nombre, caja [x,y,w,h], dibujo(variante)
+  const PIEZAS=[
+    {id:'camara',n:'Marco superior de la pantalla',box:[40,14,220,24],d:v=>rect(46,18,208,16,'ca10a-l')+circ(150,26,4,'ca10a-d')+circ(150,26,1.6,'ca10a-g')+(v==='c'?'':'')},
+    {id:'pantalla',n:'Pantalla',box:[40,42,220,108],d:v=>rect(50,48,200,96,'ca10a-l',8)+'<text x="150" y="100" text-anchor="middle">Inserte su tarjeta</text>'},
+    {id:'folletos',n:'Portafolletos del costado',box:[262,42,60,108],d:v=>rect(270,60,44,80,'ca10a-l')+rect(276,50,32,20,'ca10a-g',2)+'<text x="292" y="105" text-anchor="middle">Info</text>'+(v==='f1'?circ(296,120,2.6,'ca10a-d'):'')},
+    {id:'ranura',n:'Ranura de la tarjeta',box:[40,154,128,46],d:v=>v==='f1'?rect(52,158,104,38,'ca10a-l',8)+rect(60,176,88,14,'ca10a-g',2)+rect(70,181,68,4,'ca10a-d',1)+'<text x="104" y="171" text-anchor="middle">▼ tarjeta</text>':rect(58,162,92,28,'ca10a-l',6)+rect(66,180,76,4,'ca10a-d',1)+'<text x="104" y="175" text-anchor="middle">▼ tarjeta</text>'},
+    {id:'nfc',n:'Lector sin contacto',box:[180,154,80,46],d:v=>rect(194,160,52,34,'ca10a-l',8)+'<path d="M212 172q8 5 0 10M219 168q14 9 0 18" style="fill:none;stroke:var(--muted);stroke-width:2"/>'},
+    {id:'teclado',n:'Teclado del PIN',box:[60,204,180,104],d:v=>{const f=v==='f2';let o=rect(f?62:72,f?206:214,f?176:156,f?98:84,'ca10a-l',8);
+      for(let r=0;r<3;r++)for(let c=0;c<3;c++)o+=rect(92+c*40,226+r*22,30,f?17:14,f?'ca10a-g':'ca10a-l',3)+'<text x="'+(107+c*40)+'" y="'+(237+r*22)+'" text-anchor="middle" style="'+(f?'fill:var(--card)':'')+'">'+(r*3+c+1)+'</text>';
+      return o;}},
+    {id:'boca',n:'Boca de los billetes',box:[50,314,200,46],d:v=>rect(60,324,180,26,'ca10a-l',5)+rect(74,335,152,5,'ca10a-d',2)+(v==='f2'?rect(64,328,172,16,'ca10a-g',2)+rect(78,341,144,2,'ca10a-l',0):'')},
+    {id:'recibo',n:'Salida del recibo',box:[252,204,70,46],d:v=>rect(262,214,50,18,'ca10a-l',4)+rect(268,221,38,4,'ca10a-d',1)+'<text x="287" y="246" text-anchor="middle">recibo</text>'}
+  ];
+  const FOTOS={1:{v:'f1',malas:['ranura','folletos'],ex:'La boca de la ranura es más ancha y sobresale: es una boquilla pegada encima. En el portafolletos hay un orificio que no está en la referencia: ahí cabe una microcámara apuntando al teclado. Los dos juntos copian la banda y el PIN.'},
+    2:{v:'f2',malas:['teclado','boca'],ex:'El teclado sobresale y es más grande que el original: es una tapa que anota las teclas. En la boca hay una pieza que tapa la salida: los billetes quedan presos detrás.'},
+    3:{v:'c',malas:[],ex:'No hay nada que no esté en la referencia. La cámara del marco superior es del cajero: saber cómo es el cajero sano es lo que permite no alarmarse por lo que es de fábrica.'}};
+  let k=1,sel=new Set();
+  const svg=(v,inter)=>'<svg viewBox="0 0 340 372" role="'+(inter?'group':'img')+'" aria-label="'+(inter?'Foto del cajero a revisar':'Cajero de referencia sin piezas añadidas')+'">'+rect(30,6,300,362,'ca10a-l',14)+
+    PIEZAS.map(p=>inter?'<g class="ca10a-p" role="button" tabindex="0" data-id="'+p.id+'" aria-label="'+p.n+'" aria-pressed="'+sel.has(p.id)+'">'+p.d(v)+rect(p.box[0],p.box[1],p.box[2],p.box[3],'ca10a-hit',8)+'</g>':p.d(v)).join('')+'</svg>';
+  function pinta(){
+    $('#ca10a-ref').innerHTML=svg('c',false);
+    $('#ca10a-foto').innerHTML=svg(FOTOS[k].v,true);
+    $('#ca10a-cap').textContent='Foto '+k;
+    [1,2,3].forEach(i=>$('#ca10a-'+i).setAttribute('aria-pressed',i===k));
+  }
+  const alternar=g=>{const id=g.dataset.id;sel.has(id)?sel.delete(id):sel.add(id);g.setAttribute('aria-pressed',sel.has(id));};
+  $('#ca10a-foto').addEventListener('click',e=>{const g=e.target.closest('.ca10a-p');if(g)alternar(g);});
+  $('#ca10a-foto').addEventListener('keydown',e=>{const g=e.target.closest('.ca10a-p');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();alternar(g);}});
+  [1,2,3].forEach(i=>$('#ca10a-'+i).addEventListener('click',()=>{k=i;sel=new Set();$('#ca10a-out').textContent='Marca lo que veas raro y comprueba.';pinta();}));
+  $('#ca10a-r').addEventListener('click',()=>{sel=new Set();$('#ca10a-out').textContent='Marcas borradas.';pinta();});
+  $('#ca10a-go').addEventListener('click',()=>{
+    const f=FOTOS[k];const nom=id=>PIEZAS.find(p=>p.id===id).n;
+    const ok=f.malas.filter(x=>sel.has(x)),faltan=f.malas.filter(x=>!sel.has(x)),falsas=[...sel].filter(x=>!f.malas.includes(x));
+    const o=$('#ca10a-out');
+    if(!faltan.length&&!falsas.length){o.innerHTML='<span class="ok">Correcto. '+f.ex+'</span>';return;}
+    o.innerHTML='<span class="warn">Encontraste '+ok.length+' de '+f.malas.length+(falsas.length?', y marcaste piezas sanas: '+falsas.map(nom).join(', ').toLowerCase():'')+'.</span><span>'+(faltan.length?'Todavía hay algo raro: compara pieza por pieza con la referencia.':'Quita las marcas de más y vuelve a comprobar.')+'</span>';
+  });
+  pinta();
+})();
+</script>
+</body>
+</html>

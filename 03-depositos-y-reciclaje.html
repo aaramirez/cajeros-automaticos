@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Depósitos y reciclaje · Cajeros automáticos · Cajeros automáticos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="El cajero automático de punta a punta, contado para cualquier área: el *hardware*, los depósitos y el reciclaje de billetes, CEN/XFS y el *software* del cajero, el retiro paso a paso, la red de cajeros, el monitoreo del parque, el abastecimiento de efectivo y los ataques físicos y lógicos, del *skimming* al *jackpotting*.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="depositos-y-reciclaje">
+<header class="topbar"><a class="brand" href="index.html">Cajeros <b>automáticos</b></a><span class="eyebrow">Curso visual e interactivo · Banca y finanzas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 03 DE 12</span><h1>Depósitos y reciclaje: el cajero que recibe billetes</h1><p class="lede">Martes, 07:35. Clotilde llega con el efectivo del fin de semana de la panadería y lo mete en el cajero del centro comercial. En menos de tres minutos el aparato ha contado, ha devuelto un billete, ha retenido otro y ha abonado la cuenta.</p><p class="descargas"><a href="03-depositos-y-reciclaje.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Martes 6 de julio de 2027, 07:35. <b>Clotilde Mejías</b>, de la Panadería Trigo Dorado, camina tres cuadras hasta el Centro Comercial Los Apamates con el efectivo del fin de semana. En el cajero <code>BEJ00147</code> mete <b>1 340,00</b> en billetes. El aparato los cuenta, los revisa uno por uno, <b>devuelve un billete de 20</b> roto que no puede leer, <b>retiene uno de 50</b> que le parece sospechoso y muestra <b>1 270,00</b>. Ella confirma y el dinero queda acreditado en la cuenta de la panadería, la <code>11-0058734-2</code>, en el momento.</p><p>Eleonora Urbina, gerenta del canal de cajeros, quiere saber dos cosas: cómo puede el aparato confiar en un billete y qué gana el banco cuando esos billetes vuelven a salir.</p></div><div class="analogia"><b>Imagínalo así</b><p>Es como entregarle el efectivo a un <b>cajero de ventanilla muy desconfiado</b>: cuenta delante de ti, pasa cada billete por una lámpara, separa los que no le gustan y solo cuando tú dices «sí, esa es la suma» lo apunta en tu cuenta. Lo que no le gusta no lo esconde: te dice qué hizo con ello.</p></div></section>
+<section><h2>Del sobre al billete validado: la historia del depósito en el cajero</h2><div class="prose"><p>Durante mucho tiempo depositar en un cajero fue <b>meter un sobre</b>. El cliente escribía la cantidad, introducía el sobre con los billetes dentro y el aparato le daba un comprobante con lo que <b>él decía</b> haber puesto. Nadie contaba nada en ese momento. Un equipo abría los sobres después, contaba, comparaba con lo declarado y solo entonces acreditaba. Si la cuenta no coincidía, empezaba la discusión.</p><p>El paso siguiente fue el <b>módulo aceptador de billetes</b> (<i>bill acceptor</i> o <i>cash-in module</i>), que recibe los billetes sueltos, los reconoce y los suma en el acto. El banco ya no depende de lo que el cliente declara: cuenta la máquina. El tercer paso es el <b>reciclador</b> (<i>cash recycler</i>), que además vuelve a entregar esos billetes.</p></div><figure class="fig fig-comparacion" id="03-diagrama-1"><div class="lienzo"><svg viewBox="0 0 600 270" role="img" aria-label="Comparación del depósito en sobre, que se cuenta días después, con el depósito de billetes validados, que se acredita en minutos.">
+<defs><marker id="ca03-1-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="ca03-1-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker></defs>
+<text x="8" y="20" text-anchor="start" class="t t-b" style="font-size:13px">Depósito en sobre</text>
+<rect x="8" y="32" width="128" height="64" rx="8" class="c-fis"/>
+<text x="72.0" y="60.2" text-anchor="middle" class="t t-b" style="font-size:12px">Sobre</text>
+<text x="72.0" y="76.2" text-anchor="middle" class="t" style="font-size:11px">el cliente declara</text>
+<path d="M138 64 L158 64" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#ca03-1-g)"/>
+<rect x="160" y="32" width="128" height="64" rx="8" class="c-fis"/>
+<text x="224.0" y="60.2" text-anchor="middle" class="t t-b" style="font-size:12px">Espera</text>
+<text x="224.0" y="76.2" text-anchor="middle" class="t" style="font-size:11px">en el cajero</text>
+<path d="M290 64 L310 64" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#ca03-1-g)"/>
+<rect x="312" y="32" width="128" height="64" rx="8" class="c-fis"/>
+<text x="376.0" y="60.2" text-anchor="middle" class="t t-b" style="font-size:12px">Conteo</text>
+<text x="376.0" y="76.2" text-anchor="middle" class="t" style="font-size:11px">un equipo, después</text>
+<path d="M442 64 L462 64" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#ca03-1-g)"/>
+<rect x="464" y="32" width="128" height="64" rx="8" class="c-fis"/>
+<text x="528.0" y="60.2" text-anchor="middle" class="t t-b" style="font-size:12px">Saldo</text>
+<text x="528.0" y="76.2" text-anchor="middle" class="t" style="font-size:11px">días más tarde</text>
+<text x="8" y="140" text-anchor="start" class="t t-b" style="font-size:13px">Billetes validados</text>
+<rect x="8" y="152" width="128" height="64" rx="8" class="c-apl"/>
+<text x="72.0" y="180.2" text-anchor="middle" class="t t-b" style="font-size:12px">Billetes sueltos</text>
+<text x="72.0" y="196.2" text-anchor="middle" class="t" style="font-size:11px">en la bandeja</text>
+<path d="M138 184 L158 184" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#ca03-1-apl)"/>
+<rect x="160" y="152" width="128" height="64" rx="8" class="c-apl"/>
+<text x="224.0" y="180.2" text-anchor="middle" class="t t-b" style="font-size:12px">Validación</text>
+<text x="224.0" y="196.2" text-anchor="middle" class="t" style="font-size:11px">en segundos</text>
+<path d="M290 184 L310 184" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#ca03-1-apl)"/>
+<rect x="312" y="152" width="128" height="64" rx="8" class="c-apl"/>
+<text x="376.0" y="180.2" text-anchor="middle" class="t t-b" style="font-size:12px">Custodia</text>
+<text x="376.0" y="196.2" text-anchor="middle" class="t" style="font-size:11px">el cliente confirma</text>
+<path d="M442 184 L462 184" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#ca03-1-apl)"/>
+<rect x="464" y="152" width="128" height="64" rx="8" class="c-apl"/>
+<text x="528.0" y="180.2" text-anchor="middle" class="t t-b" style="font-size:12px">Saldo</text>
+<text x="528.0" y="196.2" text-anchor="middle" class="t" style="font-size:11px">al momento</text>
+<text x="300" y="244" text-anchor="middle" class="t t-m" style="font-size:12px">quien cuenta es la máquina, delante del cliente</text>
+</svg></div><figcaption><b>Del sobre al billete validado.</b> Arriba, el depósito en sobre: la cuenta se hace días después y el saldo espera. Abajo, el depósito de billetes sueltos: el cajero cuenta, revisa y acredita en minutos.</figcaption></figure><div class="prose"><p>El MX-500 del <code>147</code> es de los del segundo y el tercer paso: <b>no recibe sobres ni cheques</b>. Acepta billetes de 1, 5, 10, 20, 50 y 100, hasta <b>200 billetes</b> por operación.</p><div class="tbl"><table><thead><tr><th></th><th>Depósito en sobre</th><th>Billetes validados</th></tr></thead><tbody><tr><td>Quién cuenta</td><td>un equipo, después</td><td>el cajero, delante del cliente</td></tr><tr><td>Qué comprueba</td><td>lo declarado contra lo encontrado</td><td>cada billete: valor, autenticidad y estado</td></tr><tr><td>Cuándo se acredita</td><td>cuando se abre y se cuenta</td><td>al confirmar</td></tr><tr><td>Disputas</td><td>«yo puse más»</td><td>menos, porque hay detalle por billete</td></tr></tbody></table></div></div></section>
+<section><h2>El módulo de aceptación: lectura, validación de autenticidad y billetes sospechosos</h2><div class="prose"><p>El cliente pone el fajo en la <b>bandeja de entrada</b> (<i>input position</i>). El <b>módulo de aceptación</b> (<i>cash-in module</i>) separa los billetes uno a uno y cada uno recorre una pista con varios sensores. Cuáles exactamente depende del fabricante, pero la idea se repite:</p><ul><li><b>Imagen</b>: cámaras o líneas de sensores que comparan el dibujo, las medidas y la posición de los elementos con los modelos de cada billete.</li><li><b>Luz ultravioleta e infrarroja</b> (<b>IR</b>, <i>infrared</i>): algunos elementos solo se ven, o desaparecen, bajo cierta luz. En el billete de 20 dólares, por ejemplo, el hilo de seguridad brilla en verde con luz <b>UV</b> (<i>ultraviolet</i>, ultravioleta).</li><li><b>Magnetismo</b>: ciertas tintas tienen propiedades magnéticas que un sensor detecta.</li><li><b>Grosor y forma</b>: detecta billetes pegados, doblados, con cinta adhesiva o a los que les falta un pedazo.</li></ul><p>El resultado de cada billete se clasifica. La especificación <b>CEN/XFS</b> (<i>eXtensions for Financial Services</i>, extensiones para servicios financieros, del <b>CEN</b>, Comité Europeo de Normalización), el idioma común de los aparatos del cajero que se ve en el <a href="04-xfs.html">capítulo 4</a>, define cuatro <b>niveles</b> de clasificación (<i>note levels</i>) que ayudan a entenderlo:</p><div class="tbl"><table><thead><tr><th>Nivel</th><th>Qué es</th><th>Qué hace el <code>147</code></th></tr></thead><tbody><tr><td><b>1</b></td><td>no reconocido como billete</td><td>lo devuelve al cliente</td></tr><tr><td><b>2</b></td><td>reconocido como falso</td><td>lo retiene; no acredita</td></tr><tr><td><b>3</b></td><td>sospechoso de falso</td><td>lo retiene; no acredita</td></tr><tr><td><b>4</b></td><td>reconocido como auténtico</td><td>lo cuenta; luego se ve si está <b>apto</b> para reciclar</td></tr></tbody></table></div><p>El nivel 4 admite dos destinos. Un billete <b>apto</b> (<i>fit</i>) está en buen estado y puede volver a entregarse. Uno <b>no apto</b> (<i>unfit</i>) es auténtico, pero está gastado, manchado o arrugado: se acredita igual, y se guarda en el casete de rechazo, el <b>C5</b>, para salir del circuito.</p></div><figure class="fig fig-flujo" id="03-diagrama-2"><div class="lienzo"><svg viewBox="0 0 560 500" role="img" aria-label="El billete entra por la bandeja, se separa de los demás, pasa por sensores de imagen, luz, magnetismo y grosor y recibe un nivel: ilegible se devuelve, sospechoso o falso se retiene, auténtico pasa a la custodia.">
+<defs><marker id="ca03-2-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="ca03-2-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="ca03-2-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker></defs>
+<rect x="180" y="8" width="200" height="42" rx="8" class="c-fis"/>
+<text x="280.0" y="33.2" text-anchor="middle" class="t t-b" style="font-size:12px">Bandeja de entrada</text>
+<path d="M280 50 L280 68" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#ca03-2-g)"/>
+<rect x="180" y="70" width="200" height="42" rx="8" class="caja"/>
+<text x="280.0" y="95.2" text-anchor="middle" class="t t-b" style="font-size:12px">Separa de uno en uno</text>
+<path d="M280 112 L280 130" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#ca03-2-g)"/>
+<rect x="60" y="132" width="440" height="100" rx="8" class="c-enl"/>
+<text x="280" y="152" text-anchor="middle" class="t t-b" style="font-size:13px">Sensores</text>
+<rect x="70" y="164" width="100" height="56" rx="8" class="caja"/>
+<text x="120.0" y="188.2" text-anchor="middle" class="t t-b" style="font-size:12px">Imagen</text>
+<text x="120.0" y="204.2" text-anchor="middle" class="t" style="font-size:11px">dibujo y tamaño</text>
+<rect x="177" y="164" width="100" height="56" rx="8" class="caja"/>
+<text x="227.0" y="188.2" text-anchor="middle" class="t t-b" style="font-size:12px">UV / IR</text>
+<text x="227.0" y="204.2" text-anchor="middle" class="t" style="font-size:11px">luz especial</text>
+<rect x="284" y="164" width="100" height="56" rx="8" class="caja"/>
+<text x="334.0" y="188.2" text-anchor="middle" class="t t-b" style="font-size:12px">Magnético</text>
+<text x="334.0" y="204.2" text-anchor="middle" class="t" style="font-size:11px">tintas</text>
+<rect x="391" y="164" width="100" height="56" rx="8" class="caja"/>
+<text x="441.0" y="188.2" text-anchor="middle" class="t t-b" style="font-size:12px">Grosor</text>
+<text x="441.0" y="204.2" text-anchor="middle" class="t" style="font-size:11px">dobles, rotos</text>
+<path d="M280 232 L280 250" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#ca03-2-g)"/>
+<rect x="180" y="252" width="200" height="42" rx="8" class="c-apl"/>
+<text x="280.0" y="277.2" text-anchor="middle" class="t t-b" style="font-size:12px">Nivel del billete</text>
+<path d="M180 273 L96 273 L96 338" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#ca03-2-warm)"/>
+<path d="M280 294 L280 338" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#ca03-2-warm)"/>
+<path d="M380 273 L464 273 L464 338" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#ca03-2-enl)"/>
+<rect x="8" y="340" width="176" height="62" rx="8" class="caja"/>
+<text x="96.0" y="367.2" text-anchor="middle" class="t t-b" style="font-size:12px">1: ilegible</text>
+<text x="96.0" y="383.2" text-anchor="middle" class="t" style="font-size:11px">vuelve a la boca</text>
+<rect x="192" y="340" width="176" height="62" rx="8" class="c-red"/>
+<text x="280.0" y="359.2" text-anchor="middle" class="t t-b" style="font-size:12px">2 y 3: falso o</text>
+<text x="280.0" y="375.2" text-anchor="middle" class="t" style="font-size:11px">sospechoso</text>
+<text x="280.0" y="391.2" text-anchor="middle" class="t" style="font-size:11px">retenido, sin abono</text>
+<rect x="376" y="340" width="176" height="62" rx="8" class="c-apl"/>
+<text x="464.0" y="367.2" text-anchor="middle" class="t t-b" style="font-size:12px">4: auténtico</text>
+<text x="464.0" y="383.2" text-anchor="middle" class="t" style="font-size:11px">a la custodia</text>
+<path d="M464 402 L464 428 L384 428 L384 444" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#ca03-2-enl)"/>
+<path d="M464 402 L464 428 L508 428 L508 444" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#ca03-2-g)"/>
+<rect x="300" y="446" width="148" height="46" rx="8" class="c-enl"/>
+<text x="374.0" y="473.2" text-anchor="middle" class="t t-b" style="font-size:12px">Apto: se recicla</text>
+<rect x="454" y="446" width="100" height="46" rx="8" class="caja"/>
+<text x="504.0" y="465.2" text-anchor="middle" class="t t-b" style="font-size:12px">No apto:</text>
+<text x="504.0" y="481.2" text-anchor="middle" class="t" style="font-size:11px">al C5</text>
+</svg></div><figcaption><b>El camino de un billete dentro del aceptador.</b> Entra, pasa por los sensores y recibe un nivel. Los ilegibles vuelven a la boca, los sospechosos se retienen y los buenos esperan en la custodia la palabra del cliente.</figcaption></figure><div class="prose"><p>El billete de 20 roto de Clotilde es de nivel 1: el cajero no puede saber qué es y se lo devuelve. El de 50 es de nivel 3: parece un billete, pero algo no le cuadra. El cajero <b>lo retiene</b>, no lo suma a su cuenta y le imprime un comprobante de retención. El banco lo manda a analizar según las reglas del país; si resulta auténtico, se acredita. No se devuelve en la boca porque podría volver a circular.</p><p>Ningún sensor es perfecto. Un umbral muy estricto rechaza billetes buenos (un cliente molesto); uno muy permisivo deja pasar falsos (una pérdida). Los fabricantes actualizan los modelos cuando aparece una emisión nueva o un tipo de falsificación; esa actualización es parte del mantenimiento del parque. En la zona euro, el Banco Central Europeo exige que las máquinas que vuelven a poner billetes en circulación hayan sido probadas por los bancos centrales.</p></div></section>
+<section><h2>La custodia: el cliente confirma o le devuelven los billetes</h2><div class="prose"><p>Contados los billetes, el cajero <b>no los guarda todavía</b>. Los deja en la <b>custodia</b> (<i>escrow</i>, también <i>intermediate stacker</i>, apilador intermedio), una zona donde esperan mientras la pantalla muestra el total. Es el momento más importante del depósito: el dinero ya salió de la mano del cliente, pero todavía no es del banco.</p><ul><li>Si el cliente <b>confirma</b>, los billetes van a sus casetes y la operación se envía a acreditar.</li><li>Si <b>cancela</b>, o no contesta a tiempo, los billetes <b>vuelven a la boca</b> (<i>rollback</i>, marcha atrás).</li><li>Los retenidos como sospechosos <b>no vuelven</b>, se confirme o no.</li></ul></div><div class="analogia"><b>Imagínalo así</b><p>La custodia es la <b>bandeja sobre el mostrador</b> donde el cajero de ventanilla apila tus billetes antes de meterlos en su cajón. Mientras están ahí, puedes decir «no, mejor no».</p></div><figure class="fig fig-flujo" id="03-diagrama-3"><div class="lienzo"><svg viewBox="0 0 600 534" role="img" aria-label="Secuencia del depósito con custodia: la clienta mete los billetes, el cajero los valida y los pone en custodia, retiene el billete sospechoso, muestra el total, la clienta confirma, se guardan en los casetes, el host pide el abono y el cajero imprime el comprobante; si cancela, vuelven los billetes.">
+<defs><marker id="ca03-3-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="ca03-3-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="ca03-3-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="ca03-3-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="ca03-3-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker></defs>
+<line x1="70" y1="54" x2="70" y2="526" class="vida"/>
+<line x1="225" y1="54" x2="225" y2="526" class="vida"/>
+<line x1="380" y1="54" x2="380" y2="526" class="vida"/>
+<line x1="528" y1="54" x2="528" y2="526" class="vida"/>
+<rect x="4.0" y="8" width="132" height="46" rx="8" class="c-fis"/>
+<text x="70.0" y="27.2" text-anchor="middle" class="t t-b" style="font-size:12px">Clotilde</text>
+<text x="70.0" y="43.2" text-anchor="middle" class="t" style="font-size:11px">la clienta</text>
+<rect x="159.0" y="8" width="132" height="46" rx="8" class="c-apl"/>
+<text x="225.0" y="27.2" text-anchor="middle" class="t t-b" style="font-size:12px">Cajero</text>
+<text x="225.0" y="43.2" text-anchor="middle" class="t" style="font-size:11px">BEJ00147</text>
+<rect x="314.0" y="8" width="132" height="46" rx="8" class="c-enl"/>
+<text x="380.0" y="27.2" text-anchor="middle" class="t t-b" style="font-size:12px">Aceptador</text>
+<text x="380.0" y="43.2" text-anchor="middle" class="t" style="font-size:11px">y custodia</text>
+<rect x="462.0" y="8" width="132" height="46" rx="8" class="c-red"/>
+<text x="528.0" y="27.2" text-anchor="middle" class="t t-b" style="font-size:12px">Host y core</text>
+<text x="528.0" y="43.2" text-anchor="middle" class="t" style="font-size:11px">Banco Ejemplo</text>
+<text x="147.5" y="80" text-anchor="middle" class="t" style="font-size:11.5px">① mete 1 340,00</text>
+<path d="M74 86 L221 86" style="fill:none;stroke:var(--c-fis);stroke-width:1.8" marker-end="url(#ca03-3-fis)"/>
+<text x="302.5" y="116" text-anchor="middle" class="t" style="font-size:11.5px">② separa y valida</text>
+<path d="M229 122 L376 122" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#ca03-3-apl)"/>
+<text x="302.5" y="152" text-anchor="middle" class="t" style="font-size:11.5px">③ 1 270,00 en custodia</text>
+<path d="M376 158 L229 158" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca03-3-g)"/>
+<text x="225.0" y="188" text-anchor="middle" class="t" style="font-size:11.5px">④ devuelve el de 20 ilegible</text>
+<path d="M376 194 L74 194" style="fill:none;stroke:var(--warm);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca03-3-warm)"/>
+<rect x="250" y="204" width="262" height="24" rx="6" class="c-red"/>
+<text x="381" y="220" text-anchor="middle" class="t" style="font-size:11px">retiene el de 50 sospechoso (C5), sin abono</text>
+<text x="147.5" y="258" text-anchor="middle" class="t" style="font-size:11.5px">⑤ total: ¿confirma?</text>
+<path d="M221 264 L74 264" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#ca03-3-apl)"/>
+<text x="147.5" y="294" text-anchor="middle" class="t" style="font-size:11.5px">⑥ confirma (07:37)</text>
+<path d="M74 300 L221 300" style="fill:none;stroke:var(--c-fis);stroke-width:1.8" marker-end="url(#ca03-3-fis)"/>
+<text x="302.5" y="330" text-anchor="middle" class="t" style="font-size:11.5px">⑦ guarda en casetes</text>
+<path d="M229 336 L376 336" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#ca03-3-apl)"/>
+<text x="376.5" y="366" text-anchor="middle" class="t" style="font-size:11.5px">⑧ solicita el abono</text>
+<path d="M229 372 L524 372" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#ca03-3-red)"/>
+<text x="376.5" y="402" text-anchor="middle" class="t" style="font-size:11.5px">⑨ abonado</text>
+<path d="M524 408 L229 408" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca03-3-g)"/>
+<text x="147.5" y="438" text-anchor="middle" class="t" style="font-size:11.5px">⑩ comprobante</text>
+<path d="M221 444 L74 444" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#ca03-3-apl)"/>
+<rect x="8.0" y="466" width="434.0" height="26" rx="6" class="caja"/>
+<text x="225.0" y="483" text-anchor="middle" class="t" style="font-size:11px">si cancela: vuelven los de la custodia</text>
+</svg></div><figcaption><b>El depósito con custodia, paso a paso.</b> Los billetes van a la custodia y la pantalla pide la confirmación. Solo después de confirmar se guardan y se pide el abono al <i>host</i> de cajeros (<i>ATM host</i>, el sistema central que los maneja), que lo pasa al <i>core</i>, el sistema central de cuentas. Si el cliente cancela, vuelven los de la custodia.</figcaption></figure><div class="prose"><p>La pantalla de Clotilde, a las 07:36, decía:</p><div class="tbl"><table><thead><tr><th>Línea</th><th>Valor</th></tr></thead><tbody><tr><td>Billetes aceptados</td><td><b>70</b> (2 de 100, 8 de 50, 20 de 20, 22 de 10, 8 de 5, 10 de 1)</td></tr><tr><td>Total por acreditar</td><td><b>1 270,00</b></td></tr><tr><td>Billetes devueltos</td><td>1 (no se pudo leer)</td></tr><tr><td>Billetes retenidos</td><td>1 de 50 (en revisión)</td></tr></tbody></table></div><p>Ella confirma a las 07:37. La suma de todo cierra: 1 270 acreditados, más 20 devueltos, más 50 retenidos, son los <b>1 340</b> que metió. Guardar el comprobante importa: es su prueba si después pregunta por el billete retenido.</p><h3>Lo que puede fallar</h3><p>El dinero está entre dos manos durante esos segundos, y por eso el módulo guarda constancia de cada paso en el <b>diario electrónico</b> (<i>electronic journal</i>). Si la luz se va con billetes en custodia, o se atascan al guardarlos, el cajero no puede fingir que no pasó nada: el <b>conteo</b> queda abierto y se resuelve con el cuadre (<a href="09-abastecimiento-de-efectivo.html">capítulo 9</a>) y el reclamo (<a href="12-reclamos-y-fraude.html">capítulo 12</a>).</p></div><div class="lab" id="03-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Deposita</h3></div><p class="hint">Arma un fajo (el que viene es distinto del de Clotilde): cuántos billetes de cada valor, cuántos rotos y cuántos sospechosos. Antes de meterlo, escribe cuánto crees que se acreditará. Después pásalo por el cajero y decide si confirmas o cancelas.</p><style>
+[id="03-lab-1"] .ca03a-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+[id="03-lab-1"] .ca03a-g label{display:grid;gap:2px;font:500 .82rem var(--f-display)}
+[id="03-lab-1"] input[type=number],[id="03-lab-1"] select{font:500 .95rem var(--f-mono);padding:5px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;width:100%;box-sizing:border-box}
+[id="03-lab-1"] .ca03a-z{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:8px}
+[id="03-lab-1"] .ca03a-c{border:1.5px solid var(--line);border-radius:10px;background:var(--card);padding:8px 10px;font:500 .84rem var(--f-mono);min-height:90px;overflow-wrap:anywhere}
+[id="03-lab-1"] .ca03a-c h4{margin:0 0 4px;font:700 .85rem var(--f-display)}
+[id="03-lab-1"] .ca03a-on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+</style>
+<p class="hint">Billetes que metes, por valor (auténticos). Debajo, los que van rotos y los sospechosos.</p>
+<div class="ca03a-g">
+<label>de 1<input type="number" id="ca03a-n1" min="0" max="200" value="6"></label>
+<label>de 5<input type="number" id="ca03a-n5" min="0" max="200" value="4"></label>
+<label>de 10<input type="number" id="ca03a-n10" min="0" max="200" value="15"></label>
+<label>de 20<input type="number" id="ca03a-n20" min="0" max="200" value="12"></label>
+<label>de 50<input type="number" id="ca03a-n50" min="0" max="200" value="5"></label>
+<label>de 100<input type="number" id="ca03a-n100" min="0" max="200" value="1"></label>
+</div>
+<div class="opciones"><label>Billete roto (ilegible) <select id="ca03a-rv"><option value="0">ninguno</option><option value="1">de 1</option><option value="5">de 5</option><option value="10" selected>de 10</option><option value="20">de 20</option><option value="50">de 50</option><option value="100">de 100</option></select></label>
+<label>Billete sospechoso <select id="ca03a-sv"><option value="0">ninguno</option><option value="1">de 1</option><option value="5">de 5</option><option value="10">de 10</option><option value="20" selected>de 20</option><option value="50">de 50</option><option value="100">de 100</option></select></label></div>
+<div class="opciones"><label>Antes de meterlo: ¿cuánto crees que se acreditará si confirmas? <input type="number" id="ca03a-ap" min="0" step="1" placeholder="escribe un número"></label></div>
+<div class="btns"><button type="button" class="primary" id="ca03a-m">Meter el fajo</button><button type="button" id="ca03a-ok" disabled>Confirmar</button><button type="button" id="ca03a-no" disabled>Cancelar</button><button type="button" id="ca03a-r">Reiniciar</button></div>
+<div class="readout texto" id="ca03a-h" aria-live="polite"></div>
+<div class="ca03a-z">
+<div class="ca03a-c" id="ca03a-c1"><h4>Boca (vuelve a tus manos)</h4><div id="ca03a-boca">—</div></div>
+<div class="ca03a-c" id="ca03a-c2"><h4>Custodia (espera)</h4><div id="ca03a-cus">—</div></div>
+<div class="ca03a-c" id="ca03a-c3"><h4>Casetes</h4><div id="ca03a-cas">—</div></div>
+<div class="ca03a-c" id="ca03a-c4"><h4>Cuenta 11-0058734-2</h4><div id="ca03a-cta">Saldo: 4 812,35</div></div>
+</div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Programa la custodia de un depósito</h3></div><p>En la carpeta <code>cajeros-automaticos</code> del <a href="01-el-mapa-del-cajero.html">cap. 1</a>, con el entorno activado. Usa solo la biblioteca estándar.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>cd $HOME\cajeros-automaticos</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\Activate.ps1</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/cajeros-automaticos</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Guarda como <code>cap03_deposito.py</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># Un depósito con custodia: clasifica, muestra el total y confirma o devuelve.</span>
+<span class="ln">from collections import Counter</span>
+<span class="ln"></span>
+<span class="ln">RECICLABLES = {10, 20, 50}</span>
+<span class="ln"></span>
+<span class="ln"># Cada billete: (valor, nivel XFS, apto). Nivel 1 ilegible, 3 sospechoso, 4 auténtico.</span>
+<span class="ln">fajo = [(100, 4, True)] * 2 + [(50, 4, True)] * 8 + [(20, 4, True)] * 19 + [(20, 4, False)]</span>
+<span class="ln">fajo += [(10, 4, True)] * 20 + [(10, 4, False)] * 2 + [(5, 4, True)] * 8 + [(1, 4, True)] * 10</span>
+<span class="ln">fajo += [(20, 1, False), (50, 3, False)]</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def clasificar(billetes):</span>
+<span class="ln">    custodia = [b for b in billetes if b[1] == 4]</span>
+<span class="ln">    devueltos = [b for b in billetes if b[1] == 1]</span>
+<span class="ln">    retenidos = [b for b in billetes if b[1] in (2, 3)]</span>
+<span class="ln">    return custodia, devueltos, retenidos</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def suma(billetes):</span>
+<span class="ln">    return sum(v for v, _, _ in billetes)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def guardar(custodia):</span>
+<span class="ln">    casetes = Counter()</span>
+<span class="ln">    for valor, _, apto in custodia:</span>
+<span class="ln">        if apto and valor in RECICLABLES:</span>
+<span class="ln">            destino = {10: "C1", 20: "C2/C3", 50: "C4"}[valor]</span>
+<span class="ln">        else:</span>
+<span class="ln">            destino = "C5"</span>
+<span class="ln">        casetes[destino] += valor</span>
+<span class="ln">    return casetes</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">custodia, devueltos, retenidos = clasificar(fajo)</span>
+<span class="ln">print(f"metido {suma(fajo)}  en custodia {suma(custodia)} ({len(custodia)} billetes)")</span>
+<span class="ln">print(f"devuelto {suma(devueltos)}  retenido {suma(retenidos)}")</span>
+<span class="ln"></span>
+<span class="ln">respuesta = input("¿Confirmar el depósito? (s/n): ").strip().lower()</span>
+<span class="ln">if respuesta == "s":</span>
+<span class="ln">    casetes = guardar(custodia)</span>
+<span class="ln">    print("guardado:", dict(sorted(casetes.items())))</span>
+<span class="ln">    print("acreditado:", suma(custodia))</span>
+<span class="ln">    assert sum(casetes.values()) == suma(custodia)</span>
+<span class="ln">else:</span>
+<span class="ln">    print("vuelven a la boca:", suma(custodia), "(lo retenido no vuelve)")</span>
+<span class="ln">assert suma(custodia) + suma(devueltos) + suma(retenidos) == suma(fajo)</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 46 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Ejecútalo:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python cap03_deposito.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Contesta <code>s</code> y anota cuánto va a cada casete y cuánto al C5.</span></li><li><span>Vuelve a correrlo y contesta <code>n</code>.</span></li><li><span>Cambia el billete sospechoso a nivel <code>4</code> y mira qué cambia en lo acreditado.</span></li></ol><p><b>Qué observar:</b> el total siempre cierra: lo metido es igual a lo que está en custodia, más lo devuelto, más lo retenido. Al cancelar, los billetes retenidos no regresan. Y un billete auténtico pero no apto se acredita igual, aunque termina en el C5.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Mira cómo se reconoce un billete</h3></div><p>La oficina de Estados Unidos que educa sobre su moneda publica, sin registro, los elementos de seguridad de cada denominación. Abre la <a href="https://www.uscurrency.gov/denominations/20" target="_blank" rel="noopener">página del billete de 20 dólares</a>.</p><ol class="steps"><li><span>Busca el hilo de seguridad, la marca de agua y la tinta que cambia de color.</span></li><li><span>Para cada uno, piensa qué sensor del cajero podría comprobarlo y cuál necesita a una persona.</span></li><li><span>Abre la <a href="https://www.uscurrency.gov/denominations/50" target="_blank" rel="noopener">página del billete de 50 dólares</a> y compara.</span></li></ol><p><b>Qué observar:</b> un billete lleva varias señales distintas a propósito: el falsificador tiene que imitar todas y la máquina comprobar varias. Algunas, como mirarlo a contraluz, están pensadas para personas, no para una máquina.</p></div></section>
+<section><h2>El reciclador: los billetes de un depósito salen en el siguiente retiro</h2><div class="prose"><p>Un cajero multifunción que solo recibe depósitos guarda los billetes en un casete aparte: allí se quedan hasta que pasa la transportadora. Un <b>reciclador</b> (<i>cash recycler</i>) hace algo distinto: los billetes <b>aptos</b> de los valores que también entrega van a los mismos casetes de los retiros y <b>vuelven a salir</b>. En el MX-500 los casetes C1 a C4 son <b>reciclables</b>; el C5 recibe lo que no se recicla.</p><div class="tbl"><table><thead><tr><th>Billete depositado</th><th>Destino en el <code>147</code></th><th>¿Sale en un retiro?</th></tr></thead><tbody><tr><td>10 apto</td><td>C1</td><td>sí</td></tr><tr><td>20 apto</td><td>C2 o C3</td><td>sí</td></tr><tr><td>50 apto</td><td>C4</td><td>sí</td></tr><tr><td>10, 20 o 50 no apto</td><td>C5</td><td>no</td></tr><tr><td>1, 5 o 100</td><td>C5</td><td>no</td></tr><tr><td>sospechoso (nivel 2 o 3)</td><td>retenido en el C5</td><td>no</td></tr></tbody></table></div><p>De los 1 270 de Clotilde, <b>47 billetes por 980</b> quedan listos para reciclar (20 de 10, 19 de 20 y 8 de 50) y <b>23 por 290</b> van al C5 (los de 1, 5 y 100, y tres de 10 y 20 gastados).</p></div><figure class="fig fig-flujo" id="03-diagrama-4"><div class="lienzo"><svg viewBox="0 0 600 380" role="img" aria-label="Ciclo del reciclaje: depósito, validación, casetes C1 a C4, retiro del siguiente cliente; lo no apto, los billetes de 1, 5 y 100 y los sospechosos van al C5, y la transportadora carga los casetes y retira el C5.">
+<defs><marker id="ca03-4-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="ca03-4-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="ca03-4-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="ca03-4-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="ca03-4-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="10" y="20" width="150" height="56" rx="8" class="c-fis"/>
+<text x="85.0" y="44.2" text-anchor="middle" class="t t-b" style="font-size:12px">Depósito</text>
+<text x="85.0" y="60.2" text-anchor="middle" class="t" style="font-size:11px">de Clotilde</text>
+<rect x="205" y="20" width="150" height="56" rx="8" class="c-apl"/>
+<text x="280.0" y="44.2" text-anchor="middle" class="t t-b" style="font-size:12px">Validación</text>
+<text x="280.0" y="60.2" text-anchor="middle" class="t" style="font-size:11px">y custodia</text>
+<rect x="400" y="20" width="150" height="56" rx="8" class="c-enl"/>
+<text x="475.0" y="44.2" text-anchor="middle" class="t t-b" style="font-size:12px">Casetes</text>
+<text x="475.0" y="60.2" text-anchor="middle" class="t" style="font-size:11px">C1 a C4</text>
+<path d="M160 48 L202 48" style="fill:none;stroke:var(--c-fis);stroke-width:1.8" marker-end="url(#ca03-4-fis)"/>
+<path d="M355 48 L397 48" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#ca03-4-apl)"/>
+<rect x="400" y="160" width="150" height="56" rx="8" class="c-tra"/>
+<text x="475.0" y="184.2" text-anchor="middle" class="t t-b" style="font-size:12px">Retiro de otro</text>
+<text x="475.0" y="200.2" text-anchor="middle" class="t" style="font-size:11px">cliente</text>
+<path d="M475 76 L475 157" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#ca03-4-enl)"/>
+<rect x="205" y="160" width="150" height="56" rx="8" class="c-red"/>
+<text x="280.0" y="184.2" text-anchor="middle" class="t t-b" style="font-size:12px">C5: rechazo</text>
+<text x="280.0" y="200.2" text-anchor="middle" class="t" style="font-size:11px">y retención</text>
+<path d="M280 76 L280 157" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#ca03-4-warm)"/>
+<text x="286" y="112" text-anchor="start" class="t" style="font-size:11px">no apto, 1, 5, 100,</text>
+<text x="286" y="127" text-anchor="start" class="t" style="font-size:11px">sospechoso</text>
+<rect x="140" y="292" width="330" height="56" rx="8" class="caja"/>
+<text x="305.0" y="316.2" text-anchor="middle" class="t t-b" style="font-size:12px">Transportadora (lunes y jueves)</text>
+<text x="305.0" y="332.2" text-anchor="middle" class="t" style="font-size:11px">carga, retira y cuenta</text>
+<path d="M280 216 L280 289" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#ca03-4-warm)"/>
+<path d="M470 320 L576 320 L576 48 L553 48" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca03-4-g)"/>
+<text x="570" y="240" text-anchor="end" class="t" style="font-size:11px">carga</text>
+<text x="300" y="372" text-anchor="middle" class="t t-m" style="font-size:11px">lo cargado, lo que sale y lo que entra se cuadran</text>
+</svg></div><figcaption><b>El ciclo del reciclaje.</b> El depósito de un cliente pasa por la validación y entra a los casetes; el retiro del siguiente sale de ahí. Lo que no sirve para reciclar, al C5. La transportadora ajusta lo que sobra o falta.</figcaption></figure><div class="prose"><p>Para que funcione hace falta que la máquina que acepta y la que entrega <b>compartan casetes</b>. En el lenguaje XFS se llama <b>dispositivo compuesto</b> (<i>compound device</i>): el dispensador y el aceptador son dos funciones que se presentan por separado, pero son el mismo aparato por dentro.</p><h3>¿Cuánto ahorra?</h3><p>El efectivo quieto cuesta: cada dólar en el cajero no está invertido. Si parte de lo que se retira vuelve a entrar, hay que cargar menos y visitar menos. La regla es sencilla para un ciclo entre dos cargas:</p><div class="math-display">\text{carga necesaria} \approx \max_{k \le n} \sum_{d=1}^{k} (R_d - D_d)</div><p>donde <i>n</i> son los días entre cargas, <i>d</i> numera cada día desde la carga, <span class="math">R_d</span> es lo que se retira ese día y <span class="math">D_d</span> lo que se deposita en billetes reciclables. Se suma día a día hasta el día <i>k</i> y se toma el peor acumulado. En el <code>147</code>, los depósitos reciclados devuelven en promedio un <b>12 %</b> de lo retirado. Es poco comparado con un comercio donde casi todo entra y sale, pero suma.</p><p>Cargar menos no es gratis: el reciclador es más caro de comprar y mantener, y si entran demasiados billetes se <b>llenan los casetes</b> y deja de aceptar. Cada casete admite 2 200 billetes.</p></div><div class="lab" id="03-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Reciclar o no</h3></div><p class="hint">Mueve cuánto se retira y cuánto se deposita en el <code>147</code> y cuántos días pasan entre cargas. Antes de ver el resultado, apuesta cuánto ahorra al año el reciclador en dinero quieto frente a un dispensador.</p><style>
+[id="03-lab-2"] select{font:500 .9rem var(--f-display);padding:4px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;max-width:100%}
+[id="03-lab-2"] canvas{width:100%;display:block}
+</style>
+<div class="ctls">
+<label class="ctl">Retiros de la semana <output id="ca03b-r-o"></output><input type="range" id="ca03b-r" min="0" max="200" value="100" step="5"></label>
+<label class="ctl">Depósitos reciclables, % de lo retirado <output id="ca03b-d-o"></output><input type="range" id="ca03b-d" min="0" max="150" value="12" step="1"></label>
+<label class="ctl">Días entre cargas <output id="ca03b-n-o"></output><input type="range" id="ca03b-n" min="1" max="7" value="3" step="1"></label>
+<label class="ctl">Margen de seguridad <output id="ca03b-m-o"></output><input type="range" id="ca03b-m" min="0" max="50" value="15" step="5"></label>
+</div>
+<div class="opciones"><label>Antes de ver: con estos valores, ¿cuánto ahorra al año el reciclador en costo del dinero quieto (6 % anual)? <select id="ca03b-ap"><option value="">— elige —</option><option value="0">menos de 500</option><option value="1">de 500 a 2 000</option><option value="2">más de 2 000</option></select></label></div>
+<div class="btns"><button type="button" class="primary" id="ca03b-v">Ver resultado</button></div>
+<canvas id="ca03b-c" role="img" aria-label="Gráfica del efectivo que queda en el cajero día a día tras cada carga, para un dispensador y un reciclador"></canvas>
+<div class="legend"><span><i style="background:var(--c-red)"></i>dispensador</span><span><i style="background:var(--c-enl)"></i>reciclador</span></div>
+<div class="readout texto" id="ca03b-h" aria-live="polite"></div></div></section>
+<section><h2>Depósitos a cuenta propia y de terceros, y cuándo se acredita el saldo</h2><div class="prose"><p>Un cajero puede acreditar en tres situaciones distintas:</p><div class="tbl"><table><thead><tr><th>Depósito</th><th>Cómo se identifica</th><th>Qué se cuida</th></tr></thead><tbody><tr><td><b>A cuenta propia</b></td><td>con tarjeta y <b>PIN</b> (<i>Personal Identification Number</i>, la clave secreta)</td><td>que la cuenta sea del titular de la tarjeta</td></tr><tr><td><b>A cuenta de un tercero</b></td><td>se teclea el número y el cajero muestra el nombre, a veces recortado</td><td>que no se abone a una cuenta equivocada; límites y origen de los fondos</td></tr><tr><td><b>A la cuenta de un comercio</b></td><td>tarjeta de depósito o número de cuenta</td><td>identificar quién deposita para los controles</td></tr></tbody></table></div><p>Clotilde teclea el número de la cuenta de la panadería y confirma el nombre que aparece en la pantalla. Cuando el dinero entra por efectivo, muchos países piden además identificar a quien deposita a partir de cierto monto, por las reglas contra el lavado de dinero (tema de <a href="https://aaramirez.github.io/prevencion-de-lavado/temario.html" target="_blank" rel="noopener">Prevención de lavado</a>).</p><p><b>¿Cuándo está disponible?</b> Depende del banco y de qué entró. En este curso, los billetes validados se acreditan <b>al momento</b>: el <i>host</i> de cajeros pide el abono al <i>core</i> y la panadería ve el saldo. Si el depósito fuera en sobre o en cheque, primero habría que contar o cobrar.</p></div><figure class="fig fig-comparacion" id="03-diagrama-5"><div class="lienzo"><svg viewBox="0 0 600 240" role="img" aria-label="Línea de tiempo de cuándo se abona: billetes validados al confirmar, sobre cuando alguien lo abre y cuenta, cheque cuando paga el banco girador.">
+<defs><marker id="ca03-5-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+<path d="M140 30 L590 30" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#ca03-5-g)"/>
+<text x="140" y="18" text-anchor="start" class="t" style="font-size:11px">depósito</text>
+<text x="590" y="18" text-anchor="end" class="t" style="font-size:11px">más tarde</text>
+<text x="8" y="78" text-anchor="start" class="t t-b" style="font-size:12px">Billetes validados</text>
+<rect x="158" y="52" width="140" height="44" rx="8" class="c-apl"/>
+<text x="228.0" y="78.2" text-anchor="middle" class="t t-b" style="font-size:12px">al confirmar</text>
+<text x="8" y="140" text-anchor="start" class="t t-b" style="font-size:12px">Sobre</text>
+<path d="M150 136 L326 136" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca03-5-g)"/>
+<rect x="330" y="114" width="140" height="44" rx="8" class="c-fis"/>
+<text x="400.0" y="140.2" text-anchor="middle" class="t t-b" style="font-size:12px">al abrirlo y contar</text>
+<text x="8" y="202" text-anchor="start" class="t t-b" style="font-size:12px">Cheque</text>
+<path d="M150 198 L441 198" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca03-5-g)"/>
+<rect x="445" y="176" width="140" height="44" rx="8" class="c-red"/>
+<text x="515.0" y="202.2" text-anchor="middle" class="t t-b" style="font-size:12px">al cobrarse</text>
+</svg></div><figcaption><b>Cuándo aparece el saldo.</b> Cuanto más se puede comprobar en el momento, antes se abona. Los billetes validados, al confirmar; el sobre, cuando alguien lo abre; el cheque, cuando el banco del que lo giró paga.</figcaption></figure><div class="prose"><p>El banco mantiene además su propia red de seguridad: si el abono no llega (el <i>host</i> se cae después de guardar los billetes), el depósito queda registrado en el diario y en los contadores del cajero para corregirlo en el cuadre. En el núcleo de banca, abonar y cuadrar lo trata <a href="https://aaramirez.github.io/core-bancario/07-motor-contable.html" target="_blank" rel="noopener">Core bancario, cap. 7</a>.</p></div></section>
+<section><h2>Cheques en el cajero, en una sección</h2><div class="prose"><p>Un <b>cheque</b> (<i>check</i>) no es dinero en la mano: es una orden para que otro banco pague. Los cajeros que aceptan cheques usan un módulo que los escanea, lee la línea inferior impresa con tinta magnética (<b>MICR</b>, <i>Magnetic Ink Character Recognition</i>, reconocimiento de caracteres en tinta magnética) y guarda la imagen. El cliente confirma el monto leído y el cajero devuelve o guarda el papel. El saldo no se puede usar hasta que el cheque se cobra.</p><p>En Estados Unidos, la ley <i>Check 21</i> (firmada en 2003 y en vigor desde octubre de 2004) creó el <b>cheque sustituto</b> (<i>substitute check</i>), una copia en papel hecha a partir de la imagen, que vale legalmente como el original; así los bancos pueden enviarse imágenes en lugar del papel. El MX-500 del curso <b>no recibe cheques</b>.</p></div><div class="ml"><b>En la práctica</b><p>Si atiendes al cliente que dice «el cajero se quedó con un billete», pide el comprobante de retención y el número de cajero, fecha y hora: el billete está identificado y en custodia del banco, no perdido. Si eres de operaciones, mira cada semana cuántos billetes devuelve o retiene cada cajero: un salto suele ser un sensor sucio antes que una ola de falsos.</p><p>Si los rechazos suben de golpe en un cajero de zona comercial, mira también cómo llegan los fajos: billetes húmedos, grapados o con ligas se resuelven con un aviso en pantalla y una limpieza de sensores.</p></div><div class="prose"><p><b>Lo que te llevas:</b> Un cajero que recibe billetes se vuelve un pequeño centro de efectivo: cada billete que acepta tiene que poder probarse auténtico y cuadrar.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué pasa con un billete que el cajero no puede reconocer?</summary><p>Se devuelve al cliente por la boca; no se cuenta.</p></details><details><summary>¿Y con uno sospechoso de falso?</summary><p>Se retiene, no se acredita y queda identificado en un comprobante para que el banco lo analice.</p></details><details><summary>¿Para qué sirve la custodia?</summary><p>Para que el cliente vea el total y decida antes de que el dinero entre definitivamente al cajero.</p></details><details><summary>¿Cuándo un billete auténtico no se recicla?</summary><p>Cuando está gastado o dañado (no apto) o es de un valor que el cajero no entrega, como los de 1, 5 y 100 en el <code>147</code>.</p></details><details><summary>¿Por qué los depósitos reducen la carga de un reciclador?</summary><p>Porque parte de lo retirado vuelve a salir de billetes que ya están dentro, así que hay que llevar menos.</p></details><details><summary>¿Cuándo aparece en la cuenta un depósito de billetes validados del <code>147</code>?</summary><p>Al momento, después de que el cliente confirma.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es una <b>marca de agua</b> y cómo se fabrica en el papel del billete?<small>Pista: busca «watermark banknote paper mould».</small></li><li>¿Quién decide que un billete está demasiado gastado para seguir circulando?<small>Pista: busca «banknote fitness standards».</small></li><li>¿Qué hace el banco central con los billetes falsos que le envían los bancos?<small>Pista: busca «counterfeit banknote reporting».</small></li><li>¿Cómo se miden las tasas de falsa aceptación y falso rechazo de un validador de billetes?<small>Pista: busca «false accept false reject rate».</small></li><li>¿Qué es el lavado de dinero en efectivo fraccionado?<small>Pista: busca «structuring cash deposits».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://www.cencenelec.eu/media/CEN-CENELEC/AreasOfWork/CEN%20sectors/Digital%20Society/CWA%20Download%20Area/XFS/16926-15.pdf" target="_blank" rel="noopener">CEN CWA 16926-15: módulo de aceptación de billetes en XFS 3.40 (PDF, inglés) <small>norma</small></a><a class="vid" href="https://www.ecb.europa.eu/euro/cashprof/cashhand/recycling/html/index.en.html" target="_blank" rel="noopener">Banco Central Europeo: recirculación de billetes (inglés) <small>lectura</small></a><a class="vid" href="https://www.uscurrency.gov/denominations/20" target="_blank" rel="noopener">US Currency Education Program: billete de 20 dólares (inglés) <small>lectura</small></a><a class="vid" href="https://www.federalreserve.gov/paymentsystems/regcc-faq-check21.htm" target="_blank" rel="noopener">Federal Reserve: preguntas sobre Check 21 (inglés) <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/banca/14-cajeros-automaticos.html" target="_blank" rel="noopener">Cómo funciona un banco, cap. 14: redes de cajeros automáticos <small>lectura</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const V=[1,5,10,20,50,100],SALDO=481235;
+  const din=c=>{const n=Math.round(c);const e=Math.floor(n/100),d=n%100;return String(e).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+','+String(d).padStart(2,'0');};
+  let est=null;
+  function leer(){
+    const q={};V.forEach(v=>{let n=parseInt($('#ca03a-n'+v).value,10);if(!(n>0))n=0;if(n>200)n=200;q[v]=n;});
+    return {q,roto:+$('#ca03a-rv').value,sos:+$('#ca03a-sv').value};
+  }
+  function cajas(boca,cus,cas,cta,on){
+    $('#ca03a-boca').innerHTML=boca;$('#ca03a-cus').innerHTML=cus;$('#ca03a-cas').innerHTML=cas;$('#ca03a-cta').innerHTML=cta;
+    [1,2,3,4].forEach(k=>$('#ca03a-c'+k).className='ca03a-c'+(on.includes(k)?' ca03a-on':''));
+  }
+  const base='Saldo: '+din(SALDO);
+  function limpiar(msg){est=null;$('#ca03a-ok').disabled=true;$('#ca03a-no').disabled=true;$('#ca03a-h').innerHTML=msg;cajas('—','—','—',base,[]);}
+  function meter(){
+    const d=leer(),ap=$('#ca03a-ap').value;
+    const acept=V.reduce((s,v)=>s+d.q[v],0),total=acept+(d.roto?1:0)+(d.sos?1:0);
+    if(ap===''){limpiar('<span class="warn">Escribe primero tu apuesta.</span>');return;}
+    if(total===0){limpiar('<span class="warn">No has puesto ningún billete.</span>');return;}
+    if(total>200){limpiar('<span class="warn">Son '+total+' billetes: el cajero admite hasta 200 por operación. Los devuelve sin contar.</span>');return;}
+    const monto=V.reduce((s,v)=>s+v*d.q[v],0)*100;
+    est={d,monto,acept,apuesta:Math.round(parseFloat(ap)*100)};
+    $('#ca03a-ok').disabled=acept===0;$('#ca03a-no').disabled=false;
+    const boca=d.roto?'1 billete de '+d.roto+' (ilegible)':'nada';
+    const cus=V.filter(v=>d.q[v]).map(v=>d.q[v]+' de '+v).join('<br>')||'vacía';
+    const cas=d.sos?'C5 (retenido): 1 de '+d.sos:'—';
+    cajas(boca,cus,cas,base,[1,2]);
+    let h='<span class="big">En pantalla: '+din(monto)+'</span><span>'+acept+' billetes en custodia.';
+    if(d.roto)h+=' Devuelto por ilegible: '+d.roto+'.';
+    if(d.sos)h+=' Retenido por sospechoso: '+d.sos+' (no se acredita).';
+    h+='</span><span>'+(acept?'¿Confirmas o cancelas?':'No hay nada que acreditar. Cancela para terminar.')+'</span>';
+    $('#ca03a-h').innerHTML=h;
+  }
+  function confirmar(){
+    if(!est)return;const q=est.d.q;
+    const rec={C1:q[10],C2:q[20],C4:q[50]};
+    const c5=V.filter(v=>![10,20,50].includes(v)&&q[v]).map(v=>q[v]+' de '+v);
+    if(est.d.sos)c5.push('1 sospechoso de '+est.d.sos+' (retenido)');
+    const cas=[rec.C1?'C1: '+rec.C1+' de 10':'',rec.C2?'C2/C3: '+rec.C2+' de 20':'',rec.C4?'C4: '+rec.C4+' de 50':'',c5.length?'C5: '+c5.join(', '):''].filter(Boolean).join('<br>');
+    cajas(est.d.roto?'1 billete de '+est.d.roto+' (ilegible)':'nada','vacía',cas,base+'<br>+ '+din(est.monto)+'<br><b>Nuevo: '+din(SALDO+est.monto)+'</b>',[3,4]);
+    const ok=est.apuesta===est.monto;
+    $('#ca03a-h').innerHTML='<span class="big">Acreditado: '+din(est.monto)+'</span><span>'+(ok?'Tu apuesta era exacta.':'Apostaste '+din(est.apuesta)+': la diferencia es '+din(Math.abs(est.monto-est.apuesta))+'.')+' Solo se acredita lo que quedó en custodia; lo ilegible vuelve y lo sospechoso se retiene. En este ejemplo se supone que los 10, 20 y 50 están aptos.</span>';
+    $('#ca03a-ok').disabled=true;$('#ca03a-no').disabled=true;est=null;
+  }
+  function cancelar(){
+    if(!est)return;const e=est;
+    const vuelven=e.d.q;
+    const boca=V.filter(v=>vuelven[v]).map(v=>vuelven[v]+' de '+v).join('<br>')+(e.d.roto?'<br>1 de '+e.d.roto+' (ilegible)':'')||'nada';
+    cajas(boca,'vacía',e.d.sos?'C5 (retenido): 1 de '+e.d.sos:'—',base+'<br>sin cambios',[1]);
+    $('#ca03a-h').innerHTML='<span class="big">Operación cancelada</span><span>Vuelven los '+e.acept+' billetes de la custodia ('+din(e.monto)+'). El saldo no cambia'+(e.d.sos?', y el billete sospechoso no regresa aunque canceles':'')+'.</span>';
+    $('#ca03a-ok').disabled=true;$('#ca03a-no').disabled=true;est=null;
+  }
+  const inicio='<span>Arma el fajo, escribe tu apuesta y mételo.</span>';
+  $('#ca03a-m').addEventListener('click',meter);
+  $('#ca03a-ok').addEventListener('click',confirmar);
+  $('#ca03a-no').addEventListener('click',cancelar);
+  $('#ca03a-r').addEventListener('click',()=>{const def={1:6,5:4,10:15,20:12,50:5,100:1};V.forEach(v=>$('#ca03a-n'+v).value=def[v]);$('#ca03a-rv').value='10';$('#ca03a-sv').value='20';$('#ca03a-ap').value='';limpiar(inicio);});
+  V.map(v=>'#ca03a-n'+v).concat(['#ca03a-rv','#ca03a-sv']).forEach(s=>$(s).addEventListener('input',()=>limpiar(inicio)));
+  limpiar(inicio);
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,short}=window.Lab;
+  const SEM=[9200,8400,8800,9600,16400,18200,11600],TOT=82200,CAP=4*2200;
+  const din=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+  let visto=false;
+  function calc(){
+    const esc=+$('#ca03b-r').value/100,d=+$('#ca03b-d').value/100,n=+$('#ca03b-n').value,m=+$('#ca03b-m').value/100;
+    // Se toma la ventana de n días más exigente de la semana normal del 147
+    const dias=SEM.map(x=>x*esc);
+    function ventana(neto){
+      let peor=0,ini=0;
+      for(let s=0;s<7;s++){let ac=0,max=0;for(let k=0;k<n;k++){ac+=dias[(s+k)%7]*neto;max=Math.max(max,ac);}if(max>peor){peor=max;ini=s;}}
+      return {peor,ini};
+    }
+    const a=ventana(1),b=ventana(1-d);
+    const cargaA=a.peor*(1+m),cargaB=Math.max(0,b.peor)*(1+m);
+    const serie=(carga,neto,ini)=>{const r=[carga];let c=carga;for(let k=0;k<n;k++){c-=dias[(ini+k)%7]*neto;r.push(c);}return r;};
+    return {cargaA,cargaB,sa:serie(cargaA,1,a.ini),sb:serie(cargaB,1-d,a.ini),n,d,esc};
+  }
+  function draw(ctx,w,h){
+    const c=calc();
+    const max=Math.max(1000,...c.sa,...(visto?c.sb:[0]));
+    const F=frame(ctx,w,h,{x0:0,x1:c.n,y0:0,y1:max*1.1,sx:1,etiqueta:v=>v>=1000?short(v/1000)+'k':short(v)});
+    const linea=(s,color)=>{ctx.strokeStyle=color;ctx.lineWidth=2.5;ctx.beginPath();s.forEach((y,i)=>{const px=F.X(i),py=F.Y(Math.max(0,y));i?ctx.lineTo(px,py):ctx.moveTo(px,py);});ctx.stroke();};
+    F.clip();
+    if(visto){linea(c.sa,tok('--c-red'));linea(c.sb,tok('--c-enl'));}
+    ctx.restore();
+  }
+  const redraw=canvasWidget($('#ca03b-c'),w=>w<520?0.75:0.45,draw);
+  function texto(){
+    const c=calc(),h=$('#ca03b-h');
+    $('#ca03b-r-o').textContent=din(TOT*c.esc);
+    $('#ca03b-d-o').textContent=Math.round(c.d*100)+' %';
+    $('#ca03b-n-o').textContent=c.n;
+    $('#ca03b-m-o').textContent=$('#ca03b-m').value+' %';
+    if(!visto){h.innerHTML='<span>Elige tu apuesta y pulsa «Ver resultado».</span>';redraw();return;}
+    if(c.esc===0){h.innerHTML='<span>Sin retiros no hay nada que cargar en ninguno de los dos.</span>';redraw();return;}
+    const ahorro=1-c.cargaB/c.cargaA;
+    const anual=x=>x/2*0.06;
+    const gana=anual(c.cargaA)-anual(c.cargaB);
+    const rango=gana<500?'0':gana<=2000?'1':'2';
+    const a=$('#ca03b-ap').value;
+    let t='<span class="big">Carga el dispensador: '+din(c.cargaA)+' · el reciclador: '+din(c.cargaB)+'</span>';
+    t+='<span>El reciclador lleva <b>'+Math.round(ahorro*100)+' % menos</b> en cada carga.</span>';
+    t+='<span>Dinero quieto al año (saldo medio, la mitad de la carga, al 6 %): dispensador '+din(anual(c.cargaA))+' · reciclador '+din(anual(c.cargaB))+'. Ahorro: <b>'+din(gana)+'</b>. '+(a===rango?'Acertaste.':'Apostaste otra cosa.')+'</span>';
+    t+='<span>Para comparar, cada visita programada de la transportadora cuesta 85,00: cargar cada '+c.n+' días son unas '+Math.round(365/c.n)+' visitas, '+din(Math.round(365/c.n)*85)+' al año. El reciclador gana más cuando además permite espaciar las visitas.</span>';
+    const entran=TOT*c.esc*c.d;
+    const final=c.sb[c.sb.length-1];
+    if(c.d>=1)t+='<span class="warn">Entra tanto o más de lo que sale: el reciclador casi no necesita carga y sus casetes se van llenando (caben '+din(CAP)+' billetes). Habrá que pasar a vaciarlo.</span>';
+    else if(final>0)t+='<span>Quedan '+din(final)+' al final de ese ciclo en el reciclador (el margen).</span>';
+    if(c.cargaA>220000||c.cargaB>220000){const q=c.cargaB>220000?'ni el dispensador ni el reciclador caben':'la carga del dispensador no cabe';t+='<span class="warn">Con estos valores '+q+' en el MX-500: sus casetes admiten hasta 220 000. Habría que cargar más seguido.</span>';}
+    t+='<span>Ventana calculada: los '+c.n+' días seguidos más exigentes de la semana normal del 147.</span>';
+    h.innerHTML=t;redraw();
+  }
+  ['r','d','n','m'].forEach(k=>$('#ca03b-'+k).addEventListener('input',texto));
+  $('#ca03b-ap').addEventListener('change',()=>{if(!$('#ca03b-ap').value){visto=false;texto();}else if(visto)texto();});
+  $('#ca03b-v').addEventListener('click',()=>{if(!$('#ca03b-ap').value){$('#ca03b-h').innerHTML='<span class="warn">Elige primero tu apuesta.</span>';return;}visto=true;texto();});
+  texto();
+})();
+</script>
+</body>
+</html>

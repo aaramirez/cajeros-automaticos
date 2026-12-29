@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La red de cajeros · Cajeros automáticos · Cajeros automáticos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="El cajero automático de punta a punta, contado para cualquier área: el *hardware*, los depósitos y el reciclaje de billetes, CEN/XFS y el *software* del cajero, el retiro paso a paso, la red de cajeros, el monitoreo del parque, el abastecimiento de efectivo y los ataques físicos y lógicos, del *skimming* al *jackpotting*.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="la-red-de-cajeros">
+<header class="topbar"><a class="brand" href="index.html">Cajeros <b>automáticos</b></a><span class="eyebrow">Curso visual e interactivo · Banca y finanzas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 07 DE 12</span><h1>La red de cajeros: retirar en el cajero de cualquier banco</h1><p class="lede">Sábado, 13:15. Un cliente de otro banco mete su tarjeta en el cajero de Los Apamates y sale con 60 dólares. Para que eso ocurra, su pregunta cruza tres organizaciones y el dinero se reparte dos días después.</p><p class="descargas"><a href="07-la-red-de-cajeros.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Sábado 10 de julio de 2027, 13:15. <b>Ovidio Tovar</b>, cliente de <b>Banco Austral</b>, está almorzando en la feria de comida del Centro Comercial Los Apamates y necesita efectivo. El cajero que tiene a la mano es el <code>BEJ00147</code>, de <b>Banco Ejemplo</b>. Mete su débito, teclea la clave, el <b>PIN</b> (<i>Personal Identification Number</i>, número de identificación personal), pide <b>60,00</b> y la pantalla le avisa: este cajero cobra un recargo de <b>2,50</b> por atender tarjetas de otros bancos. Acepta. Salen tres billetes de 20.</p><p>El cajero no sabe cuánto tiene Ovidio, ni si su tarjeta está bloqueada, ni siquiera quién es. Banco Ejemplo tampoco: la cuenta es de Banco Austral. Lo que sí tiene Banco Ejemplo es un camino para preguntarle, y unas reglas firmadas de antemano que dicen quién paga qué a quién. Ese camino y esas reglas son la <b>red de cajeros</b> (<i>ATM network</i>), el tema de este capítulo.</p></div><div class="analogia"><b>Imagínalo así</b><p>Es como cambiar de operador de celular al viajar. Tu teléfono es de una empresa, pero en otra ciudad usa las antenas de otra. No firmaste nada con la dueña de las antenas: tu empresa y ella lo acordaron antes, y después se arreglan cuentas entre las dos. Tú solo ves que «funciona», y a veces un cargo de más.</p></div></section>
+<section><h2>El <i>host</i> de cajeros: el centro que maneja todo el parque</h2><div class="prose"><p>Ningún cajero habla directamente con otros bancos. Todos los <b>220 cajeros propios</b> de Banco Ejemplo hablan con un solo lugar, el <b>host de cajeros</b> (<i>ATM host</i>, el sistema central que los atiende). Es un módulo del producto del <b>switch transaccional</b> (el programa que recibe las solicitudes de muchos orígenes y decide a dónde va cada una) que el banco compró en 2015.</p><p>El <i>host</i> cumple cinco oficios:</p><ol class="steps"><li><span><b>Configurar</b>: descarga a cada cajero sus estados, pantallas y parámetros (<a href="05-la-aplicacion-del-cajero.html">cap. 5</a>).</span></li><li><span><b>Traducir</b>: recibe la solicitud del cajero en el idioma <b>NDC</b> (<i>NCR Direct Connect</i>, el protocolo clásico entre el cajero y el centro) y la convierte en un mensaje <b>ISO 8583</b> (el formato de la banca para mensajes de tarjetas, explicado en <a href="https://aaramirez.github.io/banca/13-iso-8583.html" target="_blank" rel="noopener">Cómo funciona un banco, cap. 13</a>).</span></li><li><span><b>Llevar la conversación</b>: manda al cajero la <b>orden de respuesta</b> (<i>transaction reply command</i>), que dice qué pantalla mostrar, cuántos billetes entregar de cada casete y qué imprimir.</span></li><li><span><b>Escuchar</b>: recibe los <b>mensajes de estado no solicitados</b> (<i>unsolicited status messages</i>), los avisos que el cajero manda por su cuenta, como «se atascó el casete 2» (<a href="08-monitoreo.html">cap. 8</a>).</span></li><li><span><b>Guardar la memoria</b>: registra qué terminal hizo qué, con qué número de operación y a qué hora.</span></li></ol><p>Fíjate en lo que <b>no</b> hace: no autoriza. Cuando la tarjeta es de Banco Ejemplo, la decisión la toman <b>Procesadora Ejemplo</b> (la empresa que procesa las tarjetas del banco) y el <b><i>core</b></i> (el sistema central de las cuentas). Cuando es de otro banco, la toma ese banco.</p></div><figure class="fig fig-arquitectura" id="07-diagrama-1"><div class="lienzo"><svg viewBox="0 0 620 360" role="img" aria-label="El host de cajeros en el centro: los cajeros le hablan en NDC, convierte la solicitud a ISO 8583 y el switch la envía a Procesadora Ejemplo, a Red Enlace o a una red internacional; el centro de monitoreo recibe los avisos.">
+<defs><marker id="ca07-1-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="ca07-1-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="ca07-1-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="ca07-1-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="ca07-1-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="ca07-1-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="ca07-1-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="ca07-1-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="310" y="20" text-anchor="middle" class="t t-b" style="font-size:13px">Un solo centro para los 220 cajeros</text>
+<rect x="10" y="60" width="120" height="50" rx="8" class="c-fis"/>
+<text x="70.0" y="81.2" text-anchor="middle" class="t t-b" style="font-size:12px">BEJ00147</text>
+<text x="70.0" y="97.2" text-anchor="middle" class="t" style="font-size:11px">Los Apamates</text>
+<path d="M130 85 L206 147" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#ca07-1-apl)"/>
+<rect x="10" y="122" width="120" height="50" rx="8" class="c-fis"/>
+<text x="70.0" y="143.2" text-anchor="middle" class="t t-b" style="font-size:12px">BEJ00188</text>
+<text x="70.0" y="159.2" text-anchor="middle" class="t" style="font-size:11px">carretera</text>
+<path d="M130 147 L206 147" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#ca07-1-apl)"/>
+<rect x="10" y="184" width="120" height="50" rx="8" class="c-fis"/>
+<text x="70.0" y="205.2" text-anchor="middle" class="t t-b" style="font-size:12px">… 218 más</text>
+<text x="70.0" y="221.2" text-anchor="middle" class="t" style="font-size:11px">el parque</text>
+<path d="M130 209 L206 147" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#ca07-1-apl)"/>
+<text x="166" y="70" text-anchor="middle" class="t t-m" style="font-size:11px">NDC</text>
+<rect x="208" y="100" width="180" height="94" rx="8" class="c-apl"/>
+<text x="298.0" y="127.2" text-anchor="middle" class="t t-b" style="font-size:12px">Host de cajeros</text>
+<text x="298.0" y="143.2" text-anchor="middle" class="t" style="font-size:11px">dentro del switch</text>
+<text x="298.0" y="159.2" text-anchor="middle" class="t" style="font-size:11px">traduce NDC a ISO 8583</text>
+<text x="298.0" y="175.2" text-anchor="middle" class="t" style="font-size:11px">no autoriza</text>
+<rect x="440" y="48" width="170" height="52" rx="8" class="c-tra"/>
+<text x="525.0" y="70.2" text-anchor="middle" class="t t-b" style="font-size:12px">Procesadora Ejemplo</text>
+<text x="525.0" y="86.2" text-anchor="middle" class="t" style="font-size:11px">y core: tarjetas propias</text>
+<path d="M388 147 L438 74" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#ca07-1-tra)"/>
+<rect x="440" y="122" width="170" height="52" rx="8" class="c-red"/>
+<text x="525.0" y="144.2" text-anchor="middle" class="t t-b" style="font-size:12px">Red Enlace</text>
+<text x="525.0" y="160.2" text-anchor="middle" class="t" style="font-size:11px">otros bancos del país</text>
+<path d="M388 147 L438 148" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#ca07-1-red)"/>
+<rect x="440" y="196" width="170" height="52" rx="8" class="c-enl"/>
+<text x="525.0" y="218.2" text-anchor="middle" class="t t-b" style="font-size:12px">Red internacional</text>
+<text x="525.0" y="234.2" text-anchor="middle" class="t" style="font-size:11px">tarjetas de fuera</text>
+<path d="M388 147 L438 222" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#ca07-1-enl)"/>
+<text x="412" y="236" text-anchor="middle" class="t t-m" style="font-size:11px">ISO 8583</text>
+<rect x="208" y="280" width="180" height="54" rx="8" class="caja"/>
+<text x="298.0" y="303.2" text-anchor="middle" class="t t-b" style="font-size:12px">Centro de monitoreo</text>
+<text x="298.0" y="319.2" text-anchor="middle" class="t" style="font-size:11px">a toda hora</text>
+<path d="M298 194 L298 278" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca07-1-g)"/>
+<text x="308" y="240" text-anchor="start" class="t t-m" style="font-size:11px">avisos de estado</text>
+</svg></div><figcaption><b>Todo el parque cuelga del mismo centro.</b> A la izquierda, los cajeros. En el medio, el <i>host</i> de cajeros dentro del producto del <i>switch</i>, que traduce de NDC a ISO 8583. A la derecha, los tres destinos posibles de una solicitud. Debajo, el centro de monitoreo, que escucha los avisos del cajero.</figcaption></figure><div class="prose"><p>Un <i>host</i> único tiene una consecuencia: si se detiene, se detienen los 220 cajeros a la vez. Por eso se protege como cualquier sistema crítico, con equipos duplicados y un segundo centro de datos. En julio de 2027 el <i>switch</i> de Banco Ejemplo, y con él su <i>host</i>, trabaja con un centro principal y uno alterno en espera; la forma en que eso cambia está en <a href="https://aaramirez.github.io/switch-transaccional/11-alta-disponibilidad.html" target="_blank" rel="noopener">Switch transaccional, cap. 11</a>.</p></div></section>
+<section><h2>Propias y ajenas: la tarjeta del banco en su cajero y la de otro banco</h2><div class="prose"><p>Antes de mandar nada, el <i>switch</i> mira los primeros dígitos de la tarjeta, el <b>BIN</b> (<i>Bank Identification Number</i>, número de identificación del banco). El de Banco Ejemplo, ficticio, es <code>455501</code>; el de Banco Austral, <code>466624</code>. Con esa consulta la operación toma uno de estos caminos:</p><div class="tbl"><table><thead><tr><th>Caso</th><th>En inglés</th><th>¿Quién decide?</th><th>¿Sale del banco?</th></tr></thead><tbody><tr><td><b>Propia</b> (tarjeta de Banco Ejemplo en su cajero)</td><td><i>on-us</i></td><td>Procesadora Ejemplo y el <i>core</i></td><td>No</td></tr><tr><td><b>Ajena</b> (tarjeta de otro banco del país en un cajero de Banco Ejemplo)</td><td><i>not-on-us</i>, <i>acquiring</i></td><td>El otro banco, a través de <b>Red Enlace</b></td><td>Sí, a la red del país</td></tr><tr><td><b>Ajena internacional</b> (tarjeta emitida fuera del país)</td><td><i>international</i></td><td>El banco extranjero, a través de una red internacional</td><td>Sí, fuera del país</td></tr></tbody></table></div><p>Los papeles tienen nombre. El banco dueño del cajero es el <b>adquirente</b> (<i>acquirer</i>): recibe la operación y entrega el efectivo. El banco que emitió la tarjeta es el <b>emisor</b> (<i>issuer</i>): sabe el saldo y decide. En el retiro de Ovidio, Banco Ejemplo es adquirente y Banco Austral es emisor. En su propio cajero, con su propia tarjeta, un banco es las dos cosas a la vez.</p></div><figure class="fig fig-comparacion" id="07-diagrama-2"><div class="lienzo"><svg viewBox="0 0 620 300" role="img" aria-label="Comparación: con la tarjeta del propio banco la solicitud va del cajero al host y a Procesadora Ejemplo sin salir del banco; con la tarjeta de otro banco cruza Red Enlace y decide el emisor.">
+<defs><marker id="ca07-2-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="ca07-2-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="ca07-2-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="ca07-2-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="ca07-2-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="ca07-2-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="ca07-2-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="ca07-2-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="10" y="24" text-anchor="start" class="t t-b" style="font-size:13px">Propia (on-us): no sale del banco</text>
+<rect x="10" y="36" width="112" height="54" rx="8" class="c-fis"/>
+<text x="66.0" y="59.3" text-anchor="middle" class="t t-b" style="font-size:11.5px">Cajero</text>
+<text x="66.0" y="74.8" text-anchor="middle" class="t" style="font-size:10.5px">Ejemplo</text>
+<path d="M124 63 L149 63" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#ca07-2-g)"/>
+<rect x="152" y="36" width="112" height="54" rx="8" class="c-apl"/>
+<text x="208.0" y="59.3" text-anchor="middle" class="t t-b" style="font-size:11.5px">Host y switch</text>
+<text x="208.0" y="74.8" text-anchor="middle" class="t" style="font-size:10.5px">Ejemplo</text>
+<path d="M266 63 L291 63" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#ca07-2-g)"/>
+<rect x="294" y="36" width="112" height="54" rx="8" class="c-tra"/>
+<text x="350.0" y="59.3" text-anchor="middle" class="t t-b" style="font-size:11.5px">Procesadora</text>
+<text x="350.0" y="74.8" text-anchor="middle" class="t" style="font-size:10.5px">Ejemplo</text>
+<path d="M408 63 L433 63" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#ca07-2-g)"/>
+<rect x="436" y="36" width="112" height="54" rx="8" class="c-tra"/>
+<text x="492.0" y="59.3" text-anchor="middle" class="t t-b" style="font-size:11.5px">Core</text>
+<text x="492.0" y="74.8" text-anchor="middle" class="t" style="font-size:10.5px">saldo</text>
+<text x="10" y="140" text-anchor="start" class="t t-b" style="font-size:13px">Ajena: cruza la red y decide el emisor</text>
+<rect x="10" y="152" width="112" height="54" rx="8" class="c-fis"/>
+<text x="66.0" y="175.3" text-anchor="middle" class="t t-b" style="font-size:11.5px">Cajero</text>
+<text x="66.0" y="190.8" text-anchor="middle" class="t" style="font-size:10.5px">Ejemplo</text>
+<path d="M124 179 L149 179" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#ca07-2-g)"/>
+<rect x="152" y="152" width="112" height="54" rx="8" class="c-apl"/>
+<text x="208.0" y="175.3" text-anchor="middle" class="t t-b" style="font-size:11.5px">Host y switch</text>
+<text x="208.0" y="190.8" text-anchor="middle" class="t" style="font-size:10.5px">Ejemplo</text>
+<path d="M266 179 L291 179" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#ca07-2-g)"/>
+<rect x="294" y="152" width="112" height="54" rx="8" class="c-red"/>
+<text x="350.0" y="175.3" text-anchor="middle" class="t t-b" style="font-size:11.5px">Red Enlace</text>
+<text x="350.0" y="190.8" text-anchor="middle" class="t" style="font-size:10.5px">la red</text>
+<path d="M408 179 L433 179" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#ca07-2-g)"/>
+<rect x="436" y="152" width="112" height="54" rx="8" class="c-enl"/>
+<text x="492.0" y="175.3" text-anchor="middle" class="t t-b" style="font-size:11.5px">Banco Austral</text>
+<text x="492.0" y="190.8" text-anchor="middle" class="t" style="font-size:10.5px">emisor</text>
+<rect x="10" y="236" width="600" height="46" rx="8" class="caja"/>
+<text x="310.0" y="255.2" text-anchor="middle" class="t t-b" style="font-size:12px">El cajero hace lo mismo en los dos casos: pregunta y obedece</text>
+<text x="310.0" y="271.2" text-anchor="middle" class="t" style="font-size:11px">solo cambia quién decide</text>
+</svg></div><figcaption><b>Propia contra ajena.</b> Arriba, la tarjeta de casa: la solicitud no sale del banco. Abajo, la tarjeta de otro banco: la solicitud cruza Red Enlace y la decide el emisor. El cajero hace exactamente lo mismo en los dos casos.</figcaption></figure><div class="prose"><p>Para el cajero, además, hay una diferencia visible: con una tarjeta ajena el <i>host</i> le ordena mostrar la <b>pantalla del recargo</b> antes de seguir. El cliente decide si acepta. Si dice que no, el cajero devuelve la tarjeta y no sale ningún mensaje a la red. Ovidio aceptó.</p><h3>El retiro de Ovidio, salto a salto</h3><p>El cajero arma una solicitud con lo que recogió. Esta es una representación simplificada, no el formato real de NDC:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">Solicitud de transacción (cajero → host)</span>
+<span class="ln">terminal   BEJ00147</span>
+<span class="ln">tarjeta    466624******8010</span>
+<span class="ln">PIN        [bloque cifrado por el teclado del cajero]</span>
+<span class="ln">operación  retiro de cuenta de ahorro</span>
+<span class="ln">monto      60,00</span>
+<span class="ln">recargo    2,50 (aceptado en pantalla)</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>El <i>host</i> la convierte en un mensaje financiero <code>0200</code> de ISO 8583. Estos son los campos que importan:</p><div class="tbl"><table><thead><tr><th>Campo</th><th>Contenido</th><th>Qué dice</th></tr></thead><tbody><tr><td>2</td><td><code>466624******8010</code></td><td>la tarjeta (se muestra enmascarada)</td></tr><tr><td>3</td><td><code>011000</code></td><td>retiro desde la cuenta de ahorro (<code>01</code>, retiro de efectivo)</td></tr><tr><td>4</td><td><code>000000006000</code></td><td>60,00 en centavos</td></tr><tr><td>11</td><td><code>004903</code></td><td><b>STAN</b> (<i>System Trace Audit Number</i>, número de traza), el que puso el <i>host</i></td></tr><tr><td>22</td><td><code>051</code></td><td>la tarjeta se leyó por chip y con PIN</td></tr><tr><td>28</td><td><code>D00000250</code></td><td>la comisión del dueño del cajero: 2,50 a cargo del cliente</td></tr><tr><td>37</td><td><code>719117004903</code></td><td><b>RRN</b> (<i>Retrieval Reference Number</i>, referencia de recuperación)</td></tr><tr><td>41</td><td><code>BEJ00147</code></td><td>el identificador del cajero</td></tr><tr><td>49</td><td><code>840</code></td><td>la moneda: dólar</td></tr></tbody></table></div><p>El RRN del curso se arma así: el último dígito del año (<code>7</code>), el día del año (<code>191</code>, el 10 de julio), la hora <b>UTC</b> (<i>Coordinated Universal Time</i>, el reloj mundial de referencia; las 13:15 locales son las <code>17</code>) y el STAN. El PIN viaja aparte, cifrado, en el campo 52, y los datos del chip en el 55. Cómo se cifra el PIN y por qué cada tramo lo vuelve a cifrar está en <a href="https://aaramirez.github.io/banca/21-criptografia-bancaria.html" target="_blank" rel="noopener">Cómo funciona un banco, cap. 21</a>.</p><p>Banco Austral comprueba el PIN, el saldo y los límites, y contesta con un <code>0210</code>: respuesta <code>00</code> (aprobada) y autorización <b><code>118254</code></b>. El <i>host</i> convierte esa respuesta en la orden para el cajero: entregar tres billetes de 20, imprimir el recibo, devolver la tarjeta. Todo en unos pocos segundos. Si el emisor no contestara, <b>Red Enlace</b> espera <b>15 segundos</b> y puede aprobar en su nombre con topes pactados (<i>stand-in</i>, <a href="https://aaramirez.github.io/procesadores-de-tarjetas/09-stand-in.html" target="_blank" rel="noopener">Procesadores de tarjetas, cap. 9</a>); si el cajero sabe que no entregó, hay un reverso (<a href="06-el-retiro-paso-a-paso.html">cap. 6</a> y <a href="https://aaramirez.github.io/switch-transaccional/03-tiempos-y-reversos.html" target="_blank" rel="noopener">Switch transaccional, cap. 3</a>).</p></div><figure class="fig fig-flujo" id="07-diagrama-3"><div class="lienzo"><svg viewBox="0 0 640 560" role="img" aria-label="Secuencia del retiro de Ovidio: el cajero envía la solicitud al host, este la convierte en 0200, el switch la envía a Red Enlace, Red Enlace a Banco Austral, que responde 00 con autorización 118254; la respuesta 0210 vuelve y el cajero entrega tres billetes de 20.">
+<defs><marker id="ca07-3-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="ca07-3-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="ca07-3-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="ca07-3-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="ca07-3-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="ca07-3-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="ca07-3-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="ca07-3-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+<rect x="6" y="8" width="128" height="46" rx="8" class="c-fis"/>
+<text x="70.0" y="27.2" text-anchor="middle" class="t t-b" style="font-size:12px">Cajero</text>
+<text x="70.0" y="43.2" text-anchor="middle" class="t" style="font-size:11px">BEJ00147</text>
+<line x1="70" y1="54" x2="70" y2="550" class="vida"/>
+<rect x="166" y="8" width="128" height="46" rx="8" class="c-apl"/>
+<text x="230.0" y="27.2" text-anchor="middle" class="t t-b" style="font-size:12px">Host y switch</text>
+<text x="230.0" y="43.2" text-anchor="middle" class="t" style="font-size:11px">Banco Ejemplo</text>
+<line x1="230" y1="54" x2="230" y2="550" class="vida"/>
+<rect x="336" y="8" width="128" height="46" rx="8" class="c-red"/>
+<text x="400.0" y="27.2" text-anchor="middle" class="t t-b" style="font-size:12px">Red Enlace</text>
+<text x="400.0" y="43.2" text-anchor="middle" class="t" style="font-size:11px">la red</text>
+<line x1="400" y1="54" x2="400" y2="550" class="vida"/>
+<rect x="501" y="8" width="128" height="46" rx="8" class="c-enl"/>
+<text x="565.0" y="27.2" text-anchor="middle" class="t t-b" style="font-size:12px">Banco Austral</text>
+<text x="565.0" y="43.2" text-anchor="middle" class="t" style="font-size:11px">emisor</text>
+<line x1="565" y1="54" x2="565" y2="550" class="vida"/>
+<path d="M73 100 L226 100" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#ca07-3-apl)"/>
+<circle cx="84" cy="89" r="9" style="fill:var(--card);stroke:var(--c-apl);stroke-width:1.5"/>
+<text x="84" y="93" text-anchor="middle" class="t t-b" style="font-size:11px">1</text>
+<text x="162.0" y="93" text-anchor="middle" class="t" style="font-size:11.5px">solicitud NDC</text>
+<text x="162.0" y="115" text-anchor="middle" class="t t-m" style="font-size:11px">retiro 60,00</text>
+<rect x="168" y="128" width="124" height="40" rx="8" class="caja"/>
+<text x="230.0" y="144.3" text-anchor="middle" class="t t-b" style="font-size:11px">convierte</text>
+<text x="230.0" y="159.3" text-anchor="middle" class="t" style="font-size:10px">NDC a ISO 8583</text>
+<path d="M233 204 L396 204" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#ca07-3-tra)"/>
+<circle cx="244" cy="193" r="9" style="fill:var(--card);stroke:var(--c-tra);stroke-width:1.5"/>
+<text x="244" y="197" text-anchor="middle" class="t t-b" style="font-size:11px">2</text>
+<text x="327.0" y="197" text-anchor="middle" class="t" style="font-size:11.5px">0200, STAN 004903</text>
+<path d="M403 248 L561 248" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#ca07-3-red)"/>
+<circle cx="414" cy="237" r="9" style="fill:var(--card);stroke:var(--c-red);stroke-width:1.5"/>
+<text x="414" y="241" text-anchor="middle" class="t t-b" style="font-size:11px">3</text>
+<text x="494.5" y="241" text-anchor="middle" class="t" style="font-size:11.5px">0200</text>
+<rect x="499" y="268" width="132" height="42" rx="8" class="caja"/>
+<text x="565.0" y="285.4" text-anchor="middle" class="t t-b" style="font-size:11px">PIN, saldo</text>
+<text x="565.0" y="300.4" text-anchor="middle" class="t" style="font-size:10px">y límites</text>
+<path d="M562 342 L404 342" style="fill:none;stroke:var(--c-enl);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca07-3-enl)"/>
+<circle cx="414" cy="331" r="9" style="fill:var(--card);stroke:var(--c-enl);stroke-width:1.5"/>
+<text x="414" y="335" text-anchor="middle" class="t t-b" style="font-size:11px">4</text>
+<text x="494.5" y="335" text-anchor="middle" class="t" style="font-size:11.5px">0210: 00, aut. 118254</text>
+<path d="M397 386 L234 386" style="fill:none;stroke:var(--c-red);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca07-3-red)"/>
+<circle cx="244" cy="375" r="9" style="fill:var(--card);stroke:var(--c-red);stroke-width:1.5"/>
+<text x="244" y="379" text-anchor="middle" class="t t-b" style="font-size:11px">5</text>
+<text x="327.0" y="379" text-anchor="middle" class="t" style="font-size:11.5px">0210: 00</text>
+<path d="M227 430 L74 430" style="fill:none;stroke:var(--c-apl);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca07-3-apl)"/>
+<circle cx="84" cy="419" r="9" style="fill:var(--card);stroke:var(--c-apl);stroke-width:1.5"/>
+<text x="84" y="423" text-anchor="middle" class="t t-b" style="font-size:11px">6</text>
+<text x="162.0" y="423" text-anchor="middle" class="t" style="font-size:11.5px">orden: 3 de 20</text>
+<text x="162.0" y="445" text-anchor="middle" class="t t-m" style="font-size:11px">imprimir, devolver</text>
+<rect x="8" y="460" width="124" height="48" rx="8" class="c-fis"/>
+<text x="70.0" y="480.2" text-anchor="middle" class="t t-b" style="font-size:12px">entrega</text>
+<text x="70.0" y="496.2" text-anchor="middle" class="t" style="font-size:11px">60,00 y recibo</text>
+<text x="320" y="536" text-anchor="middle" class="t t-m" style="font-size:11.5px">Total: unos pocos segundos. Red Enlace espera al emisor hasta 15 s</text>
+</svg></div><figcaption><b>El retiro ajeno, paso a paso.</b> Las columnas son los participantes; el tiempo baja. Las flechas continuas van hacia el emisor y las punteadas son la respuesta que regresa. El paso de NDC a ISO 8583 ocurre en el <i>host</i>.</figcaption></figure></section>
+<section><h2>Redes interbancarias nacionales y redes internacionales (Plus y Cirrus como ejemplos públicos)</h2><div class="prose"><p>Si cada banco tuviera que conectarse con cada otro banco, con 10 bancos harían falta 45 enlaces y 45 contratos (la cuenta es <code>10 × 9 / 2</code>). Una <b>red interbancaria de cajeros</b> (<i>interbank ATM network</i>) cambia eso por un enlace por banco: todos se conectan a un centro que sabe qué BIN es de quién.</p><p>En el caso, esa red es <b>Red Enlace</b>, un operador privado que conecta cajeros y terminales del país, usa ISO 8583, funciona a toda hora y cobra <b>0,40</b> por cada retiro que un banco atiende para otro. El cómo decide el <i>switch</i> a qué red enviar cada operación está en <a href="https://aaramirez.github.io/switch-transaccional/02-enrutamiento.html" target="_blank" rel="noopener">Switch transaccional, cap. 2</a>, y los reglamentos, en el <a href="https://aaramirez.github.io/switch-transaccional/04-redes-nacionales.html" target="_blank" rel="noopener">cap. 4</a>.</p><p>Para las tarjetas de fuera del país existen las <b>redes internacionales</b>. Dos ejemplos públicos:</p><ul><li><b>Plus</b>, de Visa. Según la enciclopedia libre, nació en 1982 como un consorcio de bancos de Estados Unidos y Visa compró una parte en 1987.</li><li><b>Cirrus</b>, de Mastercard. Nació también en 1982, formada por varios bancos, y pasó a Mastercard en 1987.</li></ul><p>El logotipo de Plus o de Cirrus en el dorso de una tarjeta y en el cajero es la promesa de que se entienden. El banco de la tarjeta se compromete a contestar, y el dueño del cajero a entregar el efectivo en moneda local. La red convierte la moneda, cobra sus tarifas y liquida entre países. Cada red fija sus reglas y sus precios, y ambos cambian con el tiempo: en este capítulo no se inventa cuánto cobran.</p></div><figure class="fig fig-mapa" id="07-diagrama-4"><div class="lienzo"><svg viewBox="0 0 620 290" role="img" aria-label="Dos redes: la red del país Red Enlace conecta bancos locales en moneda local; la red internacional como Plus o Cirrus conecta bancos de muchos países, convierte moneda y liquida por corresponsales.">
+<defs><marker id="ca07-4-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="ca07-4-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="ca07-4-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="ca07-4-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="ca07-4-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="ca07-4-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="ca07-4-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="ca07-4-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="155" y="20" text-anchor="middle" class="t t-b" style="font-size:13px">Red del país</text>
+<rect x="10" y="45" width="100" height="42" rx="8" class="caja"/>
+<text x="60.0" y="62.3" text-anchor="middle" class="t t-b" style="font-size:11.5px">Banco</text>
+<text x="60.0" y="77.8" text-anchor="middle" class="t" style="font-size:10.5px">Ejemplo</text>
+<path d="M60 87 L125 118" style="fill:none;stroke:var(--c-red);stroke-width:1.8"/>
+<rect x="200" y="45" width="100" height="42" rx="8" class="caja"/>
+<text x="250.0" y="62.3" text-anchor="middle" class="t t-b" style="font-size:11.5px">Banco</text>
+<text x="250.0" y="77.8" text-anchor="middle" class="t" style="font-size:10.5px">Austral</text>
+<path d="M250 87 L185 118" style="fill:none;stroke:var(--c-red);stroke-width:1.8"/>
+<rect x="10" y="190" width="100" height="42" rx="8" class="caja"/>
+<text x="60.0" y="207.3" text-anchor="middle" class="t t-b" style="font-size:11.5px">Banco</text>
+<text x="60.0" y="222.8" text-anchor="middle" class="t" style="font-size:10.5px">Cordillera</text>
+<path d="M60 190 L125 168" style="fill:none;stroke:var(--c-red);stroke-width:1.8"/>
+<rect x="200" y="190" width="100" height="42" rx="8" class="caja"/>
+<text x="250.0" y="207.3" text-anchor="middle" class="t t-b" style="font-size:11.5px">Otro</text>
+<text x="250.0" y="222.8" text-anchor="middle" class="t" style="font-size:10.5px">banco</text>
+<path d="M250 190 L185 168" style="fill:none;stroke:var(--c-red);stroke-width:1.8"/>
+<rect x="85" y="118" width="140" height="50" rx="8" class="c-red"/>
+<text x="155.0" y="139.2" text-anchor="middle" class="t t-b" style="font-size:12px">Red Enlace</text>
+<text x="155.0" y="155.2" text-anchor="middle" class="t" style="font-size:11px">un enlace por banco</text>
+<text x="155" y="258" text-anchor="middle" class="t t-m" style="font-size:11.5px">ISO 8583, moneda local,</text>
+<text x="155" y="274" text-anchor="middle" class="t t-m" style="font-size:11.5px">neto una vez al día</text>
+<text x="465" y="20" text-anchor="middle" class="t t-b" style="font-size:13px">Red internacional</text>
+<rect x="320" y="45" width="100" height="42" rx="8" class="caja"/>
+<text x="370.0" y="62.3" text-anchor="middle" class="t t-b" style="font-size:11.5px">Banco del</text>
+<text x="370.0" y="77.8" text-anchor="middle" class="t" style="font-size:10.5px">país A</text>
+<path d="M370 87 L435 118" style="fill:none;stroke:var(--c-enl);stroke-width:1.8"/>
+<rect x="510" y="45" width="100" height="42" rx="8" class="caja"/>
+<text x="560.0" y="62.3" text-anchor="middle" class="t t-b" style="font-size:11.5px">Banco del</text>
+<text x="560.0" y="77.8" text-anchor="middle" class="t" style="font-size:10.5px">país B</text>
+<path d="M560 87 L495 118" style="fill:none;stroke:var(--c-enl);stroke-width:1.8"/>
+<rect x="320" y="190" width="100" height="42" rx="8" class="caja"/>
+<text x="370.0" y="207.3" text-anchor="middle" class="t t-b" style="font-size:11.5px">Banco del</text>
+<text x="370.0" y="222.8" text-anchor="middle" class="t" style="font-size:10.5px">país C</text>
+<path d="M370 190 L435 168" style="fill:none;stroke:var(--c-enl);stroke-width:1.8"/>
+<rect x="510" y="190" width="100" height="42" rx="8" class="caja"/>
+<text x="560.0" y="207.3" text-anchor="middle" class="t t-b" style="font-size:11.5px">Banco</text>
+<text x="560.0" y="222.8" text-anchor="middle" class="t" style="font-size:10.5px">Ejemplo</text>
+<path d="M560 190 L495 168" style="fill:none;stroke:var(--c-enl);stroke-width:1.8"/>
+<rect x="395" y="118" width="140" height="50" rx="8" class="c-enl"/>
+<text x="465.0" y="139.2" text-anchor="middle" class="t t-b" style="font-size:12px">Plus o Cirrus</text>
+<text x="465.0" y="155.2" text-anchor="middle" class="t" style="font-size:11px">entre países</text>
+<text x="465" y="258" text-anchor="middle" class="t t-m" style="font-size:11.5px">convierte moneda,</text>
+<text x="465" y="274" text-anchor="middle" class="t t-m" style="font-size:11.5px">liquida por corresponsales</text>
+</svg></div><figcaption><b>Dos alcances de la misma idea.</b> A la izquierda, la red del país: conecta a los bancos de aquí y liquida en la moneda local. A la derecha, la red internacional: conecta bancos de muchos países, convierte moneda y liquida por bancos corresponsales.</figcaption></figure></section>
+<section><h2>Quién cobra: comisión de interconexión, recargo al cliente y lo que se liquida entre bancos</h2><div class="prose"><p>Hay tres cobros distintos y conviene no mezclarlos.</p><div class="tbl"><table><thead><tr><th>Cobro</th><th>En inglés</th><th>Quién paga a quién</th><th>¿Lo ve el cliente?</th></tr></thead><tbody><tr><td><b>Recargo</b></td><td><i>surcharge</i></td><td>El cliente al dueño del cajero</td><td>Sí, antes de aceptar</td></tr><tr><td><b>Comisión de interconexión</b> (o tarifa de intercambio)</td><td><i>interchange fee</i></td><td>El banco emisor al dueño del cajero</td><td>No</td></tr><tr><td><b>Tarifa de la red</b></td><td><i>switch fee</i></td><td>El banco dueño del cajero a la red</td><td>No</td></tr></tbody></table></div><p>El banco de Ovidio, además, puede cobrarle a él una comisión propia por usar un cajero ajeno. Eso lo decide cada emisor y queda fuera de este retiro.</p><p>Antes de ver las cuentas, haz tu apuesta.</p></div><div class="lab" id="07-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Retiro ajeno</h3></div><p class="hint">Elige de quién es la tarjeta que entra al cajero 147 y apuesta cuánto gana o pierde Banco Ejemplo por la operación. Después avanza salto a salto: verás el mensaje, quién decide y, al final, cómo se reparte el dinero. Mueve las comisiones para ver cuándo atender clientes de otros bancos deja de convenir.</p><style>
+[id="07-lab-1"] svg{width:100%;height:auto;display:block;background:var(--card);border-radius:8px}
+[id="07-lab-1"] .ca07a-n rect{fill:var(--paper);stroke:var(--line);stroke-width:1.5}
+[id="07-lab-1"] .ca07a-n text{fill:var(--ink);font:600 12px var(--f-display);text-anchor:middle}
+[id="07-lab-1"] .ca07a-n.on rect{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.5}
+[id="07-lab-1"] .ca07a-n.no{opacity:.3}
+[id="07-lab-1"] select{font:500 .88rem var(--f-display);padding:4px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;max-width:100%}
+[id="07-lab-1"] table{font-size:.85rem}
+</style>
+<label>La tarjeta que entra al cajero 147 es de
+<select id="ca07a-t">
+<option value="propia">Banco Ejemplo (el dueño del cajero)</option>
+<option value="austral" selected>Banco Austral, otro banco del país</option>
+<option value="fuera">un banco extranjero</option></select></label>
+<div class="ctls">
+<div class="ctl"><label for="ca07a-m">Retiro</label><output id="ca07a-mo"></output><input type="range" id="ca07a-m" min="10" max="300" step="10" value="60"></div>
+<div class="ctl"><label for="ca07a-r">Recargo al cliente</label><output id="ca07a-ro"></output><input type="range" id="ca07a-r" min="0" max="600" step="10" value="250"></div>
+<div class="ctl"><label for="ca07a-i">Intercambio (lo paga el emisor)</label><output id="ca07a-io"></output><input type="range" id="ca07a-i" min="0" max="200" step="5" value="60"></div>
+<div class="ctl"><label for="ca07a-f">Tarifa de la red</label><output id="ca07a-fo"></output><input type="range" id="ca07a-f" min="0" max="150" step="5" value="40"></div>
+<div class="ctl"><label for="ca07a-c">Costo de operar (por operación)</label><output id="ca07a-co"></output><input type="range" id="ca07a-c" min="0" max="150" step="5" value="60"></div>
+<div class="ctl"><label for="ca07a-p">Tu apuesta: gana o pierde Banco Ejemplo (antes del costo)</label><output id="ca07a-po"></output><input type="range" id="ca07a-p" min="-200" max="800" step="10" value="0"></div>
+</div>
+<p class="hint" id="ca07a-nota"></p>
+<div class="btns"><button type="button" class="primary" id="ca07a-sig">Siguiente salto</button><button type="button" id="ca07a-todo">Ver todo el camino</button><button type="button" id="ca07a-rei">Reiniciar</button></div>
+<svg viewBox="0 0 620 190" role="img" aria-label="Participantes del retiro: cajero, host y switch, Procesadora y core, Red Enlace, red internacional y emisor."><g id="ca07a-g"></g></svg>
+<div class="readout texto" id="ca07a-o" aria-live="polite"></div></div><div class="prose"><p>Con los números del curso, el retiro de Ovidio de 60,00 queda así:</p><ul><li>A <b>Ovidio</b> se le debitan <b>62,50</b>: 60,00 en billetes y 2,50 de recargo.</li><li>El <b>lunes 12 de julio, a las 12:00</b>, Red Enlace liquida en neto y <b>Banco Austral</b> paga a Banco Ejemplo <b>62,50 más 0,60 de intercambio</b>. El sábado y el domingo no hay liquidación; por eso cae en lunes.</li><li><b>Banco Ejemplo</b> paga <b>0,40</b> a Red Enlace.</li></ul><p>El balance de Banco Ejemplo: recibe 63,10, entregó 60,00 en billetes y paga 0,40, así que <b>gana 2,70</b> por la operación (2,50 + 0,60 − 0,40), sin contar lo que le cuesta atenderla. Ese costo por operación en cajero es de 0,60 (<a href="https://aaramirez.github.io/banca-digital/01-canales-digitales.html" target="_blank" rel="noopener">Banca digital, cap. 1</a>), así que en limpio quedan unos 2,10.</p><p>El recargo y el intercambio de 0,60 son de este curso. El <a href="https://aaramirez.github.io/banca/14-cajeros-automaticos.html" target="_blank" rel="noopener">cap. 14 de Banca</a> cuenta el viaje al revés: el 30 de abril, Patricia, clienta de Banco Ejemplo, sacó 100 en un cajero de Banco Austral y allí pagó 2,50 de recargo. Allí el intercambio que Banco Ejemplo pagó era un valor supuesto; aquí se fija en 0,60.</p></div><figure class="fig fig-flujo" id="07-diagrama-5"><div class="lienzo"><svg viewBox="0 0 640 380" role="img" aria-label="Dinero del retiro de Ovidio. Sábado: su banco le descuenta 62,50 y el cajero le entrega 60,00. Lunes a las 12:00: Banco Austral paga a Banco Ejemplo 62,50 más 0,60 de intercambio y Banco Ejemplo paga 0,40 a Red Enlace. Banco Ejemplo gana 2,70 antes del costo de operar.">
+<defs><marker id="ca07-5-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="ca07-5-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="ca07-5-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="ca07-5-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="ca07-5-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="ca07-5-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="ca07-5-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="ca07-5-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="150" y="20" text-anchor="middle" class="t t-b" style="font-size:13px">Sábado 13:15: se anota</text>
+<text x="490" y="20" text-anchor="middle" class="t t-b" style="font-size:13px">Lunes 12:00: se paga</text>
+<rect x="40" y="40" width="220" height="46" rx="8" class="c-enl"/>
+<text x="150.0" y="59.2" text-anchor="middle" class="t t-b" style="font-size:12px">Cuenta de Ovidio</text>
+<text x="150.0" y="75.2" text-anchor="middle" class="t" style="font-size:11px">en Banco Austral: −62,50</text>
+<rect x="40" y="150" width="220" height="46" rx="8" class="c-fis"/>
+<text x="150.0" y="169.2" text-anchor="middle" class="t t-b" style="font-size:12px">Casete del cajero 147</text>
+<text x="150.0" y="185.2" text-anchor="middle" class="t" style="font-size:11px">entrega 60,00 en billetes</text>
+<rect x="40" y="252" width="220" height="46" rx="8" class="caja"/>
+<text x="150.0" y="271.2" text-anchor="middle" class="t t-b" style="font-size:12px">Ovidio</text>
+<text x="150.0" y="287.2" text-anchor="middle" class="t" style="font-size:11px">efectivo +60,00</text>
+<path d="M150 196 L150 250" style="fill:none;stroke:var(--c-fis);stroke-width:1.8" marker-end="url(#ca07-5-fis)"/>
+<text x="160" y="228" text-anchor="start" class="t t-m" style="font-size:11px">billetes</text>
+<path d="M110 86 L110 130 L20 130 L20 275 L38 275" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca07-5-g)"/>
+<text x="26" y="118" text-anchor="start" class="t t-m" style="font-size:11px">paga por Ovidio</text>
+<line x1="300" y1="34" x2="300" y2="300" class="ln ln-d"/>
+<rect x="350" y="40" width="270" height="46" rx="8" class="c-enl"/>
+<text x="485.0" y="59.2" text-anchor="middle" class="t t-b" style="font-size:12px">Banco Austral (emisor)</text>
+<text x="485.0" y="75.2" text-anchor="middle" class="t" style="font-size:11px">paga 62,50 + 0,60 = 63,10</text>
+<path d="M485 86 L485 130" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#ca07-5-tra)"/>
+<text x="495" y="112" text-anchor="start" class="t t-m" style="font-size:11px">liquidación neta</text>
+<rect x="350" y="132" width="270" height="50" rx="8" class="c-apl"/>
+<text x="485.0" y="153.2" text-anchor="middle" class="t t-b" style="font-size:12px">Banco Ejemplo (dueño del cajero)</text>
+<text x="485.0" y="169.2" text-anchor="middle" class="t" style="font-size:11px">recibe 63,10</text>
+<path d="M485 182 L485 228" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#ca07-5-red)"/>
+<text x="495" y="210" text-anchor="start" class="t t-m" style="font-size:11px">tarifa 0,40</text>
+<rect x="350" y="230" width="270" height="46" rx="8" class="c-red"/>
+<text x="485.0" y="249.2" text-anchor="middle" class="t t-b" style="font-size:12px">Red Enlace</text>
+<text x="485.0" y="265.2" text-anchor="middle" class="t" style="font-size:11px">cobra 0,40</text>
+<rect x="40" y="320" width="580" height="50" rx="8" class="caja"/>
+<text x="330.0" y="341.1" text-anchor="middle" class="t t-b" style="font-size:12.5px">Banco Ejemplo gana 2,70 = 2,50 + 0,60 − 0,40</text>
+<text x="330.0" y="357.6" text-anchor="middle" class="t" style="font-size:11.5px">antes del costo de operar (0,60): quedan unos 2,10</text>
+</svg></div><figcaption><b>Quién le paga a quién.</b> A la izquierda, lo que pasa el sábado: el efectivo sale del casete y el emisor descuenta de la cuenta. A la derecha, lo que pasa el lunes a las 12:00: la liquidación neta de Red Enlace, el intercambio y la tarifa de la red.</figcaption></figure><div class="prose"><p>Nadie mueve dinero el sábado entre bancos: solo se anotan las obligaciones. La red suma las de todo el fin de semana y cada banco paga o cobra <b>una sola cifra</b>, la diferencia. Se llama <b>liquidación neta</b> (<i>net settlement</i>) y la cuenta del cuadre y del banco central está en <a href="https://aaramirez.github.io/procesadores-de-tarjetas/11-liquidacion.html" target="_blank" rel="noopener">Procesadores de tarjetas, cap. 11</a> y en <a href="https://aaramirez.github.io/switch-transaccional/05-compensacion.html" target="_blank" rel="noopener">Switch transaccional, cap. 5</a>.</p><p>No en todos los países hay recargo. En el Reino Unido, por ejemplo, la red compartida <b>LINK</b> describe que en sus cajeros «gratuitos» el banco del cliente paga al dueño del cajero el intercambio y el usuario no paga nada en la máquina; los cajeros de pago quedan aparte. El que no recibe recargo solo vive del intercambio y del ahorro de no tener que poner sus propios cajeros en todas partes.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Reparte el dinero de un fin de semana de retiros ajenos</h3></div><p>En la carpeta <code>cajeros-automaticos</code> del <a href="01-el-mapa-del-cajero.html">cap. 1</a>, con el entorno activado, calcula lo que cada banco paga y cobra por una lista de retiros. Solo usa la biblioteca estándar.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>cd $HOME\cajeros-automaticos</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\Activate.ps1</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/cajeros-automaticos</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Guarda este programa como <code>ca07_reparto.py</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># Quién cobra por los retiros ajenos de un fin de semana. Montos en centavos.</span>
+<span class="ln">RECARGO, INTERCAMBIO, TARIFA_RED, COSTO_OP = 250, 60, 40, 60</span>
+<span class="ln"></span>
+<span class="ln"># (hora, emisor de la tarjeta, monto en centavos)</span>
+<span class="ln">retiros = [("sáb 13:15", "Banco Austral", 6000),</span>
+<span class="ln">           ("sáb 17:40", "Banco Cordillera", 10000),</span>
+<span class="ln">           ("sáb 20:05", "Banco Austral", 3000),</span>
+<span class="ln">           ("dom 10:30", "Banco Cordillera", 20000),</span>
+<span class="ln">           ("dom 15:10", "Banco Austral", 8000)]</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def dinero(c):</span>
+<span class="ln">    return f"{c / 100:,.2f}".replace(",", " ").replace(".", ",")</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">emisor_paga, total = {}, {"efectivo": 0, "recargo": 0, "intercambio": 0, "red": 0}</span>
+<span class="ln">for _, emisor, monto in retiros:</span>
+<span class="ln">    emisor_paga[emisor] = emisor_paga.get(emisor, 0) + monto + RECARGO + INTERCAMBIO</span>
+<span class="ln">    total["efectivo"] += monto</span>
+<span class="ln">    total["recargo"] += RECARGO</span>
+<span class="ln">    total["intercambio"] += INTERCAMBIO</span>
+<span class="ln">    total["red"] += TARIFA_RED</span>
+<span class="ln"></span>
+<span class="ln">print("Lo que cada emisor paga a Banco Ejemplo el lunes a las 12:00:")</span>
+<span class="ln">for emisor, c in emisor_paga.items():</span>
+<span class="ln">    print(f"  {emisor:18} {dinero(c):&gt;9}")</span>
+<span class="ln"></span>
+<span class="ln">n = len(retiros)</span>
+<span class="ln">bruto = total["recargo"] + total["intercambio"] - total["red"]</span>
+<span class="ln">print(f"Efectivo entregado por el cajero: {dinero(total['efectivo'])}")</span>
+<span class="ln">print(f"Ganancia antes del costo de operar: {dinero(bruto)}")</span>
+<span class="ln">print(f"Ganancia menos {dinero(COSTO_OP)} por operación: {dinero(bruto - n * COSTO_OP)}")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 32 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python ca07_reparto.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Pon <code>RECARGO = 0</code>, como en un cajero «gratuito», y vuelve a ejecutar.</span></li><li><span>Sube <code>TARIFA_RED</code> hasta que la ganancia antes del costo sea cero.</span></li></ol><p><b>Qué observar:</b> sin recargo cada retiro deja 20 centavos antes del costo y pierde 40 después: el intercambio solo no paga la operación. Por eso la comisión de interconexión es objeto de disputa entre bancos con muchos cajeros y bancos con pocos.</p></div></section>
+<section><h2>El enrutamiento en una línea</h2><div class="prose"><p>El <i>switch</i> busca el BIN en su tabla y elige el destino: <code>455501</code> va a Procesadora Ejemplo, otro banco del país va a Red Enlace y una tarjeta que no encaja en ninguna regla se rechaza con el código <code>92</code>. Todo lo demás, con sus reglas, prioridades y rutas de respaldo, está en <a href="https://aaramirez.github.io/switch-transaccional/02-enrutamiento.html" target="_blank" rel="noopener">Switch transaccional, cap. 2</a>.</p></div></section>
+<section><h2>Las comunicaciones del cajero: enlace dedicado, VPN y datos móviles de respaldo</h2><div class="prose"><p>El cajero vive conectado. Sin red no puede autorizar nada, y el cajero de este curso no entrega dinero sin preguntar. El <code>BEJ00147</code> tiene dos caminos:</p><ul><li><b>Enlace principal</b>: la fibra del centro comercial, con una <b>VPN</b> (<i>Virtual Private Network</i>, red privada virtual, un túnel cifrado sobre una red que no es tuya) del tipo <b>IPsec</b> (<i>Internet Protocol Security</i>, los protocolos que cifran y autentican cada paquete) hasta el banco.</li><li><b>Respaldo</b>: datos móviles de <b>Móvil Ejemplo</b>, con un <b>APN</b> (<i>Access Point Name</i>, el nombre que dice al teléfono o al módem por qué puerta entrar a la red de datos) <b>privado</b>: el tráfico va del cajero a la red del banco sin pasar por internet abierta.</li></ul></div><figure class="fig fig-flujo" id="07-diagrama-6"><div class="lienzo"><svg viewBox="0 0 640 400" role="img" aria-label="El cajero 147 tiene dos caminos al banco: la fibra del centro comercial y los datos móviles de Móvil Ejemplo por un APN privado; en ambos el tráfico va dentro de una VPN IPsec. Abajo, la conmutación: probar la fibra cada 10 segundos, tres pruebas sin respuesta, pasar al móvil y regresar cuando la fibra vuelve.">
+<defs><marker id="ca07-6-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="ca07-6-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="ca07-6-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="ca07-6-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="ca07-6-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="ca07-6-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="ca07-6-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="ca07-6-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+<rect x="10" y="95" width="120" height="70" rx="8" class="c-fis"/>
+<text x="70.0" y="126.2" text-anchor="middle" class="t t-b" style="font-size:12px">Cajero 147</text>
+<text x="70.0" y="142.2" text-anchor="middle" class="t" style="font-size:11px">y su router</text>
+<rect x="230" y="30" width="180" height="52" rx="8" class="c-tra"/>
+<text x="320.0" y="52.2" text-anchor="middle" class="t t-b" style="font-size:12px">Fibra del centro</text>
+<text x="320.0" y="68.2" text-anchor="middle" class="t" style="font-size:11px">comercial (principal)</text>
+<rect x="230" y="180" width="180" height="52" rx="8" class="c-enl"/>
+<text x="320.0" y="202.2" text-anchor="middle" class="t t-b" style="font-size:12px">Móvil Ejemplo</text>
+<text x="320.0" y="218.2" text-anchor="middle" class="t" style="font-size:11px">APN privado (respaldo)</text>
+<rect x="510" y="95" width="120" height="70" rx="8" class="c-apl"/>
+<text x="570.0" y="126.2" text-anchor="middle" class="t t-b" style="font-size:12px">Banco Ejemplo</text>
+<text x="570.0" y="142.2" text-anchor="middle" class="t" style="font-size:11px">host de cajeros</text>
+<path d="M130 115 L228 62" style="fill:none;stroke:var(--c-tra);stroke-width:3" marker-end="url(#ca07-6-tra)"/>
+<path d="M410 56 L508 112" style="fill:none;stroke:var(--c-tra);stroke-width:3" marker-end="url(#ca07-6-tra)"/>
+<path d="M130 148 L228 200" style="fill:none;stroke:var(--c-enl);stroke-width:3;stroke-dasharray:6 5" marker-end="url(#ca07-6-enl)"/>
+<path d="M410 204 L508 148" style="fill:none;stroke:var(--c-enl);stroke-width:3;stroke-dasharray:6 5" marker-end="url(#ca07-6-enl)"/>
+<text x="320" y="120" text-anchor="middle" class="t t-b" style="font-size:13px">túnel VPN IPsec</text>
+<text x="320" y="138" text-anchor="middle" class="t t-m" style="font-size:11.5px">por cualquiera de los dos</text>
+<text x="320" y="276" text-anchor="middle" class="t t-b" style="font-size:13px">La conmutación, paso a paso</text>
+<rect x="8" y="296" width="138" height="56" rx="8" class="c-tra"/>
+<text x="77" y="320" text-anchor="middle" class="t t-b" style="font-size:12px">① Probar la fibra</text>
+<text x="77" y="338" text-anchor="middle" class="t" style="font-size:11.5px">cada 10 s</text>
+<rect x="170" y="296" width="138" height="56" rx="8" class="c-red"/>
+<text x="239" y="320" text-anchor="middle" class="t t-b" style="font-size:12px">② 3 sin respuesta</text>
+<text x="239" y="338" text-anchor="middle" class="t" style="font-size:11.5px">unos 30 s</text>
+<rect x="332" y="296" width="138" height="56" rx="8" class="c-enl"/>
+<text x="401" y="320" text-anchor="middle" class="t t-b" style="font-size:12px">③ Pasar al móvil</text>
+<text x="401" y="338" text-anchor="middle" class="t" style="font-size:11.5px">respaldo</text>
+<rect x="494" y="296" width="138" height="56" rx="8" class="c-tra"/>
+<text x="563" y="320" text-anchor="middle" class="t t-b" style="font-size:12px">④ Vuelve la fibra</text>
+<text x="563" y="338" text-anchor="middle" class="t" style="font-size:11.5px">regresa a ella</text>
+<path d="M148 324 L168 324" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#ca07-6-g)"/>
+<path d="M310 324 L330 324" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#ca07-6-g)"/>
+<path d="M472 324 L492 324" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#ca07-6-g)"/>
+<path d="M563 352 L563 382 L77 382 L77 356" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca07-6-g)"/>
+</svg></div><figcaption><b>Dos caminos y un túnel.</b> La fibra del centro comercial (línea continua) y los datos móviles (línea punteada) llegan al mismo banco, y en los dos el tráfico va dentro del túnel IPsec. Debajo, la conmutación al respaldo: ① el equipo prueba la fibra, ② cuenta tres fallos, ③ pasa al móvil y ④ regresa cuando la fibra vuelve.</figcaption></figure><div class="prose"><p>El <i>router</i> (el equipo que decide por dónde sale el tráfico) del cajero prueba el enlace principal cada 10 segundos. Si tres pruebas seguidas no contestan, pasa al móvil: unos 30 segundos. Cuando la fibra vuelve, regresa a ella. Un retiro que estuviera en el aire justo en ese momento puede quedarse sin respuesta, y entonces se aplica el reverso de la sección anterior.</p><p>Tres cosas hay que distinguir. El <b>cifrado del PIN</b> protege la clave de punta a punta aunque la red se escuche. La <b>VPN</b> protege todo el resto del mensaje entre el cajero y el banco. Y el monitoreo, no la red, es quien tiene que <b>enterarse</b> de que el enlace principal lleva tres días caído y el cajero vive del respaldo sin que nadie lo sepa (<a href="08-monitoreo.html">cap. 8</a>). Cómo viajan los paquetes por debajo del túnel está en <a href="https://aaramirez.github.io/redes-de-computadoras/04-ip-y-direccionamiento.html" target="_blank" rel="noopener">Redes de computadoras, cap. 4</a>.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Simula el paso al enlace de respaldo</h3></div><p>En la carpeta <code>cajeros-automaticos</code> del <a href="01-el-mapa-del-cajero.html">cap. 1</a>, con el entorno activado, simula dos enlaces con dos servidores en tu propia máquina y corta el principal. Solo se conecta a <code>127.0.0.1</code>.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>cd $HOME\cajeros-automaticos</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\Activate.ps1</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/cajeros-automaticos</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Guarda este programa como <code>ca07_respaldo.py</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">import asyncio</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">async def atender(lector, escritor):</span>
+<span class="ln">    await lector.readline()</span>
+<span class="ln">    escritor.write(b"00 aprobado\n")</span>
+<span class="ln">    await escritor.drain()</span>
+<span class="ln">    escritor.close()</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">async def pedir(puerto):</span>
+<span class="ln">    lector, escritor = await asyncio.open_connection("127.0.0.1", puerto)</span>
+<span class="ln">    escritor.write(b"0800 sigues ahi\n")</span>
+<span class="ln">    await escritor.drain()</span>
+<span class="ln">    respuesta = await asyncio.wait_for(lector.readline(), 1)</span>
+<span class="ln">    escritor.close()</span>
+<span class="ln">    return respuesta.decode().strip()</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">async def main():</span>
+<span class="ln">    fibra = await asyncio.start_server(atender, "127.0.0.1", 0)</span>
+<span class="ln">    movil = await asyncio.start_server(atender, "127.0.0.1", 0)</span>
+<span class="ln">    puertos = {"fibra": fibra.sockets[0].getsockname()[1],</span>
+<span class="ln">               "móvil": movil.sockets[0].getsockname()[1]}</span>
+<span class="ln">    enlace, fallos = "fibra", 0</span>
+<span class="ln">    for latido in range(1, 9):</span>
+<span class="ln">        if latido == 3:</span>
+<span class="ln">            fibra.close()                      # se corta la fibra</span>
+<span class="ln">            await fibra.wait_closed()</span>
+<span class="ln">            print("-- se corta la fibra --")</span>
+<span class="ln">        try:</span>
+<span class="ln">            r = await pedir(puertos[enlace])</span>
+<span class="ln">            fallos = 0</span>
+<span class="ln">            print(f"latido {latido}: {enlace:6} {r}")</span>
+<span class="ln">        except (OSError, asyncio.TimeoutError):</span>
+<span class="ln">            fallos += 1</span>
+<span class="ln">            print(f"latido {latido}: {enlace:6} sin respuesta ({fallos})")</span>
+<span class="ln">            if enlace == "fibra" and fallos == 3:</span>
+<span class="ln">                enlace, fallos = "móvil", 0</span>
+<span class="ln">                print("-- tres fallos: cambio al móvil --")</span>
+<span class="ln">    movil.close()</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">asyncio.run(main())</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 44 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python ca07_respaldo.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Cambia el <code>3</code> de «tres fallos» por <code>1</code> y vuelve a ejecutar.</span></li><li><span>Calcula, con un latido cada 10 segundos, cuánto tarda el cambio en cada caso.</span></li></ol><p><b>Qué observar:</b> con un fallo como umbral el cambio es rápido, pero un microcorte bastaría para saltar al móvil sin necesidad; con tres, se pierden unos segundos a cambio de no ir y venir. Es el mismo equilibrio que aparece en el monitoreo.</p></div></section>
+<section><h2>Redes compartidas: bancos que juntan sus cajeros para llegar más lejos</h2><div class="prose"><p>Poner un cajero cuesta: la máquina, el local, el enlace, la transportadora, el técnico. Un banco chico no puede cubrir un país entero; uno grande tampoco quiere cajeros vacíos. La salida es la <b>red compartida</b> (<i>shared ATM network</i>): los bancos acuerdan que sus clientes usen los cajeros de todos, con condiciones iguales o casi.</p><p>Se comparte de dos formas:</p><ul><li><b>Interconexión</b>: cada banco conserva sus cajeros y su marca; la red los conecta y fija las comisiones. Es lo que hace Red Enlace en el caso.</li><li><b>Parque común</b>: los bancos entregan sus cajeros a una empresa que los administra todos con una sola marca.</li></ul><p>Antes de leer el caso real, prueba qué cambia con un mapa.</p></div><div class="lab" id="07-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Red compartida</h3></div><p class="hint">Tres bancos ficticios ponen cajeros en la misma ciudad de 6 por 4 km. Mira qué parte de cada clientela tiene un cajero propio a menos de la distancia que elijas, apuesta qué pasará al compartir y enciende la red.</p><style>
+[id="07-lab-2"] svg{width:100%;height:auto;display:block;background:var(--card);border-radius:8px}
+[id="07-lab-2"] .ca07b-l{display:inline-flex;gap:6px;align-items:center;margin:2px 12px 2px 0;font-size:.9rem}
+[id="07-lab-2"] .ca07b-c{display:inline-block;width:12px;height:12px;border-radius:2px}
+[id="07-lab-2"] table{width:100%;font-size:.85rem}
+[id="07-lab-2"] select{font:500 .88rem var(--f-display);padding:4px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px}
+</style>
+<p class="hint">Cuadrados: cajeros. Puntos: clientes de cada banco (simulados). La ciudad mide 6 por 4 km.</p>
+<div><span class="ca07b-l"><span class="ca07b-c" style="background:var(--accent)"></span>Banco Ejemplo, 9 cajeros</span><span class="ca07b-l"><span class="ca07b-c" style="background:var(--warm)"></span>Banco Austral, 5</span><span class="ca07b-l"><span class="ca07b-c" style="background:var(--good)"></span>Banco Cordillera, 2</span></div>
+<div class="ctls">
+<div class="ctl"><label for="ca07b-d">Distancia aceptable a pie</label><output id="ca07b-do"></output><input type="range" id="ca07b-d" min="200" max="2000" step="100" value="1000"></div>
+<div class="ctl"><label for="ca07b-p">Tu apuesta: clientes de Cordillera cubiertos al compartir</label><output id="ca07b-po"></output><input type="range" id="ca07b-p" min="0" max="100" step="5" value="30"></div>
+</div>
+<div class="btns"><button type="button" class="primary" id="ca07b-s">Compartir los cajeros</button><button type="button" id="ca07b-u">Volver a separar</button></div>
+<svg viewBox="0 0 600 400" role="img" aria-label="Mapa de una ciudad ficticia de 6 por 4 kilómetros con los cajeros de tres bancos y sus clientes; al compartir, los clientes pueden usar los cajeros de todos."><g id="ca07b-g"></g></svg>
+<div class="readout texto" id="ca07b-o" aria-live="polite"></div></div><div class="prose"><p>A una distancia de paseo (desde unos 400 m), el que menos cajeros tiene gana más alcance, porque los demás se los prestan. Por eso las redes compartidas suelen necesitar reglas de reparto, y a veces un regulador: si el grande recibe poco intercambio, tendrá razones para retirar cajeros que también usan los clientes de los demás.</p></div><div class="caso"><b>Un caso real</b><p>En los Países Bajos, ABN AMRO, ING y Rabobank crearon <b>Geldmaat</b>, una empresa conjunta que administra la mayoría de los cajeros del país. Según la asociación neerlandesa de pagos, hasta 2019 cada banco grande instalaba los suyos; en diciembre de 2025 Geldmaat tenía 3 864 cajeros para retirar billetes, y los clientes de cualquier banco del país pueden usarlos sin recargo de Geldmaat.</p></div><div class="ml"><b>En la práctica</b><p>Si en tu trabajo llega un reclamo de «me cobraron de más en un cajero ajeno», pregunta por los tres cobros por separado: el recargo que aceptó en la pantalla, la comisión que cobra su propio banco y el monto del retiro. Cada uno sale de un lado distinto y se discute con una organización distinta. Y si trabajas en operaciones, revisa cada mes cuántos retiros ajenos atiende cada cajero: algunos se pagan solos con ellos.</p></div><div class="prose"><p><b>Lo que te llevas:</b> un cajero vale por la red a la que está conectado: cada banco que acepta sus tarjetas es un cliente más que puede usarlo.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué hace el <i>host</i> de cajeros que no hace el cajero?</summary><p>Traduce NDC a ISO 8583, descarga la configuración, recibe los avisos y lleva la conversación; no autoriza.</p></details><details><summary>En el retiro de Ovidio, ¿quién es el adquirente y quién el emisor?</summary><p>Banco Ejemplo, dueño del cajero, es el adquirente; Banco Austral, emisor de la tarjeta, decide.</p></details><details><summary>¿Cuánto se le debita a Ovidio y por qué?</summary><p>62,50: los 60,00 en billetes y el recargo de 2,50 que aceptó.</p></details><details><summary>¿De dónde salen los 2,70 que gana Banco Ejemplo?</summary><p>Recargo 2,50 más intercambio 0,60 menos tarifa de Red Enlace 0,40, sin contar el costo de operar.</p></details><details><summary>¿Por qué el dinero entre bancos se mueve el lunes y no el sábado?</summary><p>Red Enlace liquida en neto una vez al día a las 12:00 en la LBTR (liquidación bruta en tiempo real, <i>RTGS</i>, <i>Real-Time Gross Settlement</i>, el sistema de pagos del banco central), que solo abre en días hábiles.</p></details><details><summary>¿Para qué sirve el APN privado del respaldo móvil?</summary><p>Para que el tráfico del cajero llegue a la red del banco sin pasar por internet abierta.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la <b>conversión dinámica de moneda</b> (<i>DCC</i>) que a veces ofrece un cajero en el extranjero y por qué conviene mirar su tipo de cambio?<small>Pista: busca «dynamic currency conversion ATM».</small></li><li>¿Cómo se establece un túnel IPsec y qué es el protocolo <b>IKE</b>?<small>Pista: busca «IKEv2 <a href="https://www.rfc-editor.org/rfc/rfc7296" target="_blank" rel="noopener">RFC 7296</a>».</small></li><li>¿Qué países regulan el recargo que puede cobrar un cajero?<small>Pista: busca «ATM surcharge regulation».</small></li><li>¿Qué es una <b>SIM para máquinas</b> (<i>M2M</i>, <i>machine to machine</i>) y en qué se diferencia de la de un teléfono?<small>Pista: busca «M2M SIM».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Plus_(interbank_network)" target="_blank" rel="noopener">Plus (red interbancaria), enciclopedia libre (inglés) <small>lectura</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Cirrus_(interbank_network)" target="_blank" rel="noopener">Cirrus (red interbancaria), enciclopedia libre (inglés) <small>lectura</small></a><a class="vid" href="https://www.link.co.uk/media/hxodllzr/website-disclosure-2025-final-gok.pdf" target="_blank" rel="noopener">LINK: la red de cajeros del Reino Unido, informe de principios de infraestructura financiera (PDF, inglés) <small>informe</small></a><a class="vid" href="https://www.betaalvereniging.nl/en/knowledge-base/cash-payments/atm-infrastructure/" target="_blank" rel="noopener">Asociación neerlandesa de pagos: la infraestructura de cajeros y Geldmaat (inglés) <small>lectura</small></a><a class="vid" href="https://www.rfc-editor.org/rfc/rfc4301" target="_blank" rel="noopener">RFC 4301: arquitectura de seguridad para el protocolo de internet (inglés) <small>norma</small></a><a class="vid" href="https://www.rfc-editor.org/rfc/rfc7296" target="_blank" rel="noopener">RFC 7296: intercambio de claves IKEv2 (inglés) <small>norma</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const din=c=>(c<0?'−':'')+(Math.abs(c)/100).toFixed(2).replace('.',',');
+  const NODOS={caj:['Cajero','BEJ00147',8,70],host:['Host y switch','Banco Ejemplo',136,70],proc:['Procesadora','y core',270,6],enl:['Red Enlace','red del país',270,70],int:['Red internacional','Plus o Cirrus',270,134],emi:['Emisor','',452,70]};
+  const RUTA={propia:['caj','host','proc','host','caj'],austral:['caj','host','enl','emi','enl','host','caj'],fuera:['caj','host','int','emi','int','host','caj']};
+  const EMI={propia:'Banco Ejemplo',austral:'Banco Austral',fuera:'banco extranjero'};
+  let paso=0;
+  const tipo=()=>$('#ca07a-t').value;
+  function textos(t,m,r){
+    const req='Solicitud: retiro de '+din(m)+(t==='propia'?'':' y recargo de '+din(r)+' aceptado')+'.';
+    if(t==='propia')return ['El cajero envía la solicitud en NDC al host. '+req,'El switch ve el BIN 455501: es de la casa. No sale del banco.','Procesadora Ejemplo comprueba PIN, antifraude y saldo, y aprueba (00).','La respuesta vuelve al host, que arma la orden de respuesta.','El cajero entrega '+din(m)+' y el recibo.'];
+    const red=t==='austral'?'Red Enlace':'la red internacional';
+    const d=t==='austral'?'Banco Austral':'el banco extranjero';
+    return ['El cajero envía la solicitud en NDC al host, con el recargo ya aceptado. '+req,'El host la convierte en un 0200 de ISO 8583 y el switch ve que el BIN no es suyo: a '+red+'.',red.charAt(0).toUpperCase()+red.slice(1)+' busca el BIN y entrega el mensaje a '+d+'.',d.charAt(0).toUpperCase()+d.slice(1)+' comprueba PIN, saldo y límites. Contesta 00 (aprobada).','La respuesta 0210 regresa por '+red+'.','El host arma la orden: entregar billetes, imprimir y devolver la tarjeta.','El cajero entrega '+din(m)+'.'];
+  }
+  function pinta(){
+    const t=tipo(),m=+$('#ca07a-m').value*100,r=+$('#ca07a-r').value,i=+$('#ca07a-i').value,f=+$('#ca07a-f').value,c=+$('#ca07a-c').value,p=+$('#ca07a-p').value;
+    $('#ca07a-mo').textContent=din(m);$('#ca07a-ro').textContent=din(r);$('#ca07a-io').textContent=din(i);$('#ca07a-fo').textContent=din(f);$('#ca07a-co').textContent=din(c);$('#ca07a-po').textContent=din(p);
+    const propia=t==='propia';
+    ['ca07a-r','ca07a-i','ca07a-f'].forEach(x=>$('#'+x).disabled=propia);
+    $('#ca07a-nota').textContent=propia?'Con la tarjeta de casa no hay recargo, intercambio ni tarifa de red.':t==='fuera'?'En una red internacional cada red fija sus precios: los de aquí son supuestos, muévelos.':'Los valores iniciales son los del retiro de un cliente de Banco Austral.';
+    const ruta=RUTA[t],usados=new Set(ruta),act=paso?ruta[Math.min(paso,ruta.length)-1]:null;
+    let h='';
+    for(const k in NODOS){const [a,b,x,y]=NODOS[k];const sub=k==='emi'?EMI[t]:b;
+      if(k==='emi'&&propia){continue;}
+      h+='<g class="ca07a-n'+(act===k?' on':'')+(usados.has(k)?'':' no')+'"><rect x="'+x+'" y="'+y+'" width="'+(k==='emi'?160:(k==='caj'?110:118))+'" height="50" rx="8"/><text x="'+(x+(k==='emi'?80:(k==='caj'?55:59)))+'" y="'+(y+21)+'">'+a+'</text><text x="'+(x+(k==='emi'?80:(k==='caj'?55:59)))+'" y="'+(y+38)+'">'+sub+'</text></g>';}
+    $('#ca07a-g').innerHTML=h;
+    const tx=textos(t,m,r);
+    let o='';
+    if(!paso)o='<span>Pon tu apuesta y avanza salto a salto.</span>';
+    else o=tx.slice(0,paso).map((s,n)=>'<span>'+(n+1)+'. '+s+'</span>').join('');
+    if(paso>=tx.length){
+      const gana=propia?0:r+i-f, neto=gana-c;
+      o+='<span class="big">Banco Ejemplo '+(gana>=0?'gana ':'pierde ')+din(Math.abs(gana))+' antes del costo de operar</span>';
+      if(propia)o+='<span>Se debita a la clienta '+din(m)+'. No hay cobros entre bancos; la operación solo cuesta '+din(c)+'.</span>';
+      else o+='<span>Se debitan al cliente '+din(m+r)+'. El emisor paga a Banco Ejemplo '+din(m+r)+' más '+din(i)+' de intercambio; Banco Ejemplo entregó '+din(m)+' en billetes y paga '+din(f)+' a la red.</span>';
+      o+='<span class="'+(neto>=0?'ok':'warn')+'">Después del costo de operar: '+din(neto)+'.</span>';
+      o+='<span>'+(Math.abs(p-gana)<=10?'Acertaste.':'Apostaste '+din(p)+'.')+'</span>';
+    }
+    $('#ca07a-o').innerHTML=o;
+    $('#ca07a-sig').disabled=paso>=tx.length;
+  }
+  const reinicia=()=>{paso=0;pinta();};
+  $('#ca07a-sig').addEventListener('click',()=>{paso++;pinta();});
+  $('#ca07a-todo').addEventListener('click',()=>{paso=RUTA[tipo()].length;if(tipo()==='propia')paso=5;pinta();});
+  $('#ca07a-rei').addEventListener('click',()=>{$('#ca07a-m').value=60;$('#ca07a-r').value=250;$('#ca07a-i').value=60;$('#ca07a-f').value=40;$('#ca07a-c').value=60;$('#ca07a-p').value=0;$('#ca07a-t').value='austral';reinicia();});
+  $('#ca07a-t').addEventListener('change',()=>{const t=tipo();$('#ca07a-r').value=t==='fuera'?400:t==='austral'?250:0;$('#ca07a-i').value=t==='fuera'?100:t==='austral'?60:0;$('#ca07a-f').value=t==='fuera'?50:t==='austral'?40:0;reinicia();});
+  ['ca07a-m','ca07a-r','ca07a-i','ca07a-f','ca07a-c','ca07a-p'].forEach(x=>$('#'+x).addEventListener('input',reinicia));
+  pinta();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  let s=147;const rnd=()=>{s=(s*48271)%2147483647;return s/2147483647;};
+  const col=['var(--accent)','var(--warm)','var(--good)'];
+  const nom=['Banco Ejemplo','Banco Austral','Banco Cordillera'];
+  const caj=[[[60,70],[150,210],[230,90],[300,300],[340,190],[420,120],[470,330],[530,80],[110,330]],[[200,150],[380,40],[90,180],[430,250],[260,360]],[[520,210],[330,90]]];
+  const cli=nom.map(()=>{const l=[];for(let i=0;i<90;i++)l.push([10+rnd()*580,10+rnd()*380]);return l;});
+  let comp=false;
+  const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+  function cubre(b,compartido,r){const cs=compartido?caj.flat():caj[b];return cli[b].map(p=>cs.some(c=>dist(p,c)<=r));}
+  const pc=l=>Math.round(100*l.filter(x=>x).length/l.length);
+  function pinta(){
+    const d=+$('#ca07b-d').value,r=d/10,p=+$('#ca07b-p').value;
+    $('#ca07b-do').textContent=(d/1000).toFixed(1).replace('.',',')+' km';$('#ca07b-po').textContent=p+' %';
+    let h='';
+    caj.forEach((l,b)=>l.forEach(c=>{if(!comp||true)h+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+r+'" style="fill:'+col[b]+';opacity:.07"/>';}));
+    cli.forEach((l,b)=>{const ok=cubre(b,comp,r);l.forEach((q,i)=>{h+='<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="3" style="fill:'+(ok[i]?col[b]:'var(--card)')+';stroke:'+col[b]+';stroke-width:1.2"/>';});});
+    caj.forEach((l,b)=>l.forEach(c=>{h+='<rect x="'+(c[0]-6)+'" y="'+(c[1]-6)+'" width="12" height="12" style="fill:'+col[b]+';stroke:var(--ink);stroke-width:1"/>';}));
+    $('#ca07b-g').innerHTML=h;
+    const antes=[0,1,2].map(b=>pc(cubre(b,false,r)));
+    let o='<div class="tbl"><table><thead><tr><th>Banco</th><th>Solo sus cajeros</th><th>Compartiendo</th></tr></thead><tbody>'+[0,1,2].map(b=>'<tr><td>'+nom[b]+'</td><td>'+antes[b]+' %</td><td>'+(comp?pc(cubre(b,true,r))+' %':'?')+'</td></tr>').join('')+'</tbody></table></div>';
+    if(comp){const desp=pc(cubre(2,true,r));const gan=[0,1,2].map(b=>pc(cubre(b,true,r))-antes[b]);const mayor=gan.indexOf(Math.max(...gan));
+      o+='<span class="big">'+(Math.max(...gan)===0?'Nadie gana alcance con esta distancia':'El que más gana: '+nom[mayor]+' (+'+gan[mayor]+' puntos)')+'</span><span>Apostaste '+p+' % para Cordillera; quedó en '+desp+' %'+(Math.abs(desp-p)<=5?': acertaste.':'.')+'</span>';
+    }else o+='<span>Un punto relleno es un cliente con cajero cerca; uno vacío, sin él. Apuesta y enciende la red.</span>';
+    $('#ca07b-o').innerHTML=o;
+  }
+  $('#ca07b-s').addEventListener('click',()=>{comp=true;pinta();});
+  $('#ca07b-u').addEventListener('click',()=>{comp=false;pinta();});
+  ['ca07b-d','ca07b-p'].forEach(x=>$('#'+x).addEventListener('input',()=>{comp=false;pinta();}));
+  pinta();
+})();
+</script>
+</body>
+</html>

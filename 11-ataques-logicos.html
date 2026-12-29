@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ataques lógicos · Cajeros automáticos · Cajeros automáticos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="El cajero automático de punta a punta, contado para cualquier área: el *hardware*, los depósitos y el reciclaje de billetes, CEN/XFS y el *software* del cajero, el retiro paso a paso, la red de cajeros, el monitoreo del parque, el abastecimiento de efectivo y los ataques físicos y lógicos, del *skimming* al *jackpotting*.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="ataques-logicos">
+<header class="topbar"><a class="brand" href="index.html">Cajeros <b>automáticos</b></a><span class="eyebrow">Curso visual e interactivo · Banca y finanzas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 11 DE 12</span><h1>Ataques lógicos: <i>malware</i>, caja negra y <i>jackpotting</i></h1><p class="lede">Domingo 1 de agosto de 2027, 03:12. En un cajero de una estación de servicio se abre la parte de arriba y alguien intenta que escupa billetes sin tarjeta ni banco. No lo logra. Este capítulo explica cómo funciona ese ataque, qué lo detiene y cómo se cuida un parque de 220 cajeros.</p><p class="descargas"><a href="11-ataques-logicos.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Domingo 1 de agosto de 2027, 03:12. El cajero <b><code>BEJ00188</code></b> de Banco Ejemplo, un equipo del fabricante <b>Cofre Digital</b> en una estación de servicio de la carretera a Valle Hondo, avisa que se abrió su <b>puerta superior</b>. No hay ninguna visita de mantenimiento programada. En el centro de monitoreo, <b>Yolimar Bracho</b> mira la alerta.</p><p>Alguien abrió la parte de arriba con una llave genérica, desenchufó el cable que va de la computadora al dispensador y conectó un aparato propio. Quiere que el dispensador entregue billetes obedeciéndole a él. A las <b>03:19</b> llega la patrulla y no sale ni un billete.</p><p>No fue suerte: una medida que el banco había tomado antes bastó. Este capítulo explica cuál y por qué.</p></div><div class="analogia"><b>Imagínalo así</b><p>Imagina un cajero humano detrás de una ventanilla. Siempre entrega dinero cuando su gerente se lo ordena. Un ladrón no rompe la caja: se cambia de voz y le habla por el intercomunicador imitando al gerente. Si el cajero entrega a cualquiera que suene parecido, está perdido. Si exige una contraseña que cambia en cada orden, la imitación no sirve. Los ataques lógicos son órdenes falsas; la defensa es saber de quién viene cada orden.</p></div></section>
+<section><h2>La analogía de engañar al cajero humano con una orden falsa del gerente</h2><div class="prose"><p>Un cajero tiene dos mitades (se ve en <a href="02-el-hardware.html">el <i>hardware</i></a>): arriba, una computadora común; abajo, una caja fuerte. Romper la caja fuerte es lento y ruidoso. Engañarla no: basta con que el dispensador crea que la orden viene de quien manda.</p><p>Un <b>ataque lógico</b> (<i>logical attack</i>) es cualquiera que no rompe la bóveda, sino que manipula las órdenes o los programas. Su resultado más visible se llama <b><i>jackpotting</b></i> (el «premio mayor»: hacer que el cajero entregue billetes como una máquina tragamonedas que paga sin parar). Ni la tarjeta ni la cuenta de nadie participan: la pérdida es del dueño del cajero.</p><p>Una retirada normal tiene una cadena de permisos. El cliente se identifica, el <i>host</i> (servidor central: el sistema que manda al cajero) pregunta al banco, el banco autoriza y solo entonces la aplicación ordena dispensar. Un ataque lógico mete la orden falsa en algún punto de la cadena.</p></div><figure class="fig fig-arquitectura" id="11-diagrama-1"><div class="lienzo"><svg viewBox="0 0 600 344" role="img" aria-label="Cadena normal de un retiro de arriba abajo: host del banco, aplicación del cajero, XFS y proveedores, dispensador. Un host falso engaña en la red, el malware dentro de la computadora y la caja negra en el cable del dispensador.">
+<defs><marker id="ca11-1-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="ca11-1-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="ca11-1-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="ca11-1-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="ca11-1-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="ca11-1-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="ca11-1-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="30" y="20" width="230" height="52" rx="8" class="c-red"/>
+<text x="145.0" y="42.0" text-anchor="middle" class="t t-b" style="font-size:12px">Host del banco</text>
+<text x="145.0" y="58.0" text-anchor="middle" class="t" style="font-size:11px">autoriza el retiro</text>
+<path d="M145 72 L145 102" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#ca11-1-g)"/>
+<rect x="30" y="104" width="230" height="52" rx="8" class="c-apl"/>
+<text x="145.0" y="126.0" text-anchor="middle" class="t t-b" style="font-size:12px">Aplicación del cajero</text>
+<text x="145.0" y="142.0" text-anchor="middle" class="t" style="font-size:11px">pantallas y órdenes</text>
+<path d="M145 156 L145 186" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#ca11-1-g)"/>
+<rect x="30" y="188" width="230" height="52" rx="8" class="c-tra"/>
+<text x="145.0" y="210.0" text-anchor="middle" class="t t-b" style="font-size:12px">XFS y proveedores</text>
+<text x="145.0" y="226.0" text-anchor="middle" class="t" style="font-size:11px">traducen la orden</text>
+<path d="M145 240 L145 270" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#ca11-1-g)"/>
+<rect x="30" y="272" width="230" height="52" rx="8" class="c-fis"/>
+<text x="145.0" y="294.0" text-anchor="middle" class="t t-b" style="font-size:12px">Dispensador</text>
+<text x="145.0" y="310.0" text-anchor="middle" class="t" style="font-size:11px">entrega billetes</text>
+<rect x="340" y="36" width="230" height="58" rx="8" class="caja"/>
+<text x="455.0" y="61.0" text-anchor="middle" class="t t-b" style="font-size:12px">Host falso</text>
+<text x="455.0" y="77.0" text-anchor="middle" class="t" style="font-size:11px">responde «aprobado» en la red</text>
+<rect x="340" y="142" width="230" height="58" rx="8" class="caja"/>
+<text x="455.0" y="167.0" text-anchor="middle" class="t t-b" style="font-size:12px">Malware</text>
+<text x="455.0" y="183.0" text-anchor="middle" class="t" style="font-size:11px">programa en la computadora</text>
+<rect x="340" y="238" width="230" height="58" rx="8" class="caja"/>
+<text x="455.0" y="263.0" text-anchor="middle" class="t t-b" style="font-size:12px">Caja negra</text>
+<text x="455.0" y="279.0" text-anchor="middle" class="t" style="font-size:11px">aparato en el cable</text>
+<path d="M340 65 L262 78" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#ca11-1-warm)"/>
+<path d="M340 171 L262 135" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#ca11-1-warm)"/>
+<path d="M340 267 L262 295" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#ca11-1-warm)"/>
+<text x="455" y="118" text-anchor="middle" class="t t-m" style="font-size:11px">entre el host y el cajero</text>
+<text x="455" y="222" text-anchor="middle" class="t t-m" style="font-size:11px">habla directo a XFS</text>
+<text x="455" y="318" text-anchor="middle" class="t t-m" style="font-size:11px">en lugar de la computadora</text>
+</svg></div><figcaption><b>Por dónde entra una orden falsa.</b> La cadena normal va de arriba abajo: <i>host</i>, aplicación del cajero, <b>XFS</b> (<i>eXtensions for Financial Services</i>, extensiones para servicios financieros: la capa que ordena a las piezas), dispensador. Hay tres puntos de ataque: un programa dentro de la computadora, un aparato en el cable del dispensador y un <i>host</i> falso en la red.</figcaption></figure><div class="prose"><div class="tbl"><table><thead><tr><th>Ataque</th><th>Dónde engaña</th><th>Qué necesita</th><th>Qué pierde quien lo sufre</th></tr></thead><tbody><tr><td><b><i>Malware</b></i> (programa malicioso) en el cajero</td><td>Dentro de la computadora, por encima de XFS</td><td>Poner un programa en el cajero</td><td>El efectivo cargado</td></tr><tr><td><b>Caja negra</b></td><td>En el cable, delante del dispensador</td><td>Abrir la parte superior</td><td>El efectivo cargado</td></tr><tr><td><b><i>Host</i> falso</b></td><td>En la red entre el cajero y el centro</td><td>Meterse en la conexión</td><td>El efectivo de cada retiro falso</td></tr><tr><td><b>Arranque ajeno</b> o disco extraído</td><td>En el sistema antes de que arranque</td><td>Abrir el equipo</td><td>El control del cajero</td></tr></tbody></table></div></div></section>
+<section><h2><i>Jackpotting</i> con <i>malware</i>: los casos públicos y cómo se instala el programa</h2><div class="prose"><p>El <b><i>malware</b></i> (<i>malicious software</i>) de cajeros es un programa que se cuela en la computadora y habla directo con el dispensador, sin pasar por el banco. La puerta de entrada casi nunca es un truco genial de internet: es el <b>acceso físico</b>. Alguien abre la parte superior o usa un acceso remoto mal protegido y coloca el programa.</p><p>Para entregar billetes, muchos de estos programas usan <b>XFS</b>, la capa que se explica en el <a href="04-xfs.html">capítulo 4</a>. El FBI lo resume así: si un atacante puede dar sus propias órdenes a XFS, se salta la autorización del banco.</p><div class="tbl"><table><thead><tr><th>Año</th><th>Caso público</th><th>Cómo entraba, a grandes rasgos</th><th>Fuente</th></tr></thead><tbody><tr><td>2013</td><td><b>Ploutus</b>, descubierto en México</td><td>Programa en el cajero; se manejaba con un teclado o por mensajes de texto</td><td>Mandiant</td></tr><tr><td>2014</td><td><b>Tyupkin</b>, en América Latina, Europa y Asia</td><td>Acceso físico y arranque desde un disco compacto; solo respondía en horas fijas de la noche</td><td>Kaspersky e Interpol</td></tr><tr><td>2017</td><td><b>Cutlet Maker</b>, un conjunto vendido en foros clandestinos</td><td>Programa que se copia al cajero; se ofrecía por unos 5 000 dólares</td><td>Kaspersky</td></tr><tr><td>2018</td><td>Primeros avisos de <i>jackpotting</i> en Estados Unidos</td><td>El Servicio Secreto alertó a los bancos sobre una variante de Ploutus</td><td>KrebsOnSecurity</td></tr><tr><td>2026</td><td>Alerta del FBI del 19 de febrero</td><td>De unos 1 900 incidentes reportados desde 2020, más de 700 fueron en 2025, con más de 20 millones de dólares perdidos</td><td>FBI</td></tr></tbody></table></div><p>La misma alerta describe lo más común: abrir el frente del cajero con <b>llaves genéricas</b> fáciles de conseguir y luego trabajar sobre el disco duro, quitarlo y devolverlo con el programa, o reemplazarlo por otro preparado. Por eso la primera defensa no es un programa: es saber quién abre la tapa y avisar cuando alguien la abre.</p></div><figure class="fig fig-flujo" id="11-diagrama-2"><div class="lienzo"><svg viewBox="0 0 600 372" role="img" aria-label="Dos columnas. En el retiro legítimo hay tarjeta, el host pregunta al emisor, el emisor autoriza, la aplicación ordena a XFS, el dispensador entrega y todo cuadra. En el jackpotting no hay tarjeta ni autorización, el programa ordena a XFS, el dispensador entrega y no hay transacción que cuadre.">
+<defs><marker id="ca11-2-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="ca11-2-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="ca11-2-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="ca11-2-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="ca11-2-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="ca11-2-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="ca11-2-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="10" y="6" width="280" height="34" rx="8" class="c-red"/>
+<text x="150.0" y="27.0" text-anchor="middle" class="t t-b" style="font-size:12px">Retiro legítimo</text>
+<rect x="310" y="6" width="280" height="34" rx="8" class="c-apl"/>
+<text x="450.0" y="27.0" text-anchor="middle" class="t t-b" style="font-size:12px">Jackpotting con malware</text>
+<rect x="30" y="56" width="240" height="34" rx="8" class="caja"/>
+<text x="150.0" y="77.0" text-anchor="middle" class="t t-b" style="font-size:12px">Tarjeta y PIN</text>
+<rect x="330" y="56" width="240" height="34" rx="8" class="caja"/>
+<text x="450.0" y="77.0" text-anchor="middle" class="t t-b" style="font-size:12px">Sin tarjeta ni PIN</text>
+<path d="M150 90 L150 108" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#ca11-2-red)"/>
+<path d="M450 90 L450 108" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#ca11-2-apl)"/>
+<rect x="30" y="110" width="240" height="34" rx="8" class="caja"/>
+<text x="150.0" y="131.0" text-anchor="middle" class="t t-b" style="font-size:12px">El host pregunta al emisor</text>
+<rect x="330" y="110" width="240" height="34" rx="8" class="caja"/>
+<text x="450.0" y="131.0" text-anchor="middle" class="t t-b" style="font-size:12px">El host no se entera</text>
+<path d="M150 144 L150 162" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#ca11-2-red)"/>
+<path d="M450 144 L450 162" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#ca11-2-apl)"/>
+<rect x="30" y="164" width="240" height="34" rx="8" class="caja"/>
+<text x="150.0" y="185.0" text-anchor="middle" class="t t-b" style="font-size:12px">El emisor autoriza</text>
+<rect x="330" y="164" width="240" height="34" rx="8" class="caja"/>
+<text x="450.0" y="185.0" text-anchor="middle" class="t t-b" style="font-size:12px">Nadie autoriza</text>
+<path d="M150 198 L150 216" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#ca11-2-red)"/>
+<path d="M450 198 L450 216" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#ca11-2-apl)"/>
+<rect x="30" y="218" width="240" height="34" rx="8" class="caja"/>
+<text x="150.0" y="239.0" text-anchor="middle" class="t t-b" style="font-size:12px">La aplicación ordena a XFS</text>
+<rect x="330" y="218" width="240" height="34" rx="8" class="caja"/>
+<text x="450.0" y="239.0" text-anchor="middle" class="t t-b" style="font-size:12px">El programa ordena a XFS</text>
+<path d="M150 252 L150 270" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#ca11-2-red)"/>
+<path d="M450 252 L450 270" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#ca11-2-apl)"/>
+<rect x="30" y="272" width="240" height="34" rx="8" class="caja"/>
+<text x="150.0" y="293.0" text-anchor="middle" class="t t-b" style="font-size:12px">El dispensador entrega</text>
+<rect x="330" y="272" width="240" height="34" rx="8" class="caja"/>
+<text x="450.0" y="293.0" text-anchor="middle" class="t t-b" style="font-size:12px">El dispensador entrega</text>
+<path d="M150 306 L150 324" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#ca11-2-red)"/>
+<path d="M450 306 L450 324" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#ca11-2-apl)"/>
+<rect x="30" y="326" width="240" height="34" rx="8" class="caja"/>
+<text x="150.0" y="347.0" text-anchor="middle" class="t t-b" style="font-size:12px">Diario y contadores cuadran</text>
+<rect x="330" y="326" width="240" height="34" rx="8" class="caja"/>
+<text x="450.0" y="347.0" text-anchor="middle" class="t t-b" style="font-size:12px">No hay transacción que cuadre</text>
+</svg></div><figcaption><b>El retiro legítimo y el <i>jackpotting</i>.</b> A la izquierda, el retiro normal: el <i>host</i> autoriza y la aplicación ordena. A la derecha, el <i>malware</i>: ordena por su cuenta y el <i>host</i> ni se entera. Por eso el diario del cajero y los contadores del efectivo pueden no coincidir.</figcaption></figure><div class="prose"><p>El <b><i>jackpotting</b></i> deja una señal que ayuda: los billetes salen sin que exista la transacción. El <a href="09-abastecimiento-de-efectivo.html">cuadre</a> la descubre (contadores y casetes que no coinciden), pero tarde. Un monitoreo que ve dispensados sin solicitud la descubre pronto.</p></div></section>
+<section><h2>La caja negra (<i>black box</i>): hablarle directo al dispensador</h2><div class="prose"><p>La <b>caja negra</b> (<i>black box</i>) es un aparato que el atacante conecta <b>en lugar de la computadora</b>: desenchufa el cable del dispensador y le envía órdenes él mismo.</p></div><div class="lab" id="11-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La caja negra</h3></div><p class="hint">Un atacante abre la parte superior del cajero y conecta un aparato al dispensador. Enciende una defensa a la vez (o varias), apuesta dónde se detendrá y suéltalo. Cifras simuladas.</p><style>
+[id="11-lab-1"] .ca11a-ck{display:flex;gap:8px;align-items:flex-start;margin:4px 0;font:500 .9rem var(--f-display)}
+[id="11-lab-1"] .ca11a-ck input{margin-top:3px}
+[id="11-lab-1"] .ca11a-pasos{list-style:none;margin:8px 0;padding:0;display:grid;gap:6px}
+[id="11-lab-1"] .ca11a-pasos li{border:1px solid var(--line);border-left-width:6px;border-radius:8px;padding:7px 10px;font-size:.9rem;overflow-wrap:anywhere}
+[id="11-lab-1"] .ca11a-pasos li.ca11a-pasa{border-left-color:var(--warm);background:var(--warm-soft)}
+[id="11-lab-1"] .ca11a-pasos li.ca11a-para{border-left-color:var(--good);background:var(--good-soft)}
+[id="11-lab-1"] .ca11a-pasos li.ca11a-nunca{opacity:.55}
+</style>
+<p class="hint">Cajero de vestíbulo con 30 000,00 cargados (cifra del ejercicio). El atacante necesita 3 minutos para abrir y conectar; una vez obedecido, el dispensador entrega 2 000,00 por minuto; la patrulla llega 7 minutos después de la alerta.</p>
+<fieldset style="border:1px solid var(--line);border-radius:8px;padding:8px"><legend style="font:700 .85rem var(--f-display)">Defensas</legend>
+<label class="ca11a-ck"><input type="checkbox" id="ca11a-llave"><span>Cerradura única en la parte superior (sin llave genérica)</span></label>
+<label class="ca11a-ck"><input type="checkbox" id="ca11a-sensor"><span>Sensor de puerta superior que alerta al monitoreo</span></label>
+<label class="ca11a-ck"><input type="checkbox" id="ca11a-disco"><span>Disco de la computadora cifrado</span></label>
+<label class="ca11a-ck"><input type="checkbox" id="ca11a-lista"><span>Lista blanca de programas en la computadora</span></label>
+<label class="ca11a-ck"><input type="checkbox" id="ca11a-auth"><span>Dispensador con órdenes cifradas y autenticadas</span></label>
+</fieldset>
+<div class="opciones"><label>Antes de soltarlo, apuesta: ¿dónde se detiene?
+<select id="ca11a-ap"><option value="">— elige —</option><option value="abrir">al abrir la parte superior</option><option value="ordenar">al recibir la orden el dispensador</option><option value="patrulla">al llegar la patrulla, tarde</option><option value="no">no se detiene: se lleva todo</option></select></label></div>
+<div class="btns"><button type="button" class="primary" id="ca11a-go">Soltar al atacante</button><button type="button" id="ca11a-r">Reiniciar</button></div>
+<ul class="ca11a-pasos" id="ca11a-pasos"></ul>
+<div class="readout texto" id="ca11a-out" aria-live="polite"></div></div><div class="prose"><p>Como no instala nada en el cajero, una lista de programas permitidos ni se entera.</p><p>El dispensador es, en el fondo, otra pequeña computadora con su propio programa interno (el <b><i>firmware</b></i>). La pregunta que decide el ataque es: <b>¿cómo sabe quién le habla?</b> Si acepta cualquier mensaje bien formado, la caja negra gana. Si exige un sello que solo la computadora verdadera puede poner, pierde.</p><p>Europa los conoce bien. En mayo de 2017, una operación coordinada con Europol terminó con 27 detenidos en varios países por ataques de caja negra.</p><p>Por eso bastó en Valle Hondo: en 2026 Banco Ejemplo actualizó ese dispensador para que solo acepte órdenes <b>cifradas y autenticadas</b> de su computadora.</p></div><figure class="fig fig-flujo" id="11-diagrama-3"><div class="lienzo"><svg viewBox="0 0 600 480" role="img" aria-label="Dos secuencias. Arriba, un dispensador que confía en cualquiera recibe una orden del atacante y entrega billetes. Abajo, uno que exige órdenes autenticadas rechaza la orden sin sello y la orden repetida.">
+<defs><marker id="ca11-3-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="ca11-3-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="ca11-3-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="ca11-3-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="ca11-3-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="ca11-3-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="ca11-3-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="300" y="18" text-anchor="middle" class="t t-b" style="font-size:12.5px">A · Dispensador que confía en cualquiera</text>
+<g transform="translate(0,26)"><rect x="65.0" y="6" width="170" height="44" rx="8" class="c-apl"/>
+<text x="150.0" y="24.0" text-anchor="middle" class="t t-b" style="font-size:12px">Atacante</text>
+<text x="150.0" y="40.0" text-anchor="middle" class="t" style="font-size:11px">aparato propio</text>
+<line x1="150.0" y1="50" x2="150.0" y2="156" class="vida"/>
+<rect x="365.0" y="6" width="170" height="44" rx="8" class="c-fis"/>
+<text x="450.0" y="24.0" text-anchor="middle" class="t t-b" style="font-size:12px">Dispensador</text>
+<text x="450.0" y="40.0" text-anchor="middle" class="t" style="font-size:11px">dentro de la bóveda</text>
+<line x1="450.0" y1="50" x2="450.0" y2="156" class="vida"/>
+<text x="300.0" y="67" text-anchor="middle" class="t" style="font-size:11.5px">① orden: entrega 40 billetes</text>
+<path d="M154.0 74 L446.0 74" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#ca11-3-apl)"/>
+<text x="300.0" y="111" text-anchor="middle" class="t" style="font-size:11.5px">② billetes</text>
+<path d="M446.0 118 L154.0 118" style="fill:none;stroke:var(--c-fis);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca11-3-fis)"/>
+</g><text x="300" y="210" text-anchor="middle" class="t t-b" style="font-size:12.5px">B · Dispensador que exige órdenes autenticadas</text>
+<g transform="translate(0,220)"><rect x="65.0" y="6" width="170" height="44" rx="8" class="c-apl"/>
+<text x="150.0" y="24.0" text-anchor="middle" class="t t-b" style="font-size:12px">Atacante</text>
+<text x="150.0" y="40.0" text-anchor="middle" class="t" style="font-size:11px">sin la clave</text>
+<line x1="150.0" y1="50" x2="150.0" y2="244" class="vida"/>
+<rect x="365.0" y="6" width="170" height="44" rx="8" class="c-enl"/>
+<text x="450.0" y="24.0" text-anchor="middle" class="t t-b" style="font-size:12px">Dispensador</text>
+<text x="450.0" y="40.0" text-anchor="middle" class="t" style="font-size:11px">con la clave</text>
+<line x1="450.0" y1="50" x2="450.0" y2="244" class="vida"/>
+<text x="300.0" y="67" text-anchor="middle" class="t" style="font-size:11.5px">① orden sin sello válido</text>
+<path d="M154.0 74 L446.0 74" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#ca11-3-apl)"/>
+<text x="300.0" y="111" text-anchor="middle" class="t" style="font-size:11.5px">② rechazada: no te conozco</text>
+<path d="M446.0 118 L154.0 118" style="fill:none;stroke:var(--c-enl);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca11-3-enl)"/>
+<text x="300.0" y="155" text-anchor="middle" class="t" style="font-size:11.5px">③ repite una orden grabada</text>
+<path d="M154.0 162 L446.0 162" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#ca11-3-apl)"/>
+<text x="300.0" y="199" text-anchor="middle" class="t" style="font-size:11.5px">④ rechazada: orden repetida</text>
+<path d="M446.0 206 L154.0 206" style="fill:none;stroke:var(--c-enl);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca11-3-enl)"/>
+</g></svg></div><figcaption><b>Caja negra contra dispensador autenticado.</b> Arriba, un dispensador que confía en cualquiera: entrega. Abajo, uno que exige sello cifrado y autenticado: la caja negra no tiene la clave, el dispensador rechaza cada orden y anota el intento. Es lo que pasó a las 03:12 en el <code>BEJ00188</code>.</figcaption></figure><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Un dispensador que solo obedece mensajes sellados</h3></div><p>Vas a simular el dispensador y a atacarlo con cuatro órdenes falsas, sin tocar ningún equipo real. Trabaja en la carpeta <code>cajeros-automaticos</code> del <a href="01-el-mapa-del-cajero.html">cap. 1</a>, con el entorno activado.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>cd $HOME\cajeros-automaticos</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\Activate.ps1</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/cajeros-automaticos</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><p>El sello es un <b>HMAC</b> (<i>Hash-based Message Authentication Code</i>, código de autenticación de mensaje basado en una función de resumen): un número calculado con el mensaje y una clave secreta, que nadie sin la clave puede fabricar. Guarda este programa como <code>ca11_dispensador.py</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># Un dispensador que solo obedece mensajes sellados con HMAC y con número de orden nuevo.</span>
+<span class="ln">import hashlib</span>
+<span class="ln">import hmac</span>
+<span class="ln">import json</span>
+<span class="ln">import secrets</span>
+<span class="ln"></span>
+<span class="ln">CLAVE = secrets.token_bytes(32)        # la comparten la computadora y el dispensador</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def sellar(orden, clave):</span>
+<span class="ln">    texto = json.dumps(orden, sort_keys=True).encode()</span>
+<span class="ln">    return {"orden": orden, "sello": hmac.new(clave, texto, hashlib.sha256).hexdigest()}</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">class Dispensador:</span>
+<span class="ln">    def __init__(self, clave):</span>
+<span class="ln">        self.clave = clave</span>
+<span class="ln">        self.ultimo = 0                # último número de orden aceptado</span>
+<span class="ln">        self.billetes = 2000           # billetes de 20 en el casete</span>
+<span class="ln">        self.rechazos = 0</span>
+<span class="ln"></span>
+<span class="ln">    def recibir(self, mensaje):</span>
+<span class="ln">        orden = mensaje.get("orden", {})</span>
+<span class="ln">        texto = json.dumps(orden, sort_keys=True).encode()</span>
+<span class="ln">        esperado = hmac.new(self.clave, texto, hashlib.sha256).hexdigest()</span>
+<span class="ln">        if not hmac.compare_digest(esperado, str(mensaje.get("sello", ""))):</span>
+<span class="ln">            return self.rechazar("sello incorrecto")</span>
+<span class="ln">        if orden["numero"] &lt;= self.ultimo:</span>
+<span class="ln">            return self.rechazar("orden repetida")</span>
+<span class="ln">        if orden["billetes"] &gt; self.billetes:</span>
+<span class="ln">            return self.rechazar("no hay tantos billetes")</span>
+<span class="ln">        self.ultimo = orden["numero"]</span>
+<span class="ln">        self.billetes -= orden["billetes"]</span>
+<span class="ln">        return f"ENTREGA {orden['billetes']} billetes"</span>
+<span class="ln"></span>
+<span class="ln">    def rechazar(self, motivo):</span>
+<span class="ln">        self.rechazos += 1</span>
+<span class="ln">        return "rechazada: " + motivo</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">dispensador = Dispensador(CLAVE)</span>
+<span class="ln">legitima = sellar({"numero": 1, "billetes": 7}, CLAVE)</span>
+<span class="ln"></span>
+<span class="ln">intentos = [</span>
+<span class="ln">    ("La computadora del cajero", legitima),</span>
+<span class="ln">    ("Caja negra sin sello", {"orden": {"numero": 2, "billetes": 2000}, "sello": ""}),</span>
+<span class="ln">    ("Caja negra con una clave inventada",</span>
+<span class="ln">     sellar({"numero": 2, "billetes": 40}, secrets.token_bytes(32))),</span>
+<span class="ln">    ("Caja negra repite la orden grabada", legitima),</span>
+<span class="ln">    ("Caja negra cambia 7 por 40 en la grabada",</span>
+<span class="ln">     {"orden": {"numero": 1, "billetes": 40}, "sello": legitima["sello"]}),</span>
+<span class="ln">    ("La computadora, siguiente retiro", sellar({"numero": 2, "billetes": 5}, CLAVE)),</span>
+<span class="ln">]</span>
+<span class="ln">for quien, mensaje in intentos:</span>
+<span class="ln">    print(f"{quien:42} -&gt; {dispensador.recibir(mensaje)}")</span>
+<span class="ln">print(f"\nBilletes que quedan: {dispensador.billetes} · órdenes rechazadas: {dispensador.rechazos}")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 56 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Con el entorno activado:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python ca11_dispensador.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Mira qué motivo recibe cada intento.</span></li><li><span>Borra en la clase <code>Dispensador</code> la comprobación de <code>orden["numero"] &lt;= self.ultimo</code> y vuelve a ejecutar: ¿qué ataque pasa ahora?</span></li></ol><p><b>Qué observar:</b> solo la computadora con la clave consigue billetes. Sin el número de orden, la orden grabada se vuelve a aceptar tantas veces como se repita: sellar no basta, cada orden tiene que ser nueva. Los dispensadores reales usan su propio protocolo y guardan las claves en componentes protegidos; la idea es la misma.</p></div></section>
+<section><h2>El <i>host</i> falso y los ataques a la red del cajero</h2><div class="prose"><p>El cajero obedece al <b>host</b> que le responde (ver <a href="05-la-aplicacion-del-cajero.html">la aplicación del cajero</a>). Si un atacante se interpone en la conexión y contesta «aprobado» a todo, el cajero entregará sin que el banco haya autorizado nada: es un <b>host falso</b> (<i>host spoofing</i>, suplantación del servidor central). No hace falta tocar el dispensador.</p><p>Las defensas son las de cualquier red seria:</p><ul><li><b>Canal cifrado</b>: una <b>VPN</b> (<i>Virtual Private Network</i>, red privada virtual) con <b>IPsec</b> (<i>Internet Protocol Security</i>, protocolo que cifra el tráfico entre dos puntos), como la que une al cajero <code>BEJ00147</code> con el banco, o <b>TLS</b> (<i>Transport Layer Security</i>, seguridad de la capa de transporte).</li><li><b>Autenticación mutua</b>: el cajero comprueba que habla con su banco y el banco que habla con su cajero.</li><li><b>Mensajes con código de autenticación</b>: cada respuesta lleva un sello que un intruso no puede calcular.</li><li><b>Segmentación</b>: el cajero solo puede hablar con quien debe; nada de una red compartida con el local.</li></ul></div><figure class="fig fig-flujo" id="11-diagrama-6"><div class="lienzo"><svg viewBox="0 0 600 500" role="img" aria-label="Dos secuencias entre cajero, intruso y host. Sin defensa, el intruso recibe la solicitud, responde aprobado y el cajero entrega; el host no se entera. Con autenticación mutua, cajero y host se identifican y sellan los mensajes, y el cajero descarta la respuesta del intruso.">
+<defs><marker id="ca11-6-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="ca11-6-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="ca11-6-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="ca11-6-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="ca11-6-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="ca11-6-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="ca11-6-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="300" y="18" text-anchor="middle" class="t t-b" style="font-size:12.5px">A · Sin defensa</text>
+<rect x="20" y="30" width="160" height="44" rx="8" class="c-fis"/>
+<text x="100" y="48" text-anchor="middle" class="t t-b" style="font-size:12px">Cajero</text>
+<text x="100" y="64" text-anchor="middle" class="t" style="font-size:11px">pide permiso</text>
+<line x1="100" y1="74" x2="100" y2="190" class="vida"/>
+<rect x="220" y="30" width="160" height="44" rx="8" class="c-apl"/>
+<text x="300" y="48" text-anchor="middle" class="t t-b" style="font-size:12px">Intruso</text>
+<text x="300" y="64" text-anchor="middle" class="t" style="font-size:11px">en la red</text>
+<line x1="300" y1="74" x2="300" y2="190" class="vida"/>
+<rect x="420" y="30" width="160" height="44" rx="8" class="c-red"/>
+<text x="500" y="48" text-anchor="middle" class="t t-b" style="font-size:12px">Host del banco</text>
+<text x="500" y="64" text-anchor="middle" class="t" style="font-size:11px">no se entera</text>
+<line x1="500" y1="74" x2="500" y2="190" class="vida"/>
+<text x="200" y="99" text-anchor="middle" class="t" style="font-size:11.5px">① solicitud de retiro</text>
+<path d="M104 106 L296 106" style="fill:none;stroke:var(--c-fis);stroke-width:1.8" marker-end="url(#ca11-6-fis)"/>
+<text x="200" y="135" text-anchor="middle" class="t" style="font-size:11.5px">② «aprobado» (falso)</text>
+<path d="M296 142 L104 142" style="fill:none;stroke:var(--c-apl);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca11-6-apl)"/>
+<text x="115" y="207" text-anchor="middle" class="t t-m" style="font-size:11px">③ entrega billetes sin autorización</text>
+<text x="300" y="242" text-anchor="middle" class="t t-b" style="font-size:12.5px">B · Con autenticación mutua y mensajes sellados</text>
+<rect x="20" y="256" width="160" height="44" rx="8" class="c-fis"/>
+<text x="100" y="274" text-anchor="middle" class="t t-b" style="font-size:12px">Cajero</text>
+<text x="100" y="290" text-anchor="middle" class="t" style="font-size:11px">pide permiso</text>
+<line x1="100" y1="300" x2="100" y2="484" class="vida"/>
+<rect x="220" y="256" width="160" height="44" rx="8" class="c-apl"/>
+<text x="300" y="274" text-anchor="middle" class="t t-b" style="font-size:12px">Intruso</text>
+<text x="300" y="290" text-anchor="middle" class="t" style="font-size:11px">sin las claves</text>
+<line x1="300" y1="300" x2="300" y2="484" class="vida"/>
+<rect x="420" y="256" width="160" height="44" rx="8" class="c-enl"/>
+<text x="500" y="274" text-anchor="middle" class="t t-b" style="font-size:12px">Host del banco</text>
+<text x="500" y="290" text-anchor="middle" class="t" style="font-size:11px">comprueba al cajero</text>
+<line x1="500" y1="300" x2="500" y2="484" class="vida"/>
+<text x="400" y="323" text-anchor="middle" class="t" style="font-size:11.5px">① se identifican entre sí</text>
+<path d="M104 330 L496 330" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#ca11-6-enl)"/>
+<text x="400" y="351" text-anchor="middle" class="t" style="font-size:11.5px">canal cifrado</text>
+<path d="M496 358 L104 358" style="fill:none;stroke:var(--c-enl);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca11-6-enl)"/>
+<text x="400" y="387" text-anchor="middle" class="t" style="font-size:11.5px">② solicitud sellada</text>
+<path d="M104 394 L496 394" style="fill:none;stroke:var(--c-fis);stroke-width:1.8" marker-end="url(#ca11-6-fis)"/>
+<text x="200" y="423" text-anchor="middle" class="t" style="font-size:11.5px">③ «aprobado» sin sello</text>
+<path d="M296 430 L104 430" style="fill:none;stroke:var(--c-apl);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca11-6-apl)"/>
+<text x="100" y="449" text-anchor="middle" class="t t-m" style="font-size:11px">la descarta y avisa</text>
+<text x="400" y="467" text-anchor="middle" class="t" style="font-size:11.5px">④ respuesta sellada del host</text>
+<path d="M496 474 L104 474" style="fill:none;stroke:var(--c-enl);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca11-6-enl)"/>
+</svg></div><figcaption><b>El <i>host</i> falso, sin defensa y con autenticación mutua.</b> Se lee de arriba abajo. En A, el intruso contesta en lugar del centro y el cajero le cree. En B, cajero y <i>host</i> se identifican y sellan sus mensajes: la respuesta del intruso no tiene sello válido y el cajero la descarta.</figcaption></figure><figure class="fig fig-capas" id="11-diagrama-4"><div class="lienzo"><svg viewBox="0 0 600 300" role="img" aria-label="Cinco capas apiladas de afuera hacia adentro: cerradura y sensor de puerta; BIOS protegida y disco cifrado; lista blanca de programas; canal autenticado con el host; dispensador con órdenes autenticadas.">
+<defs><marker id="ca11-4-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="ca11-4-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="ca11-4-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="ca11-4-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="ca11-4-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="ca11-4-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="ca11-4-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="40" y="8" width="520" height="48" rx="8" class="c-fis"/>
+<text x="300.0" y="28.0" text-anchor="middle" class="t t-b" style="font-size:12.5px">Cerradura y sensor de puerta</text>
+<text x="300.0" y="44.0" text-anchor="middle" class="t" style="font-size:11.5px">quién abre el equipo</text>
+<rect x="52" y="66" width="496" height="48" rx="8" class="c-enl"/>
+<text x="300.0" y="86.0" text-anchor="middle" class="t t-b" style="font-size:12.5px">BIOS protegida y disco cifrado</text>
+<text x="300.0" y="102.0" text-anchor="middle" class="t" style="font-size:11.5px">nadie arranca ni modifica el disco</text>
+<rect x="64" y="124" width="472" height="48" rx="8" class="c-tra"/>
+<text x="300.0" y="144.0" text-anchor="middle" class="t t-b" style="font-size:12.5px">Lista blanca de programas</text>
+<text x="300.0" y="160.0" text-anchor="middle" class="t" style="font-size:11.5px">solo se ejecuta lo aprobado</text>
+<rect x="76" y="182" width="448" height="48" rx="8" class="c-red"/>
+<text x="300.0" y="202.0" text-anchor="middle" class="t t-b" style="font-size:12.5px">Canal autenticado con el host</text>
+<text x="300.0" y="218.0" text-anchor="middle" class="t" style="font-size:11.5px">nadie suplanta al centro</text>
+<rect x="88" y="240" width="424" height="48" rx="8" class="c-apl"/>
+<text x="300.0" y="260.0" text-anchor="middle" class="t t-b" style="font-size:12.5px">Dispensador con órdenes autenticadas</text>
+<text x="300.0" y="276.0" text-anchor="middle" class="t" style="font-size:11.5px">nadie más puede pedir billetes</text>
+</svg></div><figcaption><b>Las defensas se apilan.</b> Cada capa cubre un camino distinto. Ninguna reemplaza a otra: el disco cifrado no detiene una caja negra, y el dispensador autenticado no detiene un programa que use a la computadora verdadera.</figcaption></figure></section>
+<section><h2>Arranque desde USB y discos sin cifrar</h2><div class="prose"><p>Una computadora puede arrancar desde una memoria <b>USB</b> (<i>Universal Serial Bus</i>, puerto serie universal) o un disco si nadie se lo impide. Quien arranca el cajero con su propio sistema puede leer y modificar el disco del banco sin conocer ninguna contraseña. Y si el disco no está cifrado, puede sacarlo, llevarlo a su escritorio y cambiar archivos con calma.</p><p>Dos controles cierran esto:</p><ul><li><b>BIOS protegida</b> (<i>Basic Input/Output System</i>, el programa que arranca el equipo; hoy se llama <b>UEFI</b>, <i>Unified Extensible Firmware Interface</i>): arranque solo desde el disco interno, con contraseña, y <b>arranque seguro</b> (<i>secure boot</i>), que solo deja ejecutar arranques firmados.</li><li><b>Cifrado del disco completo</b> (<i>full disk encryption</i>): un disco extraído es un bloque de ruido sin la clave, que idealmente queda atada al equipo con un módulo de seguridad.</li></ul></div></section>
+<section><h2>Las defensas: lista blanca de programas, cifrado del disco, autenticación del dispensador, BIOS protegida y comunicación cifrada con el <i>host</i></h2><div class="prose"><p>La <b>lista blanca</b> (<i>allowlisting</i>, a veces <i>whitelisting</i>) invierte la lógica del antivirus. En vez de buscar lo malo, permite solo lo que está en la lista aprobada; todo lo demás se bloquea, aunque sea un programa que nadie haya visto antes. En un cajero funciona muy bien, porque sus programas cambian poco.</p><p>Para saber si un archivo sigue siendo el aprobado se usa un <b><i>hash</b></i> (resumen criptográfico): una huella corta que cambia por completo si cambia un solo byte. El FBI recomienda exactamente eso: partir de una <b>imagen maestra</b> (<i>gold image</i>, la copia oficial de todo el software del cajero) y comparar las huellas contra ella.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Una lista blanca por huellas</h3></div><p>Vas a crear una imagen de mentira con tres «programas» de texto, sacar sus huellas y ver qué pasa al manipularla. En la carpeta <code>cajeros-automaticos</code> del <a href="01-el-mapa-del-cajero.html">cap. 1</a>, con el entorno activado:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>cd $HOME\cajeros-automaticos</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\Activate.ps1</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/cajeros-automaticos</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Guarda este programa como <code>ca11_lista_blanca.py</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># Lista blanca por hash: solo se ejecuta lo que está en la imagen aprobada del cajero.</span>
+<span class="ln">import hashlib</span>
+<span class="ln">import hmac</span>
+<span class="ln">import json</span>
+<span class="ln">import shutil</span>
+<span class="ln">from pathlib import Path</span>
+<span class="ln"></span>
+<span class="ln">CARPETA = Path("ca11_imagen")</span>
+<span class="ln">CLAVE = b"clave-de-ejemplo-del-equipo-de-cajeros"   # en la vida real no va en el programa</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def huella(ruta):</span>
+<span class="ln">    return hashlib.sha256(ruta.read_bytes()).hexdigest()</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def sello(lista):</span>
+<span class="ln">    texto = json.dumps(lista, sort_keys=True).encode()</span>
+<span class="ln">    return hmac.new(CLAVE, texto, hashlib.sha256).hexdigest()</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln"># 1. La imagen aprobada: tres programas de mentira (son archivos de texto).</span>
+<span class="ln">shutil.rmtree(CARPETA, ignore_errors=True)</span>
+<span class="ln">CARPETA.mkdir()</span>
+<span class="ln">for nombre in ("aplicacion_cajero.exe", "proveedor_xfs.dll", "agente_monitoreo.exe"):</span>
+<span class="ln">    (CARPETA / nombre).write_text("programa aprobado " + nombre, encoding="utf-8")</span>
+<span class="ln">lista = {p.name: huella(p) for p in sorted(CARPETA.iterdir())}</span>
+<span class="ln">firma = sello(lista)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def puede_ejecutar(ruta, lista, firma):</span>
+<span class="ln">    if not hmac.compare_digest(sello(lista), firma):</span>
+<span class="ln">        return "BLOQUEADO: la lista fue alterada"</span>
+<span class="ln">    if ruta.name not in lista:</span>
+<span class="ln">        return "BLOQUEADO: no está en la lista"</span>
+<span class="ln">    if huella(ruta) != lista[ruta.name]:</span>
+<span class="ln">        return "BLOQUEADO: el archivo cambió"</span>
+<span class="ln">    return "permitido"</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def revisar(titulo, lista, firma):</span>
+<span class="ln">    print(f"\n{titulo}")</span>
+<span class="ln">    for p in sorted(CARPETA.iterdir()):</span>
+<span class="ln">        print(f"  {p.name:24} {huella(p)[:12]}  {puede_ejecutar(p, lista, firma)}")</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">revisar("La imagen tal como salió del taller", lista, firma)</span>
+<span class="ln"></span>
+<span class="ln"># 2. Alguien con acceso al disco agrega un programa y cambia otro.</span>
+<span class="ln">(CARPETA / "actualizador.exe").write_text("programa desconocido", encoding="utf-8")</span>
+<span class="ln">(CARPETA / "proveedor_xfs.dll").write_text("proveedor modificado", encoding="utf-8")</span>
+<span class="ln">revisar("Después de la manipulación", lista, firma)</span>
+<span class="ln"></span>
+<span class="ln"># 3. El atacante también reescribe la lista para que todo cuadre.</span>
+<span class="ln">lista_falsa = {p.name: huella(p) for p in sorted(CARPETA.iterdir())}</span>
+<span class="ln">revisar("Con la lista reescrita (sin la clave no hay sello)", lista_falsa, firma)</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 55 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Con el entorno activado:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python ca11_lista_blanca.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>En la parte 2 del programa, cambia <code>proveedor_xfs.dll</code> por <code>aplicacion_cajero.exe</code> y ejecuta: mira cuál queda bloqueado ahora.</span></li><li><span>Busca en la salida la diferencia entre «no está en la lista» y «el archivo cambió».</span></li></ol><p><b>Qué observar:</b> la huella delata el archivo cambiado, la lista deja fuera al programa nuevo y el sello con clave delata a quien reescribe la lista para esconderlo. Un sistema real no confía en una clave dentro del programa: usa firmas y el control de aplicaciones del sistema operativo.</p></div><div class="prose"><div class="tbl"><table><thead><tr><th>Control</th><th>Frena <i>malware</i></th><th>Frena caja negra</th><th>Frena <i>host</i> falso</th><th>Frena disco extraído o USB</th></tr></thead><tbody><tr><td>Lista blanca de programas</td><td>Sí</td><td>No</td><td>No</td><td>En parte</td></tr><tr><td>Cifrado del disco</td><td>En parte</td><td>No</td><td>No</td><td>Sí</td></tr><tr><td>Dispensador autenticado</td><td>No por sí solo</td><td><b>Sí</b></td><td>No</td><td>No</td></tr><tr><td>BIOS protegida y arranque seguro</td><td>En parte</td><td>No</td><td>No</td><td>Sí</td></tr><tr><td>Canal cifrado y autenticado con el <i>host</i></td><td>No</td><td>No</td><td>Sí</td><td>No</td></tr><tr><td>Cerradura única y sensor de puerta</td><td>Retrasa y avisa</td><td>Retrasa y avisa</td><td>No</td><td>Retrasa y avisa</td></tr></tbody></table></div><p>La primera columna (<i>malware</i>) y la última (disco extraído o USB) tienen casillas «en parte» porque cada control tiene letra pequeña: un disco cifrado puede no ayudar si el <i>malware</i> entra con el sistema encendido, y una lista blanca deja de actuar si alguien saca el disco o arranca otro sistema. Las normas de <b>PCI</b> (<i>Payment Card Industry</i>, industria de las tarjetas de pago) para el equipo que recibe el PIN están en <a href="https://aaramirez.github.io/banca/22-estandares-de-seguridad.html" target="_blank" rel="noopener">Banca cap. 22</a>; la seguridad de un sistema en general, en <a href="https://aaramirez.github.io/seguridad-informatica/05-defensas-del-sistema.html" target="_blank" rel="noopener">Seguridad informática</a>.</p></div><div class="lab" id="11-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Endurece el cajero</h3></div><p class="hint">Tienes un presupuesto fijo por cajero. Elige qué controles comprar, pulsa «Atacar» y mira qué ataques lógicos quedan abiertos. Precios y efectos simulados.</p><style>
+[id="11-lab-2"] .ca11b-ck{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;margin:4px 0;font:500 .9rem var(--f-display)}
+[id="11-lab-2"] .ca11b-costo{font-family:var(--f-mono);font-size:.85rem;color:var(--muted)}
+[id="11-lab-2"] .ca11b-bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+[id="11-lab-2"] .ca11b-bar span{display:block;height:100%;background:var(--accent)}
+[id="11-lab-2"] .ca11b-bar span.ca11b-mal{background:var(--warm)}
+[id="11-lab-2"] li{margin:4px 0}
+</style>
+<p class="hint">Presupuesto: <b>120 puntos</b> por cajero. Los precios son puntos del ejercicio, no dinero real.</p>
+<div id="ca11b-c"></div>
+<div class="ca11b-bar"><span id="ca11b-b" style="width:0"></span></div>
+<div class="readout" id="ca11b-g" aria-live="polite"></div>
+<div class="btns"><button type="button" class="primary" id="ca11b-go">Atacar</button><button type="button" id="ca11b-r">Quitar todo</button></div>
+<div class="readout texto" id="ca11b-out" aria-live="polite"></div></div></section>
+<section><h2>Parches, inventario y respuesta a incidentes en un parque grande</h2><div class="prose"><p>Banco Ejemplo tiene <b>220 cajeros</b>: <b>88</b> de Metalcaja (entre ellos el <code>BEJ00147</code>) y <b>132</b> de Cofre Digital, con dispensadores más viejos. En julio de 2027, <b>148</b> usaban Windows 10 IoT Enterprise <b>LTSC</b> (<i>Long-Term Servicing Channel</i>, canal de soporte a largo plazo) 2021 y <b>72</b> Windows 10 Enterprise <b>LTSB</b> (<i>Long-Term Servicing Branch</i>, su nombre anterior) 2016, que salieron del soporte extendido el <b>13 de octubre de 2026</b>. Microsoft ofrece <b>ESU</b> (<i>Extended Security Updates</i>, actualizaciones de seguridad extendidas) de pago hasta 2029, pero Banco Ejemplo no las contrató: esos 72 no reciben parches, y el plan es migrarlos antes del 31 de diciembre de 2027. Después del intento de agosto, <b>Eleonora Urbina</b>, gerenta del canal, y <b>Zulay Briceño</b>, de seguridad de la información, aceleran el endurecimiento de esos 72. Cómo vence el soporte se ve en <a href="05-la-aplicacion-del-cajero.html">la aplicación del cajero</a>.</p><p>Para cuidar un parque así hacen falta tres cosas:</p><ul><li><b>Inventario</b> (<i>asset inventory</i>): qué modelo, qué versión de programa y de <i>firmware</i> tiene cada cajero. Sin eso, nadie sabe cuántos dispensadores siguen sin autenticación.</li><li><b>Parches</b> (<i>patches</i>, correcciones de programas): primero en un cajero de prueba, después por tandas, con vuelta atrás.</li><li><b>Respuesta a incidentes</b> (<i>incident response</i>): quién hace qué en los primeros minutos, escrito antes.</li></ul><h3>La madrugada del 1 de agosto</h3></div><figure class="fig fig-flujo" id="11-diagrama-5"><div class="lienzo"><svg viewBox="0 0 640 430" role="img" aria-label="Secuencia del 1 de agosto en el BEJ00188: a las 03:12 abren la parte superior y llega la alerta; conectan un aparato; a las 03:13 el cajero pierde al dispensador; el dispensador rechaza las órdenes; Yolimar deja el cajero fuera de servicio a las 03:14, llama a la policía a las 03:15 y la patrulla llega a las 03:19 sin que salga un billete.">
+<defs><marker id="ca11-5-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="ca11-5-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="ca11-5-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="ca11-5-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="ca11-5-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="ca11-5-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="ca11-5-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="5.0" y="6" width="150.0" height="44" rx="8" class="c-apl"/>
+<text x="80.0" y="24.0" text-anchor="middle" class="t t-b" style="font-size:12px">Atacante</text>
+<text x="80.0" y="40.0" text-anchor="middle" class="t" style="font-size:11px">BEJ00188</text>
+<line x1="80.0" y1="50" x2="80.0" y2="428" class="vida"/>
+<rect x="165.0" y="6" width="150.0" height="44" rx="8" class="c-fis"/>
+<text x="240.0" y="24.0" text-anchor="middle" class="t t-b" style="font-size:12px">Cajero</text>
+<text x="240.0" y="40.0" text-anchor="middle" class="t" style="font-size:11px">computadora y dispensador</text>
+<line x1="240.0" y1="50" x2="240.0" y2="428" class="vida"/>
+<rect x="325.0" y="6" width="150.0" height="44" rx="8" class="c-red"/>
+<text x="400.0" y="24.0" text-anchor="middle" class="t t-b" style="font-size:12px">Yolimar</text>
+<text x="400.0" y="40.0" text-anchor="middle" class="t" style="font-size:11px">centro de monitoreo</text>
+<line x1="400.0" y1="50" x2="400.0" y2="428" class="vida"/>
+<rect x="485.0" y="6" width="150.0" height="44" rx="8" class="c-enl"/>
+<text x="560.0" y="24.0" text-anchor="middle" class="t t-b" style="font-size:12px">Patrulla</text>
+<text x="560.0" y="40.0" text-anchor="middle" class="t" style="font-size:11px">policía</text>
+<line x1="560.0" y1="50" x2="560.0" y2="428" class="vida"/>
+<text x="160.0" y="75" text-anchor="middle" class="t" style="font-size:11.5px">① 03:12 abre la parte superior</text>
+<path d="M84.0 82 L236.0 82" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#ca11-5-apl)"/>
+<text x="320.0" y="119" text-anchor="middle" class="t" style="font-size:11.5px">② 03:12 alerta de puerta</text>
+<path d="M244.0 126 L396.0 126" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#ca11-5-warm)"/>
+<text x="160.0" y="163" text-anchor="middle" class="t" style="font-size:11.5px">③ desconecta y conecta su aparato</text>
+<path d="M84.0 170 L236.0 170" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#ca11-5-apl)"/>
+<text x="320.0" y="207" text-anchor="middle" class="t" style="font-size:11.5px">④ 03:13 sin dispensador</text>
+<path d="M244.0 214 L396.0 214" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#ca11-5-warm)"/>
+<rect x="10.0" y="236" width="300.0" height="30" rx="8" class="c-enl"/>
+<text x="160.0" y="255.0" text-anchor="middle" class="t t-b" style="font-size:11.5px">⑤ rechaza las órdenes</text>
+<text x="320.0" y="295" text-anchor="middle" class="t" style="font-size:11.5px">⑥ 03:14 fuera de servicio</text>
+<path d="M396.0 302 L244.0 302" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#ca11-5-red)"/>
+<text x="480.0" y="339" text-anchor="middle" class="t" style="font-size:11.5px">⑦ 03:15 llama a la policía</text>
+<path d="M404.0 346 L556.0 346" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#ca11-5-red)"/>
+<text x="320.0" y="383" text-anchor="middle" class="t" style="font-size:11.5px">⑧ 03:19 llega; ningún billete salió</text>
+<path d="M556.0 390 L84.0 390" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#ca11-5-enl)"/>
+</svg></div><figcaption><b>Del sensor a la patrulla.</b> Lo que pasó en el <code>BEJ00188</code>, minuto a minuto. La defensa que detuvo el dinero fue el dispensador; la que trajo a la patrulla fue el sensor de la puerta.</figcaption></figure><div class="prose"><p>A las 03:13 el cajero informa además que perdió al dispensador: el cable ya no está en la computadora. Yolimar deja el cajero fuera de servicio desde el centro a las 03:14 y llama a la policía a las 03:15. La patrulla llega a las 03:19.</p><p>Después viene la parte que se olvida:</p><ol class="steps"><li><span><b>No tocar ni reiniciar</b> sin necesidad: se conservan las pruebas.</span></li><li><span>Guardar el <b>diario electrónico</b>, los registros y el video.</span></li><li><span>Comparar las huellas del sistema con la imagen maestra.</span></li><li><span>Cuadrar el efectivo, aunque se crea que no salió nada.</span></li><li><span>Revisar si otros cajeros del mismo modelo están igual de protegidos y cambiar las llaves genéricas.</span></li></ol><p>Antes de dar por puesto un control, búscalo en el inventario: si nadie sabe qué dispensadores tienen el <i>firmware</i> antiguo, el control existe en el manual y no en el parque.</p></div><div class="ml"><b>En la práctica</b><p>Cuando un fabricante dice que un cajero es «seguro contra caja negra», pregunta tres cosas: ¿con qué se autentica el dispensador?, ¿qué pasa si la computadora y el dispensador no se han emparejado? y ¿cómo sabemos cuántos equipos del parque lo tienen activado? La última se contesta con el inventario, no con la ficha del producto.</p></div><div class="prose"><p><b>Lo que te llevas:</b> Para vaciar un cajero sin romper la bóveda hay que engañar al dispensador: la defensa es que solo obedezca órdenes autenticadas.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué se llama <i>jackpotting</i>?</summary><p>Porque el cajero entrega billetes sin parar y sin transacción, como una máquina tragamonedas que paga.</p></details><details><summary>¿Qué diferencia hay entre <i>malware</i> y caja negra?</summary><p>El malware es un programa dentro de la computadora del cajero; la caja negra es un aparato que sustituye a la computadora y habla directo con el dispensador.</p></details><details><summary>¿Por qué la lista blanca no detiene una caja negra?</summary><p>Porque la caja negra no ejecuta nada en la computadora del cajero: se conecta al dispensador.</p></details><details><summary>¿Qué hace que una orden grabada no sirva una segunda vez?</summary><p>Cada orden lleva un número o dato nuevo que el dispensador comprueba; si ya lo usó, la rechaza.</p></details><details><summary>¿Qué permite un disco sin cifrar?</summary><p>Sacarlo o arrancar con otro sistema y cambiar archivos sin ninguna contraseña.</p></details><details><summary>¿Por qué hay que avisar a la policía además de confiar en el dispensador?</summary><p>Porque el sensor avisa que alguien está dentro: el dinero queda a salvo, pero el equipo puede dañarse y el atacante volver.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es el <b>módulo de plataforma segura</b> (TPM) y qué guarda?<small>Pista: busca «Trusted Platform Module BitLocker».</small></li><li>¿Qué es el <b>emparejamiento</b> (<i>pairing</i>) entre la computadora y el dispensador, y quién lo puede volver a hacer?<small>Pista: busca «ATM dispenser encrypted communication pairing».</small></li><li>¿Qué es un <b>SBOM</b> y para qué lo recomienda el FBI?<small>Pista: busca «software bill of materials».</small></li><li>¿Cómo sabe un sistema operativo si un programa está firmado?<small>Pista: busca «firma de código Authenticode».</small></li><li>¿Qué es el control de acceso <b>802.1X</b> y cómo impide que un equipo extraño se conecte a la red de un cajero?<small>Pista: busca «IEEE 802.1X port-based network access control».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://www.ic3.gov/CSA/2026/260219.pdf" target="_blank" rel="noopener">Alerta del FBI sobre <i>jackpotting</i> con <i>malware</i>, 19 de febrero de 2026 (PDF, inglés) <small>alerta oficial</small></a><a class="vid" href="https://cloud.google.com/blog/topics/threat-intelligence/new-ploutus-variant" target="_blank" rel="noopener">Mandiant: nueva variante de Ploutus (inglés) <small>análisis</small></a><a class="vid" href="https://usa.kaspersky.com/about/press-releases/2014_kaspersky-lab-and-interpol-discover--tyupkin--a-malware-targeting-atms" target="_blank" rel="noopener">Kaspersky e Interpol: Tyupkin, 2014 (inglés) <small>comunicado</small></a><a class="vid" href="https://securelist.com/atm-malware-is-being-sold-on-darknet-market/81871/" target="_blank" rel="noopener">Securelist: Cutlet Maker a la venta (inglés) <small>análisis</small></a><a class="vid" href="https://krebsonsecurity.com/2018/01/first-jackpotting-attacks-hit-u-s-atms/" target="_blank" rel="noopener">KrebsOnSecurity: el primer <i>jackpotting</i> en Estados Unidos, 2018 (inglés) <small>noticia</small></a><a class="vid" href="https://www.atmmarketplace.com/news/european-authorities-round-up-27-suspects-in-atm-black-box-attacks/" target="_blank" rel="noopener">ATM Marketplace: 27 detenidos por ataques de caja negra, 2017 (inglés) <small>noticia</small></a><a class="vid" href="https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/appcontrol" target="_blank" rel="noopener">Microsoft Learn: control de aplicaciones en Windows (inglés) <small>documentación</small></a><a class="vid" href="https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/oem-secure-boot" target="_blank" rel="noopener">Microsoft Learn: arranque seguro (inglés) <small>documentación</small></a><a class="vid" href="https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/" target="_blank" rel="noopener">Microsoft Learn: BitLocker, cifrado de disco (inglés) <small>documentación</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const CARGADO=3000000, RITMO=200000; // centavos; por minuto
+  const PATRULLA=7;
+  const fmt=c=>(c/100).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+  const NOM={abrir:'al abrir la parte superior',ordenar:'cuando el dispensador recibe la orden',patrulla:'cuando llega la patrulla',no:'no se detiene'};
+  const PASOS=['Abre la parte superior','Desconecta el cable y conecta su aparato','El aparato ordena entregar billetes','El dispensador obedece y los entrega'];
+  function lista(est){
+    $('#ca11a-pasos').innerHTML=PASOS.map((t,i)=>{const e=est?est[i]:null;const c=e?' class="ca11a-'+e.c+'"':'';return '<li'+c+'><b>'+(i+1)+'. '+t+'</b>'+(e&&e.n?'<br><span>'+e.n+'</span>':'')+'</li>';}).join('');
+  }
+  function limpia(){lista();$('#ca11a-out').innerHTML='<span>Elige las defensas y tu apuesta, y suelta al atacante.</span>';}
+  function correr(){
+    const ap=$('#ca11a-ap').value;
+    if(!ap){$('#ca11a-out').innerHTML='<span>Elige primero tu apuesta.</span>';return;}
+    const llave=$('#ca11a-llave').checked,sensor=$('#ca11a-sensor').checked,auth=$('#ca11a-auth').checked,disco=$('#ca11a-disco').checked,blanca=$('#ca11a-lista').checked;
+    const abre=3+(llave?5:0); // minuto en que termina de abrir y conectar
+    const est=[{c:'pasa',n:llave?'La cerradura única lo demora 5 minutos más.':'Llave genérica: abre en poco tiempo.'},{c:'pasa',n:(disco||blanca)?'No instala nada en la computadora: disco cifrado y lista blanca no intervienen.':'No toca la computadora.'},{c:'pasa',n:''},{c:'pasa',n:''}];
+    const notas=[];
+    let robo=0,donde='';
+    if(sensor)notas.push('El sensor avisó al monitoreo al abrirse la puerta; la patrulla llega en el minuto '+PATRULLA+'.');
+    else notas.push('Nadie fue avisado.');
+    if(sensor&&PATRULLA<=abre){
+      est[0]={c:'para',n:'La patrulla llega en el minuto '+PATRULLA+', antes de que termine de abrir y conectar (minuto '+abre+').'};
+      est[1]=est[2]=est[3]={c:'nunca',n:''};donde='abrir';
+    }else if(auth){
+      est[2]={c:'para',n:'El dispensador no reconoce el sello y rechaza la orden.'};est[3]={c:'nunca',n:''};donde='ordenar';
+    }else if(sensor){
+      robo=Math.min(CARGADO,(PATRULLA-abre)*RITMO);
+      est[2].n='Cualquier orden bien formada vale.';
+      if(robo<CARGADO){est[3]={c:'para',n:'Entrega durante '+(PATRULLA-abre)+' minutos, hasta que llega la patrulla.'};donde='patrulla';}
+      else{est[3].n='Vacía el cajero antes de que llegue nadie.';donde='no';}
+    }else{
+      robo=CARGADO;est[2].n='Cualquier orden bien formada vale.';est[3].n='Entrega hasta vaciar los casetes ('+(CARGADO/RITMO)+' minutos).';donde='no';
+    }
+    lista(est);
+    $('#ca11a-out').innerHTML='<span class="big">Pierde '+fmt(robo)+'</span><span>Se detiene: '+NOM[donde]+'.</span><span>'+(ap===donde?'Acertaste.':'Apostaste por «'+NOM[ap]+'».')+'</span><span>'+notas.join(' ')+'</span>';
+  }
+  $('#ca11a-go').addEventListener('click',correr);
+  $('#ca11a-r').addEventListener('click',()=>{['llave','sensor','disco','lista','auth'].forEach(k=>$('#ca11a-'+k).checked=false);$('#ca11a-ap').value='';limpia();});
+  ['llave','sensor','disco','lista','auth'].forEach(k=>$('#ca11a-'+k).addEventListener('change',limpia));
+  limpia();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const P=120;
+  const C=[['auth','Dispensador con órdenes autenticadas',40],['disco','Cifrado del disco completo',20],['lista','Lista blanca de programas',25],['bios','BIOS protegida y arranque seguro',15],['canal','Canal autenticado con el host',20],['parches','Parches al día y sistema con soporte',30],['llave','Cerradura única y sensor de puerta',15]];
+  // ataque, nombre, controles que lo cierran, controles que solo lo frenan
+  const A=[['Caja negra en el cable del dispensador',['auth'],['llave']],['Disco extraído, modificado y devuelto',['disco'],['llave']],['Arranque desde una memoria USB',['bios'],['disco','llave']],['Programa ajeno ejecutado en el cajero',['lista'],['parches']],['Host falso en la red',['canal'],[]],['Ataque por la red a una falla sin corregir',['parches'],['lista','canal']]];
+  $('#ca11b-c').innerHTML=C.map(c=>'<label class="ca11b-ck"><input type="checkbox" data-k="'+c[0]+'"><span>'+c[1]+'</span><span class="ca11b-costo">'+c[2]+' pts</span></label>').join('');
+  const cajas=[...document.querySelectorAll('[id="11-lab-2"] input[data-k]')];
+  const elegidos=()=>cajas.filter(x=>x.checked).map(x=>x.dataset.k);
+  const costo=()=>C.filter(c=>elegidos().includes(c[0])).reduce((s,c)=>s+c[2],0);
+  function gasto(){
+    const g=costo();const b=$('#ca11b-b');b.style.width=Math.min(100,g/P*100)+'%';b.className=g>P?'ca11b-mal':'';
+    $('#ca11b-g').innerHTML='<span>Gastado: <b>'+g+'</b> de '+P+' puntos.'+(g>P?' <span class="warn">Te pasaste por '+(g-P)+'.</span>':' Quedan '+(P-g)+'.')+'</span>';
+    $('#ca11b-out').innerHTML='<span>Elige los controles y pulsa «Atacar».</span>';
+  }
+  $('#ca11b-go').addEventListener('click',()=>{
+    if(costo()>P){$('#ca11b-out').innerHTML='<span class="warn">No alcanza el presupuesto: quita algún control.</span>';return;}
+    const e=elegidos();let cerr=0,fren=0,abier=0;
+    const li=A.map(a=>{const nom=k=>C.find(c=>c[0]===k)[1].toLowerCase();
+      const cs=a[1].filter(k=>e.includes(k)),fs=a[2].filter(k=>e.includes(k));
+      if(cs.length){cerr++;return '<li><span class="ok">Cerrado</span> · '+a[0]+' (por: '+cs.map(nom).join(', ')+')</li>';}
+      if(fs.length){fren++;return '<li><b>Frenado, no cerrado</b> · '+a[0]+' (lo demora: '+fs.map(nom).join(', ')+')</li>';}
+      abier++;return '<li><span class="warn">Abierto</span> · '+a[0]+'</li>';}).join('');
+    $('#ca11b-out').innerHTML='<span class="big">'+cerr+' cerrados · '+fren+' frenados · '+abier+' abiertos</span><ul>'+li+'</ul><span>'+(abier===0&&fren===0?'Ningún ataque de la lista queda abierto. En la vida real siempre aparece uno nuevo: por eso hay que seguir mirando.':abier?'Prueba otra combinación: ¿qué controles compras para que no quede ninguno abierto?':'Nada queda abierto del todo, pero un freno solo gana tiempo para que llegue alguien.')+'</span>';
+  });
+  $('#ca11b-r').addEventListener('click',()=>{cajas.forEach(c=>c.checked=false);gasto();});
+  cajas.forEach(c=>c.addEventListener('change',gasto));
+  gasto();
+})();
+</script>
+</body>
+</html>

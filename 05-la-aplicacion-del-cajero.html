@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La aplicación del cajero · Cajeros automáticos · Cajeros automáticos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="El cajero automático de punta a punta, contado para cualquier área: el *hardware*, los depósitos y el reciclaje de billetes, CEN/XFS y el *software* del cajero, el retiro paso a paso, la red de cajeros, el monitoreo del parque, el abastecimiento de efectivo y los ataques físicos y lógicos, del *skimming* al *jackpotting*.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="la-aplicacion-del-cajero">
+<header class="topbar"><a class="brand" href="index.html">Cajeros <b>automáticos</b></a><span class="eyebrow">Curso visual e interactivo · Banca y finanzas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 05 DE 12</span><h1>La aplicación del cajero: estados, pantallas y quién decide</h1><p class="lede">Domingo, 22:00. El centro comercial ya cerró y el cajero 147 está quieto. Desde el banco le llegan, una tras otra, las pantallas, las tablas y los parámetros que dirán qué puede hacer a partir del lunes.</p><p class="descargas"><a href="05-la-aplicacion-del-cajero.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Domingo 4 de julio de 2027, 22:00. Al cajero <b>BEJ00147</b>, instalado el jueves en el Centro Comercial Los Apamates, el <b>host de cajeros</b> (<i>ATM host</i>, el sistema central que maneja el parque) de Banco Ejemplo le empieza a mandar su «cabeza»: las <b>tablas de estados</b>, las <b>pantallas</b> y los <b>parámetros</b>. A las 22:03 termina. Nadie fue al centro comercial: todo viajó por la red.</p><p>Esa misma semana <b>Zulay Briceño</b>, jefa de seguridad de la información, y <b>Eleonora Urbina</b>, gerenta del canal de cajeros, se sientan con otra lista: <b>72 cajeros</b> del parque siguen con un sistema operativo que ya no tiene soporte: su soporte extendido terminó. El cajero nuevo y los viejos plantean la misma pregunta de este capítulo: <b>¿quién decide lo que hace la máquina y quién la mantiene al día?</b></p><p>El recorrido por el <i>hardware</i> está en el <a href="02-el-hardware.html">capítulo 2</a> y el idioma con que la aplicación habla con los aparatos, en el <a href="04-xfs.html">capítulo 4</a>. Aquí subimos un piso: a la aplicación.</p></div></section>
+<section><h2>Dos filosofías: el cajero que obedece al centro y el cajero que decide en local</h2><div class="analogia"><b>Imagínalo así</b><p>Piensa en dos empleados de ventanilla. El primero trabaja con un teléfono pegado a la oreja: la central le dicta qué preguntar, qué contestar y cuánto entregar. Si mañana cambia una norma, basta con cambiar lo que dicta la central. El segundo tiene el manual de la empresa en la cabeza: atiende, calcula y decide varias cosas solo, y consulta a la central solo lo que no puede saber. Es más ágil y puede ofrecer más, pero para cambiar su manual hay que reentrenarlo a él.</p></div><div class="prose"><p>Los cajeros se diseñan de esas dos maneras:</p><ul><li><b>Cajero manejado desde el centro</b> (<i>host-driven</i>, o «terminal tonto»): la aplicación no sabe qué es un retiro. Muestra la pantalla que le dicen, recoge lo que el cliente teclea, lo manda al centro y <b>obedece</b> la respuesta. La lógica de la conversación vive en el host.</li><li><b>Cajero inteligente</b> (<i>intelligent client</i> o <i>smart client</i>, cliente con lógica propia): la aplicación local arma la conversación (menús, validaciones, montos sugeridos, ofertas) y pide al banco servicios concretos, por ejemplo «autoriza este retiro de 200».</li></ul></div><figure class="fig fig-comparacion" id="05-diagrama-1"><div class="lienzo"><svg viewBox="0 0 600 330" role="img" aria-label="Dos filosofías: en el cajero manejado desde el centro, el host decide qué pantalla mostrar y el cajero solo obedece; en el cliente inteligente, la aplicación local arma la conversación y pide servicios concretos al banco.">
+<defs><marker id="ca05-1-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="ca05-1-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="ca05-1-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="ca05-1-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="ca05-1-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="ca05-1-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="ca05-1-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="150" y="20" text-anchor="middle" class="t t-b" style="font-size:13px">Manejado desde el centro</text>
+<text x="450" y="20" text-anchor="middle" class="t t-b" style="font-size:13px">Cliente inteligente</text>
+<rect x="40" y="34" width="220" height="70" rx="8" class="c-apl"/>
+<text x="150.0" y="57.2" text-anchor="middle" class="t t-b" style="font-size:12px">Host de cajeros</text>
+<text x="150.0" y="73.2" text-anchor="middle" class="t" style="font-size:12px">pantallas, estados,</text>
+<text x="150.0" y="89.2" text-anchor="middle" class="t" style="font-size:12px">reglas de la conversación</text>
+<rect x="40" y="210" width="220" height="70" rx="8" class="c-fis"/>
+<text x="150.0" y="241.2" text-anchor="middle" class="t t-b" style="font-size:12px">Cajero</text>
+<text x="150.0" y="257.2" text-anchor="middle" class="t" style="font-size:12px">muestra, recoge y obedece</text>
+<path d="M110 108 L110 206" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#ca05-1-apl)"/>
+<path d="M190 206 L190 108" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca05-1-g)"/>
+<text x="98" y="156" text-anchor="end" class="t" style="font-size:11px">ordena</text>
+<text x="202" y="156" text-anchor="start" class="t" style="font-size:11px">informa</text>
+<rect x="340" y="34" width="220" height="70" rx="8" class="c-red"/>
+<text x="450.0" y="65.2" text-anchor="middle" class="t t-b" style="font-size:12px">Banco</text>
+<text x="450.0" y="81.2" text-anchor="middle" class="t" style="font-size:12px">autoriza y lleva las cuentas</text>
+<rect x="340" y="180" width="220" height="100" rx="8" class="c-apl"/>
+<text x="450.0" y="210.2" text-anchor="middle" class="t t-b" style="font-size:12px">Cajero</text>
+<text x="450.0" y="226.2" text-anchor="middle" class="t" style="font-size:12px">menús, validaciones,</text>
+<text x="450.0" y="242.2" text-anchor="middle" class="t" style="font-size:12px">montos sugeridos,</text>
+<text x="450.0" y="258.2" text-anchor="middle" class="t" style="font-size:12px">ofertas</text>
+<path d="M410 176 L410 108" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#ca05-1-tra)"/>
+<path d="M490 108 L490 176" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca05-1-g)"/>
+<text x="398" y="146" text-anchor="end" class="t" style="font-size:11px">pide</text>
+<text x="502" y="146" text-anchor="start" class="t" style="font-size:11px">responde</text>
+<text x="300" y="314" text-anchor="middle" class="t t-m" style="font-size:12px">En los dos casos, el dinero sale solo si el banco del cliente lo autoriza.</text>
+</svg></div><figcaption><b>Las dos filosofías.</b> A la izquierda, el cajero que obedece: casi todo lo que decide está en el host. A la derecha, el que trae su propia lógica y solo pide servicios. En los dos casos, <b>el dinero sale solo si el banco del cliente lo autoriza</b>.</figcaption></figure><div class="prose"><div class="tbl"><table><thead><tr><th>Pregunta</th><th>Manejado desde el centro</th><th>Cliente inteligente</th></tr></thead><tbody><tr><td>¿Dónde está la lógica de los menús?</td><td>En el host, como tablas y pantallas</td><td>En la aplicación instalada en el cajero</td></tr><tr><td>¿Cómo se cambia un menú?</td><td>Se vuelve a cargar la tabla o la pantalla</td><td>Se distribuye una versión nueva de <i>software</i></td></tr><tr><td>¿Qué pasa si no hay conexión?</td><td>No puede operar</td><td>Puede mostrar pantallas, pero sin el banco no entrega dinero</td></tr><tr><td>¿Qué tan fácil es una función nueva y rica?</td><td>Limitado por lo que permite el protocolo</td><td>Más libre: video, pagos, trámites</td></tr><tr><td>¿Cuánto hay que proteger en el cajero?</td><td>Menos: el cajero sabe poco</td><td>Más: el cajero sabe más</td></tr></tbody></table></div><p>El cajero 147 es del primer tipo: su aplicación <b>multimarca</b> habla el protocolo <b>NDC</b> (<i>NCR Direct Connect</i>, conexión directa de NCR) con el host. Muchísimos cajeros del mundo funcionan así, y por eso este capítulo le dedica más espacio. El otro modelo gana terreno donde se quiere que el cajero haga trámites y pantallas más ricas, y los dos conviven en un mismo parque.</p></div></section>
+<section><h2>NDC y DDC: estados, pantallas y tablas que el <i>host</i> carga en el cajero</h2><div class="prose"><p><b>NDC</b> y <b>DDC</b> (<i>Diebold Direct Connect</i>, su equivalente de Diebold) son los dos protocolos clásicos de cajeros manejados desde el centro. Nacieron con fabricantes concretos, pero otros los hablan por compatibilidad. Comparten la idea; los formatos de mensaje son distintos.</p><p>El host maneja el cajero con varias <b>tablas</b>:</p><ul><li><b>Tabla de estados</b> (<i>state table</i>): cada renglón es un paso de la conversación. Tiene un número, un <b>tipo</b> (una letra) y unos pocos campos que dicen qué pantalla mostrar y a qué estado saltar según lo que haga el cliente.</li><li><b>Pantallas</b> (<i>screens</i>): cada pantalla tiene un número y un contenido (texto, posición, idioma, imagen).</li><li><b>FIT</b> (<i>Financial Institution Table</i>, tabla de instituciones): por el comienzo del número de la tarjeta, dice cómo tratarla, por ejemplo cómo se pide y se cifra su <b>PIN</b> (<i>Personal Identification Number</i>, número de identificación personal, la clave).</li><li><b>Parámetros de configuración</b>: tiempos de espera, opciones de los aparatos y el <b>identificador de configuración</b> (<i>configuration ID</i>), una marca para saber qué versión tiene cargada cada cajero.</li></ul><p>El domingo a las 22:00 ocurre una secuencia como esta. El cajero confirma cada paso antes de recibir el siguiente.</p></div><figure class="fig fig-flujo" id="05-diagrama-2"><div class="lienzo"><svg viewBox="0 0 600 520" role="img" aria-label="Secuencia de la descarga del domingo a las 22:00: el host pone el cajero fuera de servicio, carga pantallas, estados, tabla de instituciones y parámetros, con un acuse del cajero tras cada orden, y lo pone en servicio.">
+<defs><marker id="ca05-2-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="ca05-2-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="ca05-2-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="ca05-2-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="ca05-2-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="ca05-2-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="ca05-2-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="25.0" y="8" width="170" height="46" rx="8" class="c-apl"/>
+<text x="110.0" y="27.2" text-anchor="middle" class="t t-b" style="font-size:12px">Host de cajeros</text>
+<text x="110.0" y="43.2" text-anchor="middle" class="t" style="font-size:12px">Banco Ejemplo</text>
+<line x1="110" y1="54" x2="110" y2="514" class="vida"/>
+<rect x="405.0" y="8" width="170" height="46" rx="8" class="c-fis"/>
+<text x="490.0" y="27.2" text-anchor="middle" class="t t-b" style="font-size:12px">Cajero BEJ00147</text>
+<text x="490.0" y="43.2" text-anchor="middle" class="t" style="font-size:12px">Los Apamates</text>
+<line x1="490" y1="54" x2="490" y2="514" class="vida"/>
+<text x="300.0" y="86" text-anchor="middle" class="t" style="font-size:11.5px">① fuera de servicio</text>
+<path d="M114 92 L486 92" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#ca05-2-apl)"/>
+<text x="300.0" y="120" text-anchor="middle" class="t" style="font-size:11.5px">listo</text>
+<path d="M486 126 L114 126" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca05-2-g)"/>
+<text x="300.0" y="156" text-anchor="middle" class="t" style="font-size:11.5px">② carga de pantallas</text>
+<path d="M114 162 L486 162" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#ca05-2-apl)"/>
+<text x="300.0" y="190" text-anchor="middle" class="t" style="font-size:11.5px">listo</text>
+<path d="M486 196 L114 196" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca05-2-g)"/>
+<text x="300.0" y="226" text-anchor="middle" class="t" style="font-size:11.5px">③ carga de estados</text>
+<path d="M114 232 L486 232" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#ca05-2-apl)"/>
+<text x="300.0" y="260" text-anchor="middle" class="t" style="font-size:11.5px">listo</text>
+<path d="M486 266 L114 266" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca05-2-g)"/>
+<text x="300.0" y="296" text-anchor="middle" class="t" style="font-size:11.5px">④ carga de la tabla FIT</text>
+<path d="M114 302 L486 302" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#ca05-2-apl)"/>
+<text x="300.0" y="330" text-anchor="middle" class="t" style="font-size:11.5px">listo</text>
+<path d="M486 336 L114 336" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca05-2-g)"/>
+<text x="300.0" y="366" text-anchor="middle" class="t" style="font-size:11.5px">⑤ parámetros e identificador</text>
+<path d="M114 372 L486 372" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#ca05-2-apl)"/>
+<text x="300.0" y="400" text-anchor="middle" class="t" style="font-size:11.5px">listo</text>
+<path d="M486 406 L114 406" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca05-2-g)"/>
+<text x="300.0" y="436" text-anchor="middle" class="t" style="font-size:11.5px">⑥ en servicio</text>
+<path d="M114 442 L486 442" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#ca05-2-apl)"/>
+<text x="300.0" y="470" text-anchor="middle" class="t" style="font-size:11.5px">listo</text>
+<path d="M486 476 L114 476" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca05-2-g)"/>
+</svg></div><figcaption><b>La descarga del domingo.</b> El host deja el cajero fuera de servicio, carga las pantallas, los estados, la FIT y los parámetros, y lo vuelve a poner en servicio. Después de cada orden, el cajero contesta que la recibió. Los nombres de los mensajes están simplificados.</figcaption></figure><div class="prose"><p>Los tipos de estado tienen letras. Los que usa un retiro, como los presenta <a href="https://aaramirez.github.io/banca/14-cajeros-automaticos.html" target="_blank" rel="noopener">Cómo funciona un banco, cap. 14</a>, son:</p><div class="tbl"><table><thead><tr><th>Letra</th><th>Nombre</th><th>Qué hace</th></tr></thead><tbody><tr><td><b>A</b></td><td>lectura de tarjeta (<i>card read</i>)</td><td>lee la tarjeta y guarda los datos</td></tr><tr><td><b>B</b></td><td>ingreso de PIN (<i>PIN entry</i>)</td><td>el PIN entra por el teclado cifrado</td></tr><tr><td><b>E</b></td><td>selección (<b>FDK</b>, <i>Function Display Keys</i>, teclas de función junto a la pantalla)</td><td>retiro, consulta, sí o no</td></tr><tr><td><b>F</b></td><td>ingreso de monto (<i>amount entry</i>)</td><td>el cliente escribe cuánto</td></tr><tr><td><b>I</b></td><td>solicitud de transacción (<i>transaction request</i>)</td><td>manda el mensaje al host y espera</td></tr><tr><td><b>J</b></td><td>cierre (<i>close</i>)</td><td>devuelve la tarjeta, imprime y termina</td></tr></tbody></table></div><p>Hay más tipos: por ejemplo, un estado <b>D</b> prepara de antemano el código de la operación (útil en un botón de «retiro rápido») y un estado <b>K</b> decide el camino según la tarjeta usando la FIT.</p><p>Así se ve un retiro en el 147 (numeración simplificada del curso):</p></div><figure class="fig fig-flujo" id="05-diagrama-3"><div class="lienzo"><svg viewBox="0 0 600 560" role="img" aria-label="Máquina de estados de un retiro en el 147: 000 lectura de tarjeta, 001 PIN, 002 selección; el botón Retiro lleva a 003 monto y 006 recibo; el retiro rápido lleva a 007 y 006; 004 envía la solicitud y 005 cierra.">
+<defs><marker id="ca05-3-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="ca05-3-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="ca05-3-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="ca05-3-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="ca05-3-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="ca05-3-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="ca05-3-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="200" y="10" width="200" height="44" rx="8" class="c-enl"/>
+<text x="300.0" y="28.2" text-anchor="middle" class="t t-b" style="font-size:12px">000 · A</text>
+<text x="300.0" y="44.2" text-anchor="middle" class="t" style="font-size:12px">lectura de tarjeta</text>
+<rect x="200" y="90" width="200" height="44" rx="8" class="c-enl"/>
+<text x="300.0" y="108.2" text-anchor="middle" class="t t-b" style="font-size:12px">001 · B</text>
+<text x="300.0" y="124.2" text-anchor="middle" class="t" style="font-size:12px">ingreso de PIN</text>
+<rect x="200" y="170" width="200" height="44" rx="8" class="c-apl"/>
+<text x="300.0" y="188.2" text-anchor="middle" class="t t-b" style="font-size:12px">002 · E</text>
+<text x="300.0" y="204.2" text-anchor="middle" class="t" style="font-size:12px">menú (teclas)</text>
+<rect x="60" y="260" width="180" height="44" rx="8" class="c-apl"/>
+<text x="150.0" y="278.2" text-anchor="middle" class="t t-b" style="font-size:12px">003 · F</text>
+<text x="150.0" y="294.2" text-anchor="middle" class="t" style="font-size:12px">ingreso de monto</text>
+<rect x="360" y="260" width="180" height="44" rx="8" class="c-apl"/>
+<text x="450.0" y="278.2" text-anchor="middle" class="t t-b" style="font-size:12px">007 · D</text>
+<text x="450.0" y="294.2" text-anchor="middle" class="t" style="font-size:12px">retiro rápido 40</text>
+<rect x="200" y="350" width="200" height="44" rx="8" class="c-apl"/>
+<text x="300.0" y="368.2" text-anchor="middle" class="t t-b" style="font-size:12px">006 · E</text>
+<text x="300.0" y="384.2" text-anchor="middle" class="t" style="font-size:12px">¿quiere recibo?</text>
+<rect x="200" y="430" width="200" height="44" rx="8" class="c-red"/>
+<text x="300.0" y="448.2" text-anchor="middle" class="t t-b" style="font-size:12px">004 · I</text>
+<text x="300.0" y="464.2" text-anchor="middle" class="t" style="font-size:12px">solicitud al host</text>
+<rect x="200" y="510" width="200" height="44" rx="8" class="c-fis"/>
+<text x="300.0" y="528.2" text-anchor="middle" class="t t-b" style="font-size:12px">005 · J</text>
+<text x="300.0" y="544.2" text-anchor="middle" class="t" style="font-size:12px">cierre</text>
+<path d="M300 54 L300 88" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#ca05-3-g)"/>
+<path d="M300 134 L300 168" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#ca05-3-g)"/>
+<path d="M250 214 L170 256" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#ca05-3-apl)"/>
+<text x="196" y="230" text-anchor="end" class="t" style="font-size:11px">Retiro</text>
+<path d="M350 214 L430 256" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#ca05-3-apl)"/>
+<text x="404" y="230" text-anchor="start" class="t" style="font-size:11px">Rápido 40</text>
+<path d="M150 304 L235 348" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#ca05-3-apl)"/>
+<path d="M450 304 L365 348" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#ca05-3-apl)"/>
+<path d="M400 192 C625 196 625 452 404 452" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca05-3-g)"/>
+<text x="560" y="330" text-anchor="end" class="t" style="font-size:11px">Consulta</text>
+<path d="M300 394 L300 428" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#ca05-3-g)"/>
+<path d="M300 474 L300 508" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#ca05-3-red)"/>
+<text x="312" y="496" text-anchor="start" class="t" style="font-size:11px">respuesta</text>
+</svg></div><figcaption><b>Los estados de un retiro en el 147.</b> Cada caja es un estado, con su número y su letra. Las flechas dicen a dónde se salta según lo que haga el cliente. La máquina no «sabe» de retiros: solo sigue las flechas que le cargaron.</figcaption></figure><div class="prose"><p>Cada renglón de la tabla tiene, en esencia, este aspecto:</p></div><figure class="fig fig-esquema" id="05-diagrama-4"><div class="lienzo"><svg viewBox="0 0 600 250" role="img" aria-label="Anatomía de un renglón de la tabla de estados: número de estado, letra del tipo y campos numéricos; en el estado del menú, los campos indican la pantalla y el estado al que salta cada tecla.">
+<defs><marker id="ca05-4-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="ca05-4-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="ca05-4-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="ca05-4-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="ca05-4-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="ca05-4-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="ca05-4-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="300" y="20" text-anchor="middle" class="t t-b" style="font-size:13px">Un renglón de la tabla (simplificado): el menú del 147</text>
+<rect x="10" y="40" width="86" height="48" rx="8" class="c-fis"/>
+<text x="53.0" y="69.6" text-anchor="middle" class="t t-b" style="font-size:16px">002</text>
+<text x="53.0" y="108" text-anchor="middle" class="t" style="font-size:11.5px">número</text>
+<rect x="100" y="40" width="66" height="48" rx="8" class="c-apl"/>
+<text x="133.0" y="69.6" text-anchor="middle" class="t t-b" style="font-size:16px">E</text>
+<text x="133.0" y="108" text-anchor="middle" class="t" style="font-size:11.5px">tipo</text>
+<rect x="170" y="40" width="100" height="48" rx="8" class="c-enl"/>
+<text x="220.0" y="69.6" text-anchor="middle" class="t t-b" style="font-size:16px">012</text>
+<text x="220.0" y="108" text-anchor="middle" class="t" style="font-size:11.5px">pantalla</text>
+<rect x="274" y="40" width="100" height="48" rx="8" class="c-tra"/>
+<text x="324.0" y="69.6" text-anchor="middle" class="t t-b" style="font-size:16px">003</text>
+<text x="324.0" y="108" text-anchor="middle" class="t" style="font-size:11.5px">tecla Retiro</text>
+<rect x="378" y="40" width="100" height="48" rx="8" class="c-tra"/>
+<text x="428.0" y="69.6" text-anchor="middle" class="t t-b" style="font-size:16px">004</text>
+<text x="428.0" y="108" text-anchor="middle" class="t" style="font-size:11.5px">tecla Consulta</text>
+<rect x="482" y="40" width="108" height="48" rx="8" class="c-tra"/>
+<text x="536.0" y="69.6" text-anchor="middle" class="t t-b" style="font-size:16px">007</text>
+<text x="536.0" y="108" text-anchor="middle" class="t" style="font-size:11.5px">tecla Rápido</text>
+<rect x="10" y="140" width="280" height="90" rx="8" class="caja"/>
+<text x="150.0" y="165.2" text-anchor="middle" class="t t-b" style="font-size:12px">¿Qué significa cada número?</text>
+<text x="150.0" y="181.2" text-anchor="middle" class="t" style="font-size:12px">depende del tipo de estado:</text>
+<text x="150.0" y="197.2" text-anchor="middle" class="t" style="font-size:12px">una pantalla, un estado</text>
+<text x="150.0" y="213.2" text-anchor="middle" class="t" style="font-size:12px">al que ir o una opción</text>
+<rect x="310" y="140" width="280" height="90" rx="8" class="caja"/>
+<text x="450.0" y="165.2" text-anchor="middle" class="t t-b" style="font-size:12px">El cajero no sabe</text>
+<text x="450.0" y="181.2" text-anchor="middle" class="t" style="font-size:12px">qué es un retiro:</text>
+<text x="450.0" y="197.2" text-anchor="middle" class="t" style="font-size:12px">muestra la pantalla 012 y</text>
+<text x="450.0" y="213.2" text-anchor="middle" class="t" style="font-size:12px">salta según la tecla</text>
+</svg></div><figcaption><b>Anatomía de un renglón.</b> Un número, una letra de tipo y una serie de campos numéricos cuyo significado depende del tipo: una pantalla, un estado al que ir o una opción. El ejemplo es el estado del menú del 147, simplificado.</figcaption></figure><div class="prose"><p>Lo interesante es lo que <b>no</b> hay en el cajero: ninguna regla que diga «si el monto supera 300, rechaza». Los montos, el límite diario y el saldo los conocen el banco y su host. Si Banco Ejemplo quiere poner un botón nuevo de «retiro rápido de 40», no hace falta tocar el cajero: se cambia la tabla en el host y se descarga. <b>Heriberto Sojo</b>, que lleva el <i>switch</i> (el programa que recibe las operaciones y decide a dónde va cada una), resume: en el producto que compraron en 2015, el host de cajeros es un módulo del mismo <i>switch</i>.</p><p>Juega con la tabla. Primero recórrela como está y después cambia a dónde lleva cada botón.</p></div><div class="lab" id="05-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La tabla de estados del 147</h3></div><p class="hint">Un cajero NDC simulado (simplificado). Recorre un retiro tal como está la tabla. Luego cambia un destino o una pantalla, pulsa «Descargar al cajero» y repite. Reto: haz que el botón «Retiro rápido 40» no pregunte por el recibo. ¿Qué cambiarías?</p><style>
+[id="05-lab-1"] .ca05a-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+[id="05-lab-1"] .ca05a-pant{background:var(--ink);color:var(--card);border-radius:10px;padding:16px;min-height:120px;display:grid;gap:8px;align-content:center;text-align:center;font:600 1rem var(--f-mono)}
+[id="05-lab-1"] .ca05a-pant small{opacity:.75;font-size:.75rem}
+[id="05-lab-1"] .ca05a-log{max-height:220px;overflow:auto;font:500 .78rem var(--f-mono);display:grid;gap:4px;align-content:start}
+[id="05-lab-1"] .ca05a-up{color:var(--c-apl)}
+[id="05-lab-1"] .ca05a-dn{color:var(--c-enl)}
+[id="05-lab-1"] table{font-size:.82rem}
+[id="05-lab-1"] td{padding:4px 6px;vertical-align:top}
+[id="05-lab-1"] select{max-width:100%;font:500 .8rem var(--f-mono);margin:1px 0}
+[id="05-lab-1"] tr.ca05a-on{background:var(--accent-soft)}
+[id="05-lab-1"] .ca05a-k{display:block}
+</style>
+<p class="hint">Columna «Cambios»: elige a dónde salta cada tecla o qué pantalla se muestra. Nada llega al cajero hasta que pulses «Descargar al cajero».</p>
+<div class="tbl"><table><thead><tr><th>Estado</th><th>Tipo</th><th>Cambios</th></tr></thead><tbody id="ca05a-tb"></tbody></table></div>
+<div class="btns"><button type="button" class="primary" id="ca05a-load">Descargar al cajero</button><button type="button" id="ca05a-orig">Tabla original</button><button type="button" id="ca05a-rei">Nueva sesión</button></div>
+<div class="readout texto" id="ca05a-av" aria-live="polite"></div>
+<div class="ca05a-g">
+<div><div class="ca05a-pant" id="ca05a-p" aria-live="polite"></div><div class="btns" id="ca05a-b"></div></div>
+<div><div class="readout texto"><div class="ca05a-log" id="ca05a-log" aria-live="polite"></div></div></div>
+</div></div><div class="prose"><p>Además de las órdenes de descarga, el host recibe del cajero dos clases de mensajes: los <b>mensajes de estado solicitados</b> (<i>solicited status</i>, la respuesta a una orden del host: «listo», «falló») y los <b>no solicitados</b> (<i>unsolicited status</i>, el aviso que el cajero manda por su cuenta: «casete casi vacío», «puerta abierta»). El <a href="08-monitoreo.html">capítulo 8</a> vive de estos segundos.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Lee una máquina de estados de una tabla</h3></div><p>Vas a escribir un cajero en miniatura que no sabe nada de retiros: solo sigue la tabla. En la carpeta <code>cajeros-automaticos</code> del <a href="01-el-mapa-del-cajero.html">cap. 1</a>, activa el entorno:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>cd $HOME\cajeros-automaticos</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\Activate.ps1</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/cajeros-automaticos</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Guarda este programa como <code>ca05_estados.py</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># Un cajero que solo obedece una tabla de estados (simplificado).</span>
+<span class="ln">TABLA = {</span>
+<span class="ln">    "000": ("A", "Inserte su tarjeta", {"tarjeta": "001"}),</span>
+<span class="ln">    "001": ("B", "Ingrese su PIN", {"pin": "002"}),</span>
+<span class="ln">    "002": ("E", "Elija operación: [r]etiro [c]onsulta", {"r": "003", "c": "004"}),</span>
+<span class="ln">    "003": ("F", "Monto:", {"monto": "004"}),</span>
+<span class="ln">    "004": ("I", "Procesando...", {"ok": "005", "no": "005"}),</span>
+<span class="ln">    "005": ("J", "Retire su tarjeta", {}),</span>
+<span class="ln">}</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def recorrer(entradas, tabla=TABLA):</span>
+<span class="ln">    estado = "000"</span>
+<span class="ln">    cola = list(entradas)</span>
+<span class="ln">    for _ in range(12):                      # corta si la tabla hace un bucle</span>
+<span class="ln">        tipo, pantalla, saltos = tabla[estado]</span>
+<span class="ln">        print(f"  estado {estado} {tipo}  {pantalla}")</span>
+<span class="ln">        if not saltos:</span>
+<span class="ln">            return</span>
+<span class="ln">        clave = next(iter(saltos)) if len(saltos) == 1 else (cola.pop(0) if cola else None)</span>
+<span class="ln">        if tipo == "I":</span>
+<span class="ln">            clave = "ok"</span>
+<span class="ln">        if clave not in saltos:</span>
+<span class="ln">            print(f"  (no hay salida para {clave!r}: el cajero vuelve al inicio)")</span>
+<span class="ln">            return</span>
+<span class="ln">        estado = saltos[clave]</span>
+<span class="ln">    print("  ¡la tabla tiene un bucle!")</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">print("Retiro con la tabla original")</span>
+<span class="ln">recorrer(["r"])</span>
+<span class="ln">nueva = dict(TABLA)</span>
+<span class="ln">nueva["002"] = ("E", "Elija: [r]etiro [c]onsulta [q] rápido 40", {"r": "003", "c": "004", "q": "004"})</span>
+<span class="ln">print("\nCon un botón de retiro rápido")</span>
+<span class="ln">recorrer(["q"], nueva)</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 35 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Ejecútalo:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python ca05_estados.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Cambia el destino de <code>r</code> en el estado <code>002</code> para que vaya directo a <code>004</code> y mira qué pantalla desaparece.</span></li><li><span>Haz que el estado <code>001</code>, al recibir el PIN, vuelva a <code>000</code> (cambia su salto a <code>{"pin": "000"}</code>) y mira qué pasa.</span></li></ol><p><b>Qué observar:</b> el programa nunca menciona la palabra «retiro» en su lógica: todo está en la tabla. Cambiar la tabla cambia lo que vive el cliente sin cambiar el programa, y una tabla mal armada puede dejar un bucle.</p></div></section>
+<section><h2>La aplicación multimarca y la del fabricante</h2><div class="prose"><p>Un banco con varias marcas de cajeros quiere <b>una sola aplicación</b>. Banco Ejemplo tiene 220: <b>88 de Metalcaja</b> (incluido el 147) y <b>132 de Cofre Digital</b>. Si cada marca tuviera su programa, cada cambio se haría dos veces y la clienta vería pantallas distintas según la máquina.</p><p>La <b>aplicación multimarca</b> (<i>multivendor application</i>) es la que corre en cajeros de varios fabricantes porque no habla con los aparatos directamente: habla con <b>XFS</b> (<i>eXtensions for Financial Services</i>, extensiones para servicios financieros, la capa estándar del <a href="04-xfs.html">capítulo 4</a>), y cada fabricante pone sus proveedores de servicio debajo. La <b>aplicación del fabricante</b> (o nativa) es la que el fabricante entrega con sus máquinas y suele aprovechar al máximo sus funciones.</p><div class="tbl"><table><thead><tr><th></th><th>Aplicación del fabricante</th><th>Aplicación multimarca</th></tr></thead><tbody><tr><td>Cajeros que cubre</td><td>los de esa marca</td><td>los de varias marcas</td></tr><tr><td>Funciones especiales del aparato</td><td>disponibles de inmediato</td><td>dependen de lo que exponga XFS</td></tr><tr><td>Pantallas para el cliente</td><td>las suyas</td><td>iguales en todo el parque</td></tr><tr><td>Dependencia</td><td>de un solo fabricante</td><td>del proveedor del <i>software</i> multimarca</td></tr></tbody></table></div><p>En la práctica hay una tercera pieza: el <b>software de protocolo</b>. La aplicación del 147 habla <b>NDC</b> hacia el host y <b>XFS 3.x</b> hacia los aparatos. El MX-500 también trae <b>XFS4IoT</b>, la generación que ofrece los aparatos como servicios por <b>WebSocket</b> (un canal permanente sobre la web), pero el banco todavía no la usa.</p></div><div class="ml"><b>En la práctica</b><p>Antes de comprar un cajero nuevo, pregunta si la aplicación multimarca <b>ya está certificada</b> con ese modelo y qué funciones quedan sin exponer. «Compatible con XFS» no significa que todo funcione: hay que probar cada dispositivo, como hicieron el equipo de cajeros y Gerónimo Chacín el viernes 2.</p></div></section>
+<section><h2>Personalización: idiomas, pantallas, publicidad y accesibilidad para personas ciegas</h2><div class="prose"><p>Como las pantallas viajan desde el centro, personalizar es sobre todo <b>cargar tablas distintas</b>. Se puede:</p><ul><li><b>Cambiar el idioma:</b> una familia de pantallas por idioma, y el estado correspondiente salta a la familia elegida (por ejemplo, desde una tecla en la bienvenida o desde la preferencia guardada de la clienta).</li><li><b>Publicidad:</b> pantallas de reposo, avisos en el comprobante o una oferta mientras el host contesta. La regla sana: <b>nunca antes de que el cliente sepa que su operación terminó</b> y sin estorbar el retiro de la tarjeta o el efectivo.</li><li><b>Montos sugeridos:</b> los botones de retiro rápido según la hora, el lugar o la cuenta.</li><li><b>Límites que se anuncian:</b> si el cajero cobra un recargo a tarjetas de otros bancos (en Banco Ejemplo, <b>2,50</b>), debe avisarlo y dejar cancelar antes de cobrar.</li></ul><p>La <b>accesibilidad</b> merece su propia atención. El 147 tiene una <b>toma de audífonos</b> para personas ciegas o con baja visión: al conectar un audífono, la aplicación entra en un modo que <b>lee en voz alta</b> las pantallas, guía las teclas y protege la privacidad al no sonar en el altavoz del pasillo. Las teclas numéricas traen una marca táctil en el 5 para ubicarse, y la pantalla puede ofrecer alto contraste y letra grande. En Estados Unidos, por ejemplo, la norma de accesibilidad de 2010 exige salida de voz en los cajeros.</p><p>La trampa habitual: el modo de voz se prueba el primer día y nunca más. Cada cambio de pantallas debe probar <b>también</b> la versión hablada, porque una pantalla nueva sin guion de voz deja a una persona sola frente a una máquina muda.</p></div></section>
+<section><h2>El sistema operativo y su ciclo de vida: actualizaciones, parches y el fin de soporte</h2><div class="prose"><p>Debajo de la aplicación hay una computadora con sistema operativo, muchas veces <b>Windows</b>. Esa computadora necesita <b>parches</b> (<i>patches</i>, correcciones de seguridad) igual que la de la oficina, con una diferencia: vive en un pasillo, rodeada de efectivo.</p><p>Todo sistema tiene un <b>ciclo de vida</b> (<i>lifecycle</i>): una fecha hasta la que el fabricante publica correcciones. Después de esa fecha, las vulnerabilidades nuevas quedan abiertas. Estas son las fechas publicadas por Microsoft Learn para las dos versiones del parque:</p><div class="tbl"><table><thead><tr><th>Versión</th><th>Fin del soporte estándar</th><th>Fin del soporte extendido</th><th>En el parque (julio de 2027)</th></tr></thead><tbody><tr><td>Windows 10 IoT Enterprise <b>LTSC 2021</b></td><td>12-1-2027</td><td><b>13-1-2032</b></td><td>148 cajeros</td></tr><tr><td>Windows 10 Enterprise <b>LTSB 2016</b></td><td>12-10-2021</td><td><b>13-10-2026</b></td><td>72 cajeros</td></tr></tbody></table></div><p><b>LTSC</b> (<i>Long-Term Servicing Channel</i>, canal de servicio a largo plazo) y <b>LTSB</b> (<i>Long-Term Servicing Branch</i>, el nombre anterior) son versiones pensadas para equipos que no deben cambiar cada año: cajeros, equipos médicos, cajas registradoras. La edición <b>IoT</b> (<i>Internet of Things</i>, internet de las cosas) es la de aparatos dedicados y en este caso tiene soporte más largo que la edición Enterprise del mismo año. (El Windows 10 común dejó de tener soporte el 14-10-2025.)</p></div><figure class="fig fig-comparacion" id="05-diagrama-5"><div class="lienzo"><svg viewBox="0 0 600 230" role="img" aria-label="Línea de tiempo del soporte: Windows 10 Enterprise LTSB 2016 terminó el 13 de octubre de 2026, con actualizaciones de seguridad extendidas de pago hasta octubre de 2029; Windows 10 IoT Enterprise LTSC 2021 llega hasta el 13 de enero de 2032. Hoy es julio de 2027.">
+<defs><marker id="ca05-5-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="ca05-5-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="ca05-5-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="ca05-5-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="ca05-5-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="ca05-5-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="ca05-5-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<line x1="70.0" y1="30" x2="70.0" y2="180" class="ln ln-d"/>
+<text x="70.0" y="200" text-anchor="middle" class="t t-m" style="font-size:11px">2025</text>
+<line x1="133.75" y1="30" x2="133.75" y2="180" class="ln ln-d"/>
+<text x="133.75" y="200" text-anchor="middle" class="t t-m" style="font-size:11px">2026</text>
+<line x1="197.5" y1="30" x2="197.5" y2="180" class="ln ln-d"/>
+<text x="197.5" y="200" text-anchor="middle" class="t t-m" style="font-size:11px">2027</text>
+<line x1="261.25" y1="30" x2="261.25" y2="180" class="ln ln-d"/>
+<text x="261.25" y="200" text-anchor="middle" class="t t-m" style="font-size:11px">2028</text>
+<line x1="325.0" y1="30" x2="325.0" y2="180" class="ln ln-d"/>
+<text x="325.0" y="200" text-anchor="middle" class="t t-m" style="font-size:11px">2029</text>
+<line x1="388.75" y1="30" x2="388.75" y2="180" class="ln ln-d"/>
+<text x="388.75" y="200" text-anchor="middle" class="t t-m" style="font-size:11px">2030</text>
+<line x1="452.5" y1="30" x2="452.5" y2="180" class="ln ln-d"/>
+<text x="452.5" y="200" text-anchor="middle" class="t t-m" style="font-size:11px">2031</text>
+<line x1="516.25" y1="30" x2="516.25" y2="180" class="ln ln-d"/>
+<text x="516.25" y="200" text-anchor="middle" class="t t-m" style="font-size:11px">2032</text>
+<line x1="580.0" y1="30" x2="580.0" y2="180" class="ln ln-d"/>
+<text x="580.0" y="200" text-anchor="middle" class="t t-m" style="font-size:11px">2033</text>
+<text x="10" y="62" text-anchor="start" class="t t-b" style="font-size:12px">LTSB 2016</text>
+<rect x="70.0" y="70" width="114.11249999999768" height="30" rx="8" class="c-fis"/>
+<text x="127.05624999999884" y="89.0" text-anchor="middle" class="t" style="font-size:11.5px">soporte</text>
+<rect x="184.11249999999768" y="70" width="189.97500000000116" height="30" rx="8" class="c-enl"/>
+<text x="279.09999999999826" y="89.0" text-anchor="middle" class="t" style="font-size:11.5px">ESU de pago</text>
+<text x="10" y="132" text-anchor="start" class="t t-b" style="font-size:12px">LTSC 2021 IoT</text>
+<rect x="70.0" y="140" width="448.7999999999977" height="30" rx="8" class="c-apl"/>
+<text x="294.39999999999884" y="159.0" text-anchor="middle" class="t" style="font-size:11.5px">soporte extendido hasta el 13-1-2032</text>
+<line x1="232.5624999999971" y1="24" x2="232.5624999999971" y2="184" class="ln"/>
+<text x="232.5624999999971" y="18" text-anchor="middle" class="t t-b" style="font-size:12px">julio de 2027</text>
+<text x="300" y="222" text-anchor="middle" class="t t-m" style="font-size:12px">LTSB 2016 sin ESU: sin parches desde el 13-10-2026</text>
+</svg></div><figcaption><b>Dos relojes distintos.</b> La barra de LTSB 2016 terminó el 13-10-2026 y después solo quedan las actualizaciones de seguridad extendidas de pago. La de LTSC 2021 IoT llega hasta 2032. La línea vertical marca julio de 2027.</figcaption></figure><div class="prose"><p>Microsoft vende además <b>ESU</b> (<i>Extended Security Updates</i>, actualizaciones de seguridad extendidas): hasta tres años más de correcciones de seguridad para LTSB 2016, pagadas, sin mejoras ni soporte técnico. Banco Ejemplo, en este curso, <b>no las contrató</b>. Por eso el 4 de julio los 72 cajeros llevan casi nueve meses sin soporte: seguir recibiendo parches exige pagar ESU, y sin ese contrato no les llegan. El plan es <b>migrarlos antes del 31-12-2027</b>.</p><p>Eleonora pregunta lo que importa: «¿Se cae algo si no lo hago?». Zulay responde: «No se cae. Ese es el problema: sigue funcionando y nadie lo nota, hasta que alguien aprovecha una falla que en esos cajeros nadie corrigió». Mientras tanto, a esos cajeros se les suman capas: <b>lista blanca de programas</b> (solo corre lo autorizado), puertos <b>USB</b> (<i>Universal Serial Bus</i>, bus serie universal, donde se conectan memorias y otros aparatos) bloqueados, disco cifrado, red segmentada y puertas vigiladas. Reducen el riesgo, pero no reemplazan el parche. La defensa contra los ataques lógicos es el tema del <a href="11-ataques-logicos.html">capítulo 11</a>.</p><p>Mueve las fechas y el ritmo, y mira cuántos cajeros quedan expuestos cada mes.</p></div><div class="lab" id="05-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Fin de soporte</h3></div><p class="hint">Los 72 cajeros con LTSB 2016. Mueve el mes en que vence su soporte, el mes en que empiezas a migrar y cuántos cajeros migras al mes; puedes contratar ESU. Antes de mover el ritmo, anota una apuesta: ¿cuántos por mes, como mínimo, para terminar antes del 31-12-2027 si empiezas en agosto?</p><style>
+[id="05-lab-2"] svg{width:100%;height:auto;display:block}
+[id="05-lab-2"] svg text{font:500 11px var(--f-mono);fill:var(--muted)}
+[id="05-lab-2"] select{max-width:100%}
+</style>
+<div class="ctls">
+<div class="ctl"><label for="ca05b-v">Vence el soporte de LTSB 2016</label><output id="ca05b-v-o"></output><input type="range" id="ca05b-v" min="0" max="41" value="3"></div>
+<div class="ctl"><label for="ca05b-s">Empiezas a migrar en</label><output id="ca05b-s-o"></output><input type="range" id="ca05b-s" min="0" max="41" value="13"></div>
+<div class="ctl"><label for="ca05b-r">Cajeros migrados al mes</label><output id="ca05b-r-o"></output><input type="range" id="ca05b-r" min="0" max="36" value="6"></div>
+<div class="ctl"><label for="ca05b-e">Actualizaciones extendidas (ESU)</label><select id="ca05b-e"><option value="0">Sin ESU</option><option value="1">1 año de ESU</option><option value="2">2 años de ESU</option><option value="3">3 años de ESU</option></select></div>
+</div>
+<svg id="ca05b-g" viewBox="0 0 600 230" role="img" aria-label="Cajeros expuestos por mes"></svg>
+<div class="readout texto" id="ca05b-o" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Busca las fechas de fin de soporte en la fuente oficial</h3></div><p>No confíes en una tabla copiada (ni en la de este capítulo): búscalas.</p><ol class="steps"><li><span>Abre la página de <a href="https://learn.microsoft.com/en-us/lifecycle/products/windows-10-2016-ltsb" target="_blank" rel="noopener">ciclo de vida de Windows 10 2016 LTSB</a> en Microsoft Learn y anota la fecha de soporte extendido y las filas de ESU.</span></li><li><span>Abre la de <a href="https://learn.microsoft.com/en-us/lifecycle/products/windows-10-iot-enterprise-ltsc-2021" target="_blank" rel="noopener">Windows 10 IoT Enterprise LTSC 2021</a> y haz lo mismo.</span></li><li><span>Calcula cuántos meses faltan, desde hoy, para cada una.</span></li></ol><p><b>Qué observar:</b> la tabla puede mostrar 14 (conversión desde la hora del Pacífico); el último día es el 13, como en la lista de versiones. Lo mismo pasa con el fin estándar de LTSB 2016: puede verse como 13-10-2021 y el último día es el 12. Además, el mismo nombre comercial («Windows 10») tiene fechas muy distintas según la edición; y la versión del capítulo puede haber quedado vieja: por eso se revisa la fuente antes de decidir.</p></div></section>
+<section><h2>La distribución de <i>software</i> a cientos de cajeros sin visitarlos</h2><div class="prose"><p>Cambiar una pantalla es cargar una tabla. Actualizar el programa, los proveedores XFS o el sistema es otra cosa: hay que <b>distribuir archivos grandes</b> a 220 equipos, instalarlos y confirmar que arrancan. Visitar 220 cajeros para eso sería caro y lento, así que se usa un <b>sistema de distribución de software</b> (<i>software distribution</i>), a veces parte de la herramienta de gestión del parque.</p><p>Las reglas de un despliegue sano, con las cifras de ejemplo de Banco Ejemplo:</p><ol class="steps"><li><span><b>Laboratorio primero:</b> un cajero de pruebas de cada marca.</span></li><li><span><b>Piloto:</b> dos cajeros reales en lugares con técnico cerca.</span></li><li><span><b>Olas</b> (<i>waves</i>): 10, después grupos de 30 a 40, de noche y fuera de horas punta.</span></li><li><span><b>Paquete firmado:</b> el cajero verifica la <b>firma digital</b> (un sello que prueba de quién viene y que no cambió) antes de instalar.</span></li><li><span><b>Ventana y reinicio:</b> se instala cuando no atiende a nadie y queda en servicio antes de la mañana.</span></li><li><span><b>Vuelta atrás</b> (<i>rollback</i>): si no arranca o no reporta, vuelve a la versión anterior sola.</span></li><li><span><b>Inventario:</b> saber, cajero por cajero, qué versión tiene. Sin inventario no hay despliegue ni respuesta a incidentes.</span></li></ol></div><figure class="fig fig-flujo" id="05-diagrama-6"><div class="lienzo"><svg viewBox="0 0 600 430" role="img" aria-label="Despliegue en olas: laboratorio, piloto de dos cajeros, ola de 10 y olas de 30 a 40; después de cada paso se comprueba que reportan bien; si algo falla se detiene el despliegue y el cajero vuelve a la versión anterior.">
+<defs><marker id="ca05-6-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="ca05-6-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="ca05-6-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="ca05-6-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="ca05-6-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="ca05-6-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="ca05-6-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="40" y="10" width="250" height="52" rx="8" class="c-enl"/>
+<text x="165.0" y="32.2" text-anchor="middle" class="t t-b" style="font-size:12px">Laboratorio</text>
+<text x="165.0" y="48.2" text-anchor="middle" class="t" style="font-size:12px">un cajero de cada marca</text>
+<path d="M165 62 L165 92" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#ca05-6-g)"/>
+<text x="178" y="82" text-anchor="start" class="t t-m" style="font-size:11px">¿reporta bien?</text>
+<rect x="40" y="92" width="250" height="52" rx="8" class="c-enl"/>
+<text x="165.0" y="114.2" text-anchor="middle" class="t t-b" style="font-size:12px">Piloto</text>
+<text x="165.0" y="130.2" text-anchor="middle" class="t" style="font-size:12px">2 cajeros con técnico cerca</text>
+<path d="M165 144 L165 174" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#ca05-6-g)"/>
+<text x="178" y="164" text-anchor="start" class="t t-m" style="font-size:11px">¿reporta bien?</text>
+<path d="M290 118 L390 118" style="fill:none;stroke:var(--warm);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca05-6-warm)"/>
+<rect x="40" y="174" width="250" height="52" rx="8" class="c-apl"/>
+<text x="165.0" y="196.2" text-anchor="middle" class="t t-b" style="font-size:12px">Ola 1</text>
+<text x="165.0" y="212.2" text-anchor="middle" class="t" style="font-size:12px">10 cajeros, de noche</text>
+<path d="M165 226 L165 256" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#ca05-6-g)"/>
+<text x="178" y="246" text-anchor="start" class="t t-m" style="font-size:11px">¿reporta bien?</text>
+<path d="M290 200 L390 200" style="fill:none;stroke:var(--warm);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca05-6-warm)"/>
+<rect x="40" y="256" width="250" height="52" rx="8" class="c-apl"/>
+<text x="165.0" y="278.2" text-anchor="middle" class="t t-b" style="font-size:12px">Olas siguientes</text>
+<text x="165.0" y="294.2" text-anchor="middle" class="t" style="font-size:12px">grupos de 30 a 40</text>
+<path d="M165 308 L165 338" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#ca05-6-g)"/>
+<text x="178" y="328" text-anchor="start" class="t t-m" style="font-size:11px">¿reporta bien?</text>
+<path d="M290 282 L390 282" style="fill:none;stroke:var(--warm);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca05-6-warm)"/>
+<rect x="40" y="338" width="250" height="52" rx="8" class="c-tra"/>
+<text x="165.0" y="360.2" text-anchor="middle" class="t t-b" style="font-size:12px">Inventario</text>
+<text x="165.0" y="376.2" text-anchor="middle" class="t" style="font-size:12px">qué versión tiene cada uno</text>
+<rect x="394" y="92" width="190" height="230" rx="8" class="caja"/>
+<text x="489.0" y="171.2" text-anchor="middle" class="t t-b" style="font-size:12px">Si algo falla</text>
+<text x="489.0" y="187.2" text-anchor="middle" class="t" style="font-size:12px">se detiene el</text>
+<text x="489.0" y="203.2" text-anchor="middle" class="t" style="font-size:12px">despliegue;</text>
+<text x="489.0" y="219.2" text-anchor="middle" class="t" style="font-size:12px">el cajero vuelve</text>
+<text x="489.0" y="235.2" text-anchor="middle" class="t" style="font-size:12px">a la versión</text>
+<text x="489.0" y="251.2" text-anchor="middle" class="t" style="font-size:12px">anterior</text>
+</svg></div><figcaption><b>Un despliegue en olas.</b> Cada ola solo avanza si la anterior reportó bien; si falla, se detiene todo y el cajero afectado vuelve a la versión anterior.</figcaption></figure><div class="prose"><p>El enlace importa. Un paquete de 1 500 MB sobre fibra a 50 Mbit/s tarda unos 4 minutos; sobre los datos móviles de respaldo de Móvil Ejemplo a 4 Mbit/s (cifra supuesta), 50 minutos. Por eso las olas se planifican con el enlace principal y no se lanzan sobre el respaldo.</p></div><div class="caso"><b>Un caso real</b><p>Las guías públicas de gestión de parches, como la del <b>NIST</b> (<i>National Institute of Standards and Technology</i>, instituto de normas de Estados Unidos), insisten en lo mismo: inventario, prioridad por riesgo, despliegue por fases y comprobación. Para un parque de cajeros la lección es práctica: un despliegue sin piloto ni vuelta atrás puede dejar fuera de servicio a todos a la vez, justo lo que el parche quería evitar.</p></div><div class="prose"><p><b>Lo que te llevas:</b> En el cajero clásico la inteligencia está en el centro: el <i>host</i> dice qué pantalla mostrar y la máquina obedece.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Dónde está la lógica en un cajero manejado desde el centro?</summary><p>En el host, que carga las tablas de estados, pantallas y parámetros; el cajero muestra, recoge y obedece.</p></details><details><summary>¿Qué letra tiene el estado que envía la solicitud al host?</summary><p>I, la solicitud de transacción.</p></details><details><summary>¿Qué permite que una sola aplicación corra en cajeros de dos marcas?</summary><p>Que hable con los aparatos a través de XFS y cada fabricante aporte sus proveedores de servicio.</p></details><details><summary>¿Qué significa que un sistema esté sin soporte?</summary><p>Que ya no recibe correcciones de seguridad (salvo ESU de pago): las fallas nuevas quedan abiertas aunque el equipo funcione.</p></details><details><summary>¿Por qué se despliega en olas?</summary><p>Para que un error afecte a pocos cajeros y se pueda detener y revertir antes de llegar a todos.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es un <b>certificado digital</b> y quién garantiza de quién es la clave con la que se comprueba la firma de un paquete?<small>Pista: busca «code signing certificate».</small></li><li>¿Qué es una <b>imagen</b> de disco (<i>golden image</i>) y por qué se usa para reinstalar muchos equipos iguales?<small>Pista: busca «golden image deployment».</small></li><li>¿Qué protege el <b>cifrado de disco completo</b> (<i>full disk encryption</i>) y qué deja sin proteger en un equipo encendido?<small>Pista: busca «full disk encryption threat model».</small></li><li>¿Por qué un puerto USB al alcance de la mano es un riesgo en un equipo sin vigilancia?<small>Pista: busca «USB autorun risk kiosk».</small></li><li>¿Qué es una <b>red segmentada</b> y cómo impide que un equipo comprometido alcance a los demás?<small>Pista: busca «network segmentation VLAN firewall».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://learn.microsoft.com/en-us/lifecycle/products/windows-10-2016-ltsb" target="_blank" rel="noopener">Ciclo de vida de Windows 10 2016 LTSB (Microsoft Learn, en inglés) <small>referencia</small></a><a class="vid" href="https://learn.microsoft.com/en-us/lifecycle/products/windows-10-iot-enterprise-ltsc-2021" target="_blank" rel="noopener">Ciclo de vida de Windows 10 IoT Enterprise LTSC 2021 (Microsoft Learn, en inglés) <small>referencia</small></a><a class="vid" href="https://csrc.nist.gov/pubs/sp/800/40/r4/final" target="_blank" rel="noopener">NIST SP 800-40: planificación de la gestión de parches (en inglés) <small>guía</small></a><a class="vid" href="https://www.ada.gov/law-and-regs/design-standards/2010-stds/" target="_blank" rel="noopener">Normas de accesibilidad ADA 2010, sección 707: cajeros automáticos (en inglés) <small>norma</small></a><a class="vid" href="https://github.com/XFS4IoT/" target="_blank" rel="noopener">XFS4IoT en GitHub (en inglés) <small>especificación</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const SCR={'010':'Bienvenida. Inserte su tarjeta','017':'¡Aproveche la cuenta Despegue! · Inserte su tarjeta','018':'Welcome. Insert your card','011':'Ingrese su PIN','012':'Elija una operación','019':'Choose an operation','013':'¿Cuánto desea retirar?','014':'¿Quiere comprobante?','015':'Procesando…','016':'Retire su tarjeta'};
+  const NOM={A:'A · lectura',B:'B · PIN',E:'E · menú',F:'F · monto',I:'I · solicitud',J:'J · cierre',D:'D · prefijado'};
+  const orig=()=>({'000':{t:'A',s:'010',n:'001'},'001':{t:'B',s:'011',n:'002'},'002':{t:'E',s:'012',k:{'Retiro':'003','Consulta':'004','Rápido 40':'007'}},'003':{t:'F',s:'013',n:'006'},'006':{t:'E',s:'014',k:{'Sí':'004','No':'004'}},'007':{t:'D',n:'006'},'004':{t:'I',s:'015',ok:'005',no:'005'},'005':{t:'J',s:'016'}});
+  const SCROPT={'000':['010','017','018'],'002':['012','019']};
+  const DEST=['000','001','002','003','004','005','006','007'];
+  let edit=orig(),live=orig(),dirty=false;
+  let cur='000',op=null,monto=null,log=[],pasos=0,fin=false;
+  const add=(c,t)=>log.push('<span class="'+c+'">'+t+'</span>');
+  const opts=(list,v,f)=>list.map(x=>'<option value="'+x+'"'+(x===v?' selected':'')+'>'+f(x)+'</option>').join('');
+  const sel=(ref,list,v,f,label)=>'<label class="ca05a-k">'+label+' <select data-r="'+ref+'">'+opts(list,v,f)+'</select></label>';
+  const dest=x=>'→ '+x+' '+edit[x].t;
+  function tabla(){
+    $('#ca05a-tb').innerHTML=['000','001','002','003','006','007','004','005'].map(id=>{
+      const e=edit[id];let h='';
+      if(SCROPT[id])h+=sel(id+'.s',SCROPT[id],e.s,x=>x+(x==='017'?' publicidad':x==='018'||x==='019'?' inglés':''),'pantalla');
+      else if(e.s)h+='<span class="ca05a-k">pantalla '+e.s+'</span>';
+      if(e.k)for(const k in e.k)h+=sel(id+'.k.'+k,DEST,e.k[k],dest,k);
+      if(e.n)h+=sel(id+'.n',DEST,e.n,dest,'sigue');
+      if(e.t==='I')h+=sel(id+'.ok',['005','001','000'],e.ok,dest,'aprobada')+sel(id+'.no',['005','001','000'],e.no,dest,'rechazada');
+      if(e.t==='D')h+='<span class="ca05a-k">fija: retiro de 40</span>';
+      return '<tr class="'+(id===cur?'ca05a-on':'')+'"><td><b>'+id+'</b></td><td>'+NOM[e.t]+'</td><td>'+h+'</td></tr>';
+    }).join('');
+  }
+  function ir(id){
+    cur=id;pasos++;
+    if(pasos>25){fin=true;add('','el cajero dio 25 saltos sin terminar: la tabla tiene un bucle');return;}
+    const e=live[id];
+    if(e.t==='D'){monto=40;add('','estado 007 (D): el cajero anota «retiro 40» sin preguntar');return ir(e.n);}
+    if(e.t==='I'){
+      const txt=op==='Consulta'?'consulta de saldo':'retiro · monto '+(monto===null?'vacío':monto);
+      add('ca05a-up','→ host: solicitud de transacción ('+txt+', PIN cifrado)');
+      const ok=op==='Consulta'||monto!==null;
+      add('ca05a-dn','← host: '+(ok?'aprobada':'rechazada, falta el monto')+'; siguiente estado '+(ok?e.ok:e.no));
+      if(ok&&op!=='Consulta')add('','dispensador: entrega '+monto);
+      if(!ok)add('','el cliente ve «No fue posible»');
+      return ir(ok?e.ok:e.no);
+    }
+  }
+  function vista(){
+    const e=live[cur];
+    $('#ca05a-p').innerHTML=fin?'<div>Cajero detenido</div><small>pulsa «Nueva sesión»</small>':'<div>'+SCR[e.s]+'</div><small>estado '+cur+' · pantalla '+e.s+'</small>';
+    let b=[];
+    if(!fin){
+      if(e.t==='A')b=[['ins','Insertar tarjeta']];
+      else if(e.t==='B')b=[['pin','Teclear PIN y aceptar']];
+      else if(e.t==='E')b=Object.keys(e.k).map(k=>['k:'+k,k]);
+      else if(e.t==='F')b=['20','60','100'].map(x=>['m:'+x,x]);
+      else if(e.t==='J')b=[['fin','Tomar la tarjeta']];
+    }
+    $('#ca05a-b').innerHTML=b.map(x=>'<button type="button" data-a="'+x[0]+'">'+x[1]+'</button>').join('');
+    $('#ca05a-av').innerHTML=dirty?'<span class="warn">Hay cambios sin descargar: el cajero sigue usando la tabla anterior.</span>':'<span class="ok">El cajero tiene la tabla que ves.</span>';
+    const l=$('#ca05a-log');l.innerHTML=log.join('')||'<span>Aquí aparecen los mensajes entre el cajero y el host.</span>';l.scrollTop=l.scrollHeight;
+    tabla();
+  }
+  function sesion(){cur='000';op=null;monto=null;pasos=0;fin=false;}
+  $('#ca05a-b').addEventListener('click',ev=>{
+    const b=ev.target.closest('button');if(!b)return;const a=b.dataset.a,e=live[cur];pasos=0;
+    if(a==='ins'){op=null;monto=null;add('','lector: tarjeta leída');ir(e.n);}
+    else if(a==='pin'){add('','teclado: PIN cifrado dentro del EPP');ir(e.n);}
+    else if(a.startsWith('k:')){const k=a.slice(2);
+      if(cur==='006')add('','comprobante: '+k);else{op=k==='Consulta'?'Consulta':'Retiro';}
+      ir(e.k[k]);}
+    else if(a.startsWith('m:')){monto=+a.slice(2);ir(e.n);}
+    else if(a==='fin'){add('','sesión terminada');sesion();}
+    vista();
+  });
+  $('#ca05a-tb').addEventListener('change',ev=>{
+    const r=ev.target.dataset.r;if(!r)return;const p=r.split('.');
+    if(p[1]==='k')edit[p[0]].k[p[2]]=ev.target.value;else edit[p[0]][p[1]]=ev.target.value;
+    dirty=true;vista();
+  });
+  $('#ca05a-load').addEventListener('click',()=>{live=JSON.parse(JSON.stringify(edit));dirty=false;log=[];add('ca05a-dn','← host: fuera de servicio');add('ca05a-dn','← host: carga de pantallas y estados');add('ca05a-up','→ cajero: listo');add('ca05a-dn','← host: en servicio');sesion();vista();});
+  $('#ca05a-orig').addEventListener('click',()=>{edit=orig();live=orig();dirty=false;log=[];sesion();vista();});
+  $('#ca05a-rei').addEventListener('click',()=>{sesion();log=[];vista();});
+  vista();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const M=['jul','ago','sep','oct','nov','dic','ene','feb','mar','abr','may','jun'];
+  const nom=i=>M[i%12]+' '+(2026+Math.floor((i+6)/12));
+  const N=42,P=72,FIN=17;
+  function draw(){
+    const v=+$('#ca05b-v').value,s=+$('#ca05b-s').value,r=+$('#ca05b-r').value,e=+$('#ca05b-e').value;
+    $('#ca05b-v-o').textContent=nom(v);$('#ca05b-s-o').textContent=nom(s);$('#ca05b-r-o').textContent=r;
+    const E=v+12*e;
+    const rest=m=>Math.max(0,P-r*Math.max(0,m-s+1));
+    const x=m=>40+m*13.3,y=n=>190-n*2.2;
+    let h='';
+    [0,24,48,72].forEach(n=>{h+='<line x1="40" x2="598" y1="'+y(n)+'" y2="'+y(n)+'" style="stroke:var(--line)"/><text x="34" y="'+(y(n)+4)+'" text-anchor="end">'+n+'</text>';});
+    let meses=0,max=0;
+    for(let m=0;m<N;m++){
+      const q=rest(m),ex=m>E?q:0;meses+=ex;max=Math.max(max,ex);
+      if(q>0)h+='<rect x="'+x(m)+'" y="'+y(q)+'" width="11" height="'+(q*2.2)+'" style="fill:'+(ex?'var(--warm)':'var(--accent-soft)')+'"><title>'+nom(m)+': '+q+' con LTSB 2016'+(ex?', sin soporte':'')+'</title></rect>';
+      if(m%6===0)h+='<text x="'+(x(m)+5)+'" y="206" text-anchor="middle">'+nom(m)+'</text>';
+    }
+    h+='<line x1="'+(x(FIN)+12)+'" x2="'+(x(FIN)+12)+'" y1="20" y2="190" style="stroke:var(--ink);stroke-dasharray:4 4"/><text x="'+(x(FIN)+16)+'" y="24">31-12-2027</text>';
+    h+='<text x="40" y="224">Rojo: sin soporte. Azul claro: aún cubierto (o sin vencer).</text>';
+    $('#ca05b-g').innerHTML=h;
+    const done=r>0?s+Math.ceil(P/r)-1:null;
+    const alFin=rest(FIN),exFin=FIN>E?alFin:0;
+    let o='<span class="big">'+meses+' cajero-meses sin soporte</span>';
+    o+='<span>Pico: '+max+' cajeros expuestos en un mes.</span>';
+    o+='<span>Parque migrado: '+(done===null?'nunca (ritmo 0)':done>=N?'después de dic 2029':nom(done))+'.</span>';
+    o+='<span class="'+(alFin===0?'ok':'warn')+'">Al 31-12-2027: '+(P-alFin)+' de 72 migrados'+(exFin?', '+exFin+' expuestos':', ninguno expuesto')+'.</span>';
+    if(E>=N-1&&max===0)o+='<span>Con ese vencimiento, nada queda expuesto dentro de esta ventana.</span>';
+    $('#ca05b-o').innerHTML=o;
+  }
+  ['#ca05b-v','#ca05b-s','#ca05b-r','#ca05b-e'].forEach(i=>{$(i).addEventListener('input',draw);$(i).addEventListener('change',draw);});
+  draw();
+})();
+</script>
+</body>
+</html>

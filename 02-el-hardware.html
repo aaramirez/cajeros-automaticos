@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El hardware · Cajeros automáticos · Cajeros automáticos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="El cajero automático de punta a punta, contado para cualquier área: el *hardware*, los depósitos y el reciclaje de billetes, CEN/XFS y el *software* del cajero, el retiro paso a paso, la red de cajeros, el monitoreo del parque, el abastecimiento de efectivo y los ataques físicos y lógicos, del *skimming* al *jackpotting*.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="el-hardware">
+<header class="topbar"><a class="brand" href="index.html">Cajeros <b>automáticos</b></a><span class="eyebrow">Curso visual e interactivo · Banca y finanzas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 02 DE 12</span><h1>El <i>hardware</i>: computadora, dispensador y caja fuerte</h1><p class="lede">Jueves, 09:00. Un técnico fija un cajero nuevo al piso, abre su bóveda con un segundo custodio y pide billetes de mentira. Es el mejor momento para verlo por dentro, pieza por pieza.</p><p class="descargas"><a href="02-el-hardware.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Jueves 1 de julio de 2027, 09:00. <b>Gerónimo Chacín</b>, técnico de campo de <b>Metalcaja</b>, llega a Los Apamates con el <b>MX-500</b> que será el <code>BEJ00147</code>. Antes de encender nada lo <b>ancla</b> al piso: un cajero que se puede levantar se puede llevar entero. Después abre la bóveda con un custodio de Custodia Blindada, instala y conecta los módulos y termina con una <b>prueba de dispensado</b> con billetes de prueba.</p><p>Eleonora Urbina pregunta desde su oficina cuánto puede tardar en volver a atender si algo se daña. La respuesta depende de saber qué pieza es cuál.</p></div><div class="analogia"><b>Imagínalo así</b><p>Un cajero es como una <b>tienda con caja fuerte</b>: arriba está el mostrador, donde se atiende y se piensa; abajo está la caja, donde vive el dinero. El dueño deja pasar a muchas personas al mostrador, pero muy pocas pueden abrir la caja.</p></div></section>
+<section><h2>Arriba la computadora, abajo la caja fuerte: las dos mitades del cajero</h2><div class="prose"><p>El MX-500, como casi todos los cajeros, se divide en dos zonas con puertas distintas:</p></div><figure class="fig fig-mapa" id="02-diagrama-1"><div class="lienzo"><svg viewBox="0 0 480 470" role="img" aria-label="Corte del cajero en dos mitades. Arriba, la zona superior con pantalla, lector de tarjetas, teclado cifrado, impresora, cámaras y la computadora. Abajo, la bóveda con el dispensador, los casetes C1 a C4, el casete de rechazo C5 y el módulo de depósito. Un cable lleva las órdenes de la computadora al dispensador.">
+<defs><marker id="ca02-1-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="ca02-1-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="ca02-1-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="ca02-1-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="ca02-1-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="ca02-1-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="ca02-1-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="8" y="8" width="464" height="208" rx="8" class="d-casa"/>
+<text x="240" y="28" text-anchor="middle" class="t t-b" style="font-size:12.5px">Zona superior: se abre con llave sencilla</text>
+<rect x="20" y="40" width="140" height="40" rx="8" class="caja"/>
+<text x="90.0" y="64.5" text-anchor="middle" class="t t-b" style="font-size:12px">Pantalla</text>
+<rect x="170" y="40" width="140" height="40" rx="8" class="caja"/>
+<text x="240.0" y="64.5" text-anchor="middle" class="t t-b" style="font-size:12px">Lector de tarjetas</text>
+<rect x="320" y="40" width="140" height="40" rx="8" class="caja"/>
+<text x="390.0" y="64.5" text-anchor="middle" class="t t-b" style="font-size:12px">Teclado (EPP)</text>
+<rect x="20" y="88" width="140" height="40" rx="8" class="caja"/>
+<text x="90.0" y="112.5" text-anchor="middle" class="t t-b" style="font-size:12px">Impresora</text>
+<rect x="170" y="88" width="140" height="40" rx="8" class="caja"/>
+<text x="240.0" y="112.5" text-anchor="middle" class="t t-b" style="font-size:12px">Cámaras</text>
+<rect x="320" y="88" width="140" height="40" rx="8" class="caja"/>
+<text x="390.0" y="112.5" text-anchor="middle" class="t t-b" style="font-size:12px">Audífonos</text>
+<rect x="90" y="146" width="300" height="54" rx="8" class="c-red"/>
+<text x="240.0" y="170.5" text-anchor="middle" class="t t-b" style="font-size:12.5px">Computadora (Windows)</text>
+<text x="240.0" y="185.5" text-anchor="middle" class="t" style="font-size:11px">aplicación, disco, red y puertos</text>
+<path d="M240 202 L240 246" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#ca02-1-red)" marker-start="url(#ca02-1-red)"/>
+<text x="250" y="232" text-anchor="start" class="t t-m" style="font-size:11px">órdenes al dispensador</text>
+<rect x="8" y="248" width="464" height="214" rx="8" class="c-fis"/>
+<text x="240" y="270" text-anchor="middle" class="t t-b" style="font-size:12.5px">Zona inferior: bóveda de acero, control dual</text>
+<rect x="20" y="282" width="215" height="40" rx="8" class="caja"/>
+<text x="127.5" y="306.5" text-anchor="middle" class="t t-b" style="font-size:12.5px">Dispensador</text>
+<rect x="245" y="282" width="215" height="40" rx="8" class="caja"/>
+<text x="352.5" y="306.5" text-anchor="middle" class="t t-b" style="font-size:12.5px">Módulo de depósito</text>
+<rect x="20" y="332" width="80" height="62" rx="8" class="caja"/>
+<text x="60.0" y="360.5" text-anchor="middle" class="t t-b" style="font-size:12.5px">C1</text>
+<text x="60.0" y="375.5" text-anchor="middle" class="t" style="font-size:11px">de 10</text>
+<rect x="110" y="332" width="80" height="62" rx="8" class="caja"/>
+<text x="150.0" y="360.5" text-anchor="middle" class="t t-b" style="font-size:12.5px">C2</text>
+<text x="150.0" y="375.5" text-anchor="middle" class="t" style="font-size:11px">de 20</text>
+<rect x="200" y="332" width="80" height="62" rx="8" class="caja"/>
+<text x="240.0" y="360.5" text-anchor="middle" class="t t-b" style="font-size:12.5px">C3</text>
+<text x="240.0" y="375.5" text-anchor="middle" class="t" style="font-size:11px">de 20</text>
+<rect x="290" y="332" width="80" height="62" rx="8" class="caja"/>
+<text x="330.0" y="360.5" text-anchor="middle" class="t t-b" style="font-size:12.5px">C4</text>
+<text x="330.0" y="375.5" text-anchor="middle" class="t" style="font-size:11px">de 50</text>
+<rect x="380" y="332" width="80" height="62" rx="8" class="caja"/>
+<text x="420.0" y="360.5" text-anchor="middle" class="t t-b" style="font-size:12.5px">C5</text>
+<text x="420.0" y="375.5" text-anchor="middle" class="t" style="font-size:11px">rechazo</text>
+<text x="240" y="420" text-anchor="middle" class="t" style="font-size:11px">C1 a C4: 2 200 billetes cada uno</text>
+<text x="240" y="440" text-anchor="middle" class="t" style="font-size:11px">sensores de puerta, vibración, inclinación y temperatura</text>
+</svg></div><figcaption><b>Las dos mitades.</b> Arriba, lo que toca el cliente, incluido el <b>EPP</b> (<i>Encrypting PIN Pad</i>, teclado cifrador), donde se marca el <b>PIN</b> (<i>Personal Identification Number</i>, número de identificación personal: la clave secreta de la tarjeta), y la computadora que coordina todo; se abre con una llave más sencilla, para cambiar papel o revisar el equipo. Abajo, detrás de acero, el dispensador, los casetes y el módulo de depósito; abrirla exige dos personas. El cable entre las dos zonas lleva las órdenes al dispensador.</figcaption></figure><div class="prose"><ul><li><b>Zona superior</b> (<i>top box</i>): pantalla, lector de tarjetas, teclado, impresora, cámaras y la <b>computadora</b> (una PC industrial con disco, red y puertos).</li><li><b>Zona inferior</b> (<i>safe</i>, bóveda): el dispensador, los casetes, el módulo que recibe billetes y el de rechazo.</li></ul><p>La computadora del MX-500 corre <b>Windows 10 IoT Enterprise LTSC 2021</b>, una edición de Windows pensada para equipos que hacen una sola cosa y que recibe correcciones durante años. <b>LTSC</b> (<i>Long-Term Servicing Channel</i>, canal de servicio de largo plazo) significa que no cambia de funciones cada pocos meses; su soporte extendido termina el <b>13 de enero de 2032</b> según la página de ciclo de vida de Microsoft. El <a href="05-la-aplicacion-del-cajero.html">capítulo 5</a> trata qué pasa cuando ese soporte se acaba.</p><p>Esa computadora ejecuta la aplicación del cajero, que habla con el <i>host</i> de cajeros (<i>ATM host</i>, el sistema central que los maneja) y con cada aparato. La separación importa para la seguridad: quien abre la zona superior llega a una computadora; quien quiere el efectivo necesita además abrir la bóveda o engañar al dispensador (capítulos <a href="10-ataques-fisicos.html">10</a> y <a href="11-ataques-logicos.html">11</a>).</p><p>Toca las piezas en el laboratorio y apuesta qué pasa con un retiro si cada una falla.</p></div><div class="lab" id="02-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Desarma el cajero</h3></div><p class="hint">Toca una pieza del dibujo (o elígela en la lista). Antes de ver la respuesta, decide si un retiro con tarjeta seguiría saliendo si esa pieza se daña.</p><style>
+[id="02-lab-1"] .ca02a-s{width:100%;max-width:380px;height:auto;display:block;margin:auto;font-family:var(--f-display)}
+[id="02-lab-1"] .ca02a-p{cursor:pointer}
+[id="02-lab-1"] .ca02a-p rect{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+[id="02-lab-1"] .ca02a-p text{fill:var(--ink);font-size:12px}
+[id="02-lab-1"] .ca02a-p:hover rect,[id="02-lab-1"] .ca02a-p:focus-visible rect{stroke:var(--accent)}
+[id="02-lab-1"] .ca02a-p[aria-pressed="true"] rect{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.5}
+[id="02-lab-1"] select{font:500 .9rem var(--f-display);padding:5px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;max-width:100%}
+</style>
+<div class="opciones"><label>Pieza <select id="ca02a-l"></select></label></div>
+<svg class="ca02a-s" id="ca02a-s" viewBox="0 0 360 430" role="group" aria-label="Cajero simulado: toca una pieza">
+  <rect x="4" y="4" width="352" height="232" rx="12" style="fill:var(--paper);stroke:var(--line)"/>
+  <rect x="4" y="244" width="352" height="182" rx="12" style="fill:var(--paper);stroke:var(--muted);stroke-width:3"/>
+  <text x="180" y="262" text-anchor="middle" style="fill:var(--muted);font-size:11px">bóveda</text>
+</svg>
+<div class="readout texto" id="ca02a-q" aria-live="polite"></div>
+<div class="btns" id="ca02a-b"><button type="button" data-r="si">El retiro sale igual</button><button type="button" data-r="lim">Sale, con limitaciones</button><button type="button" data-r="no">No sale</button></div>
+<div class="readout texto" id="ca02a-o" aria-live="polite"></div></div></section>
+<section><h2>El dispensador: casetes, recogida de billetes, conteo, detección de dobles y el casete de rechazo</h2><div class="prose"><p>El <b>dispensador</b> (<i>cash dispenser</i>) es la máquina de contar y entregar billetes. Es la parte mecánica más delicada: billetes arrugados, húmedos o pegados son la causa habitual de sus fallas.</p><p>Los billetes viven en <b>casetes</b> (<i>cassettes</i>), cajas que se cierran con llave o sello y se cambian enteras. En el <code>147</code>:</p><div class="tbl"><table><thead><tr><th>Casete</th><th>Billete</th><th>Capacidad</th><th>Valor lleno</th></tr></thead><tbody><tr><td><b>C1</b></td><td>10</td><td>2 200</td><td>22 000</td></tr><tr><td><b>C2</b></td><td>20</td><td>2 200</td><td>44 000</td></tr><tr><td><b>C3</b></td><td>20</td><td>2 200</td><td>44 000</td></tr><tr><td><b>C4</b></td><td>50</td><td>2 200</td><td>110 000</td></tr></tbody></table></div><p>Hay un quinto casete, el <b>C5</b>, de rechazo y retención: recibe los billetes dobles, los dañados, los retraídos y los depósitos no aptos. No se carga con dinero.</p><p>En total caben hasta 220 000 dólares. Nunca se carga lleno por costumbre: el dinero quieto cuesta, como verá el <a href="09-abastecimiento-de-efectivo.html">capítulo 9</a>. Los cuatro primeros son <b>reciclables</b>: los billetes que un cliente deposita pueden volver a salir en otro retiro (<a href="03-depositos-y-reciclaje.html">capítulo 3</a>).</p><p>Entregar dinero tiene siempre el mismo recorrido:</p></div><figure class="fig fig-flujo" id="02-diagrama-2"><div class="lienzo"><svg viewBox="0 0 500 520" role="img" aria-label="Flujo del recorrido de un billete en el dispensador: se recoge del casete, el sensor mide el grosor, se decide si es un solo billete sano. Si no, va al casete de rechazo C5 y se recoge otro. Si sí, se cuenta y se apila. Cuando está completa la cantidad, se abre el obturador y se presenta; si el cliente no toma los billetes, se retraen al C5.">
+<defs><marker id="ca02-2-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="ca02-2-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="ca02-2-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="ca02-2-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="ca02-2-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="ca02-2-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="ca02-2-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="90" y="10" width="260" height="46" rx="8" class="c-fis"/>
+<text x="220.0" y="30.5" text-anchor="middle" class="t t-b" style="font-size:12.5px">Recogida del casete</text>
+<text x="220.0" y="45.5" text-anchor="middle" class="t" style="font-size:11px">un billete del casete pedido</text>
+<circle cx="92" cy="12" r="9" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6"/>
+<text x="92" y="16" text-anchor="middle" class="t t-b" style="font-size:11px">1</text>
+<path d="M220 58 L220 76" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#ca02-2-g)"/>
+<rect x="90" y="78" width="260" height="46" rx="8" class="c-tra"/>
+<text x="220.0" y="98.5" text-anchor="middle" class="t t-b" style="font-size:12.5px">Sensor de grosor</text>
+<text x="220.0" y="113.5" text-anchor="middle" class="t" style="font-size:11px">¿es uno solo y está entero?</text>
+<circle cx="92" cy="80" r="9" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6"/>
+<text x="92" y="84" text-anchor="middle" class="t t-b" style="font-size:11px">2</text>
+<path d="M220 126 L220 176" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#ca02-2-enl)"/>
+<text x="230" y="156" text-anchor="start" class="t t-b" style="font-size:12px">sí</text>
+<path d="M352 101 L392 101" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#ca02-2-w)"/>
+<text x="372" y="93" text-anchor="middle" class="t t-b" style="font-size:12px">no</text>
+<rect x="394" y="74" width="100" height="58" rx="8" class="caja"/>
+<text x="444.0" y="93.5" text-anchor="middle" class="t t-b" style="font-size:12.5px">C5</text>
+<text x="444.0" y="108.5" text-anchor="middle" class="t" style="font-size:11px">rechazo;</text>
+<text x="444.0" y="122.5" text-anchor="middle" class="t" style="font-size:11px">no se entrega</text>
+<path d="M444 72 L444 33" style="fill:none;stroke:var(--warm);stroke-width:1.8"/>
+<path d="M444 33 L354 33" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#ca02-2-w)"/>
+<text x="400" y="25" text-anchor="middle" class="t" style="font-size:11px">se toma otro</text>
+<rect x="90" y="178" width="260" height="46" rx="8" class="c-enl"/>
+<text x="220.0" y="198.5" text-anchor="middle" class="t t-b" style="font-size:12.5px">Cuenta y apila</text>
+<text x="220.0" y="213.5" text-anchor="middle" class="t" style="font-size:11px">se anota qué casete lo dio</text>
+<circle cx="92" cy="180" r="9" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6"/>
+<text x="92" y="184" text-anchor="middle" class="t t-b" style="font-size:11px">3</text>
+<path d="M220 226 L220 244" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#ca02-2-g)"/>
+<rect x="90" y="246" width="260" height="46" rx="8" class="c-enl"/>
+<text x="220.0" y="266.5" text-anchor="middle" class="t t-b" style="font-size:12.5px">¿Ya están todos?</text>
+<text x="220.0" y="281.5" text-anchor="middle" class="t" style="font-size:11px">si falta, vuelve al paso 1</text>
+<circle cx="92" cy="248" r="9" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6"/>
+<text x="92" y="252" text-anchor="middle" class="t t-b" style="font-size:11px">4</text>
+<path d="M90 269 L40 269" style="fill:none;stroke:var(--muted);stroke-width:1.8"/>
+<path d="M40 269 L40 33" style="fill:none;stroke:var(--muted);stroke-width:1.8"/>
+<path d="M40 33 L88 33" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#ca02-2-g)"/>
+<text x="32" y="150" text-anchor="middle" class="t t-m" style="font-size:11px">falta</text>
+<path d="M220 294 L220 318" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#ca02-2-enl)"/>
+<text x="230" y="312" text-anchor="start" class="t t-b" style="font-size:12px">sí</text>
+<rect x="90" y="320" width="260" height="46" rx="8" class="c-apl"/>
+<text x="220.0" y="340.5" text-anchor="middle" class="t t-b" style="font-size:12.5px">Obturador abierto</text>
+<text x="220.0" y="355.5" text-anchor="middle" class="t" style="font-size:11px">presenta los billetes</text>
+<circle cx="92" cy="322" r="9" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6"/>
+<text x="92" y="326" text-anchor="middle" class="t t-b" style="font-size:11px">5</text>
+<path d="M220 368 L220 392" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#ca02-2-g)"/>
+<rect x="90" y="394" width="260" height="44" rx="8" class="caja"/>
+<text x="220.0" y="413.5" text-anchor="middle" class="t t-b" style="font-size:12.5px">¿El cliente los toma?</text>
+<text x="220.0" y="428.5" text-anchor="middle" class="t" style="font-size:11px">con un tiempo límite</text>
+<path d="M160 440 L160 468" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#ca02-2-enl)"/>
+<text x="150" y="458" text-anchor="end" class="t t-b" style="font-size:12px">sí</text>
+<rect x="90" y="470" width="140" height="42" rx="8" class="c-enl"/>
+<text x="160.0" y="488.5" text-anchor="middle" class="t t-b" style="font-size:12.5px">Listo</text>
+<text x="160.0" y="503.5" text-anchor="middle" class="t" style="font-size:11px">fin del retiro</text>
+<path d="M352 416 L392 416" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#ca02-2-w)"/>
+<text x="372" y="408" text-anchor="middle" class="t t-b" style="font-size:12px">no</text>
+<rect x="394" y="390" width="100" height="56" rx="8" class="caja"/>
+<text x="444.0" y="408.5" text-anchor="middle" class="t t-b" style="font-size:12.5px">Retracta</text>
+<text x="444.0" y="423.5" text-anchor="middle" class="t" style="font-size:11px">van al C5</text>
+<text x="444.0" y="437.5" text-anchor="middle" class="t" style="font-size:11px">(cap. 6)</text>
+</svg></div><figcaption><b>El recorrido de un billete.</b> El mecanismo de recogida saca un billete del casete, un sensor mide su grosor y la cuenta solo sube si es uno solo. Si son dos pegados, o el billete está dañado, se desvía al C5 y se toma otro. Los billetes buenos se apilan, se cuentan otra vez y salen juntos por la boca.</figcaption></figure><div class="prose"><ol class="steps"><li><span>La <b>recogida</b> (<i>pick</i>) toma un billete del casete indicado, con rodillos o con ventosas que lo succionan.</span></li><li><span>El <b>sensor de grosor</b> (<i>thickness sensor</i>) comprueba que sea uno y no dos. Se llama <b>detección de dobles</b> (<i>double detection</i>): si los dos billetes pegados pasaran como uno, el cliente recibiría dinero de más.</span></li><li><span>Lo que no está bien va al <b>casete de rechazo</b> (<i>reject bin</i>, el C5) y no se entrega ni se descuenta del pedido: se recoge otro.</span></li><li><span>Los billetes aprobados se <b>cuentan</b> y se <b>apilan</b> en la zona de entrega.</span></li><li><span>Se abre el <b>obturador</b> (<i>shutter</i>), la tapa de la boca, y se presentan. Si el cliente no los toma, el cajero puede <b>retraerlos</b> y guardarlos (lo ve el <a href="06-el-retiro-paso-a-paso.html">capítulo 6</a>).</span></li></ol><p>El cajero lleva la cuenta de cada casete. Lo que salió de los casetes debe ser igual a lo entregado más lo rechazado. Cuando no lo es, hay un faltante o un sobrante que investigar.</p></div><div class="lab" id="02-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El dispensador en cámara lenta</h3></div><p class="hint">Pide un retiro de cinco billetes, decide dónde ocurre una falla y apuesta cuántos billetes saldrán de los casetes y cuántos terminarán en el C5. Luego avanza paso a paso.</p><style>
+[id="02-lab-2"] .ca02b-s{width:100%;max-width:460px;height:auto;display:block;margin:auto;font-family:var(--f-display)}
+[id="02-lab-2"] .ca02b-s text{fill:var(--ink);font-size:13px}
+[id="02-lab-2"] .ca02b-s .ca02b-m{fill:var(--muted);font-size:12px}
+[id="02-lab-2"] .ca02b-c{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+[id="02-lab-2"] .ca02b-on{stroke:var(--accent);stroke-width:3}
+[id="02-lab-2"] .ca02b-n{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+[id="02-lab-2"] .ca02b-bad{fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5}
+[id="02-lab-2"] select,[id="02-lab-2"] input[type=number]{font:500 .9rem var(--f-display);padding:5px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;max-width:100%}
+[id="02-lab-2"] input[type=number]{width:5em}
+</style>
+<div class="opciones">
+<label>Retiro <select id="ca02b-p">
+<option value="20,20,20,20,20">100 = 5 de 20</option>
+<option value="20,20,20,20,10">90 = 4 de 20 y 1 de 10</option>
+<option value="20,20,20,10,10">80 = 3 de 20 y 2 de 10</option></select></label>
+<label>Falla <select id="ca02b-f"><option value="no">ninguna</option><option value="dob">sale doble</option><option value="dan">billete dañado</option></select></label>
+<label>en la recogida número <select id="ca02b-k"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label>
+</div>
+<div class="opciones"><label>Apuesta: ¿cuántos billetes saldrán de los casetes? <input type="number" id="ca02b-a" min="0" max="20" inputmode="numeric"></label>
+<label>¿Cuántos acabarán en el C5? <input type="number" id="ca02b-b" min="0" max="20" inputmode="numeric"></label></div>
+<div class="btns"><button type="button" class="primary" id="ca02b-n">Siguiente paso</button><button type="button" id="ca02b-r">Reiniciar</button></div>
+<svg class="ca02b-s" id="ca02b-s" viewBox="0 0 360 330" role="img" aria-label="Recorrido del billete por el dispensador"></svg>
+<div class="readout texto" id="ca02b-o" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Programa un dispensador con detección de dobles</h3></div><p>En la carpeta <code>cajeros-automaticos</code> del <a href="01-el-mapa-del-cajero.html">cap. 1</a>, con el entorno activado.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>cd $HOME\cajeros-automaticos</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\Activate.ps1</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/cajeros-automaticos</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Guarda como <code>cap02_dispensador.py</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># Un dispensador de juguete: recoge, mide el grosor, rechaza y cuadra.</span>
+<span class="ln">import random</span>
+<span class="ln"></span>
+<span class="ln">mecanica = random.Random(147)   # lo que hace el aparato</span>
+<span class="ln">clientes = random.Random(5)     # lo que piden los clientes</span>
+<span class="ln">VALOR = {"C1": 10, "C2": 20, "C3": 20, "C4": 50}</span>
+<span class="ln">casetes = {c: 2200 for c in VALOR}</span>
+<span class="ln">entregados = {c: 0 for c in VALOR}</span>
+<span class="ln">rechazados = {c: 0 for c in VALOR}</span>
+<span class="ln">fallas = {"dobles": 0, "dañados": 0}</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def recoger(c):</span>
+<span class="ln">    """Saca del casete y devuelve (billetes tomados, grosor medido)."""</span>
+<span class="ln">    r = mecanica.random()</span>
+<span class="ln">    n = 2 if r &lt; 0.02 else 1          # 2 %: salen dos pegados</span>
+<span class="ln">    grosor = n * mecanica.uniform(0.95, 1.05)</span>
+<span class="ln">    if n == 1 and r &gt; 0.99:           # 1 %: billete dañado</span>
+<span class="ln">        grosor = 0.6</span>
+<span class="ln">    casetes[c] -= n</span>
+<span class="ln">    return n, grosor</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def dispensar(c, cantidad):</span>
+<span class="ln">    buenos = 0</span>
+<span class="ln">    while buenos &lt; cantidad:</span>
+<span class="ln">        n, grosor = recoger(c)</span>
+<span class="ln">        if 0.9 &lt;= grosor &lt;= 1.1:</span>
+<span class="ln">            buenos += 1</span>
+<span class="ln">        else:</span>
+<span class="ln">            rechazados[c] += n</span>
+<span class="ln">            fallas["dobles" if grosor &gt; 1.1 else "dañados"] += 1</span>
+<span class="ln">    entregados[c] += buenos</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">for retiro in range(300):</span>
+<span class="ln">    dispensar(clientes.choice(["C1", "C2", "C3", "C4"]), clientes.randint(1, 6))</span>
+<span class="ln"></span>
+<span class="ln">print("casete  entregados  rechazados  quedan   cuadra")</span>
+<span class="ln">for c in VALOR:</span>
+<span class="ln">    cuadra = casetes[c] + entregados[c] + rechazados[c] == 2200</span>
+<span class="ln">    print(f"{c:&lt;7} {entregados[c]:&gt;10} {rechazados[c]:&gt;11} {casetes[c]:&gt;7}   {cuadra}")</span>
+<span class="ln">total = sum(entregados[c] * VALOR[c] for c in VALOR)</span>
+<span class="ln">print(f"fallas detectadas: {fallas}; dinero entregado: {total}")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 44 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Ejecútalo:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python cap02_dispensador.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Mira qué casete acumula más rechazos y cuántas veces hubo dobles.</span></li><li><span>Cambia <code>0.02</code> por <code>0.10</code> (billetes muy pegados) y vuelve a ejecutar.</span></li><li><span>Comenta la línea <code>rechazados[c] += n</code> y mira la columna <code>cuadra</code>.</span></li></ol><p><b>Qué observar:</b> con más dobles suben los rechazos, pero el dinero entregado sigue exacto: el cliente nunca recibe de más. Si dejas de anotar un rechazo, <code>cuadra</code> pasa a <code>False</code>: la cuenta de billetes es la que descubre errores.</p></div></section>
+<section><h2>El lector de tarjetas: motorizado, de inserción breve y sin contacto</h2><div class="prose"><p>El <b>lector de tarjetas</b> (<i>card reader</i>) es la puerta de entrada de la cuenta. Hay tres formas de leer:</p></div><figure class="fig fig-comparacion" id="02-diagrama-3"><div class="lienzo"><svg viewBox="0 0 500 250" role="img" aria-label="Tres maneras de leer una tarjeta: el lector motorizado la mete hacia adentro y la devuelve; el de inserción breve pide meterla y sacarla con la mano; el sin contacto la lee a unos centímetros por radio.">
+<defs><marker id="ca02-3-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="ca02-3-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="ca02-3-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="ca02-3-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="ca02-3-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="ca02-3-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="ca02-3-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="8" y="10" width="152" height="40" rx="8" class="c-apl"/>
+<text x="84" y="35" text-anchor="middle" class="t t-b" style="font-size:13px">Motorizado</text>
+<rect x="8" y="60" width="152" height="146" rx="8" class="caja"/>
+<rect x="64" y="86" width="52" height="34" rx="4" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<rect x="70" y="94" width="12" height="9" rx="2" style="fill:var(--c-fis)"/>
+<path d="M26 103 L60 103" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#ca02-3-apl)"/>
+<text x="90" y="78" text-anchor="middle" class="t t-m" style="font-size:11px">entra y sale sola</text>
+<text x="84" y="146" text-anchor="middle" class="t" style="font-size:11.5px">un motor la mete</text>
+<text x="84" y="164" text-anchor="middle" class="t" style="font-size:11.5px">y la devuelve al final;</text>
+<text x="84" y="182" text-anchor="middle" class="t" style="font-size:11.5px">puede retenerla</text>
+<rect x="174" y="10" width="152" height="40" rx="8" class="c-tra"/>
+<text x="250" y="35" text-anchor="middle" class="t t-b" style="font-size:13px">Inserción breve</text>
+<rect x="174" y="60" width="152" height="146" rx="8" class="caja"/>
+<rect x="230" y="86" width="52" height="34" rx="4" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<rect x="236" y="94" width="12" height="9" rx="2" style="fill:var(--c-fis)"/>
+<path d="M188 103 L226 103" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#ca02-3-tra)" marker-start="url(#ca02-3-tra)"/>
+<text x="256" y="78" text-anchor="middle" class="t t-m" style="font-size:11px">ida y vuelta</text>
+<text x="250" y="146" text-anchor="middle" class="t" style="font-size:11.5px">la mano la mete</text>
+<text x="250" y="164" text-anchor="middle" class="t" style="font-size:11.5px">y la saca;</text>
+<text x="250" y="182" text-anchor="middle" class="t" style="font-size:11.5px">pocas piezas</text>
+<rect x="340" y="10" width="152" height="40" rx="8" class="c-enl"/>
+<text x="416" y="35" text-anchor="middle" class="t t-b" style="font-size:13px">Sin contacto</text>
+<rect x="340" y="60" width="152" height="146" rx="8" class="caja"/>
+<rect x="396" y="78" width="52" height="34" rx="4" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<rect x="402" y="86" width="12" height="9" rx="2" style="fill:var(--c-fis)"/>
+<path d="M380.0 87 Q376 95 380.0 103" style="fill:none;stroke:var(--c-enl);stroke-width:1.6"/>
+<path d="M376.5 80 Q369 95 376.5 110" style="fill:none;stroke:var(--c-enl);stroke-width:1.6"/>
+<path d="M373.0 73 Q362 95 373.0 117" style="fill:none;stroke:var(--c-enl);stroke-width:1.6"/>
+<text x="416" y="146" text-anchor="middle" class="t" style="font-size:11.5px">se acerca a unos</text>
+<text x="416" y="164" text-anchor="middle" class="t" style="font-size:11.5px">centímetros (NFC);</text>
+<text x="416" y="182" text-anchor="middle" class="t" style="font-size:11.5px">no entra nada</text>
+<text x="250" y="232" text-anchor="middle" class="t t-b" style="font-size:12px">El BEJ00147 tiene el motorizado y además el sin contacto.</text>
+</svg></div><figcaption><b>Tres maneras de leer una tarjeta.</b> El motorizado se la traga y la devuelve al final; el de inserción breve pide meterla y sacarla; el sin contacto la lee a unos centímetros por radio. Un mismo cajero puede tener más de una.</figcaption></figure><div class="prose"><div class="tbl"><table><thead><tr><th>Lector</th><th>Cómo funciona</th><th>Ventaja</th><th>Riesgo o límite</th></tr></thead><tbody><tr><td><b>Motorizado</b> (<i>motorized</i>)</td><td>un motor lleva la tarjeta hacia adentro</td><td>lee la banda mientras la mete y el chip con la tarjeta quieta</td><td>puede retenerla si el cliente no la retira</td></tr><tr><td><b>De inserción breve</b> (<i>dip</i>)</td><td>la mano la mete y la saca</td><td>pocas piezas que se atascan</td><td>lee menos tiempo; el chip exige no sacarla</td></tr><tr><td><b>Sin contacto</b> (<i>contactless</i>)</td><td>la tarjeta o el teléfono se acerca; usa <b>NFC</b> (<i>Near Field Communication</i>, comunicación de campo cercano)</td><td>nada que meter en una ranura</td><td>si es la única forma, algunas tarjetas no sirven</td></tr></tbody></table></div><p>La tarjeta trae un <b>chip</b> (<i>chip</i>, un microcircuito que responde preguntas) y a veces una <b>banda magnética</b> (<i>magnetic stripe</i>), más fácil de copiar. Cómo conversa el chip con el terminal está en <a href="https://aaramirez.github.io/puntos-de-venta/07-el-dialogo-emv.html" target="_blank" rel="noopener">Puntos de venta, cap. 7</a>.</p><p>El <code>147</code> tiene un lector <b>motorizado</b> con chip y banda, un detector <b>antiskimming</b> (detecta aparatos pegados sobre la ranura para copiar tarjetas) y, además, un lector <b>sin contacto</b>. El <i>skimming</i> se ve en el <a href="10-ataques-fisicos.html">capítulo 10</a>.</p></div></section>
+<section><h2>El teclado cifrado (EPP): por qué el PIN se cifra antes de salir del teclado</h2><div class="prose"><p>El teclado numérico no es un teclado común. El EPP es un módulo sellado que recibe las teclas y entrega el PIN <b>ya cifrado</b>. La computadora del cajero, que es la parte más fácil de atacar, <b>nunca ve el PIN en claro</b>: solo ve asteriscos para pintar la pantalla y un bloque de bytes ilegible.</p></div><div class="analogia"><b>Imagínalo así</b><p>Es una urna con ranura. Tú escribes la clave y la urna la sella en un sobre antes de pasarlo al empleado. El empleado solo transporta el sobre.</p></div><figure class="fig fig-flujo" id="02-diagrama-4"><div class="lienzo"><svg viewBox="0 0 500 380" role="img" aria-label="Diagrama de secuencia del PIN: el cliente lo teclea en el EPP; dentro del teclado se cifra; a la computadora del cajero solo le llegan asteriscos y el bloque cifrado; el bloque viaja al host y al switch hasta el HSM del emisor, que lo verifica y responde sí o no.">
+<defs><marker id="ca02-4-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="ca02-4-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="ca02-4-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="ca02-4-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="ca02-4-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="ca02-4-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="ca02-4-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="4" y="8" width="96" height="44" rx="8" class="d-casa"/>
+<text x="52" y="35" text-anchor="middle" class="t t-b" style="font-size:12px">Cliente</text>
+<line x1="52" y1="54" x2="52" y2="355" style="stroke:var(--line);stroke-width:1.2;stroke-dasharray:3 4"/>
+<rect x="124" y="8" width="96" height="44" rx="8" class="c-enl"/>
+<text x="172" y="27" text-anchor="middle" class="t t-b" style="font-size:12px">EPP</text>
+<text x="172" y="43" text-anchor="middle" class="t" style="font-size:11px">teclado sellado</text>
+<line x1="172" y1="54" x2="172" y2="355" style="stroke:var(--line);stroke-width:1.2;stroke-dasharray:3 4"/>
+<rect x="264" y="8" width="96" height="44" rx="8" class="c-red"/>
+<text x="312" y="27" text-anchor="middle" class="t t-b" style="font-size:12px">Computadora</text>
+<text x="312" y="43" text-anchor="middle" class="t" style="font-size:11px">del cajero</text>
+<line x1="312" y1="54" x2="312" y2="355" style="stroke:var(--line);stroke-width:1.2;stroke-dasharray:3 4"/>
+<rect x="400" y="8" width="96" height="44" rx="8" class="c-apl"/>
+<text x="448" y="27" text-anchor="middle" class="t t-b" style="font-size:12px">Emisor</text>
+<text x="448" y="43" text-anchor="middle" class="t" style="font-size:11px">con su HSM</text>
+<line x1="448" y1="54" x2="448" y2="355" style="stroke:var(--line);stroke-width:1.2;stroke-dasharray:3 4"/>
+<path d="M52 90 L172 90" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#ca02-4-apl)"/>
+<text x="112.0" y="83" text-anchor="middle" class="t" style="font-size:11px">teclea 4 dígitos</text>
+<circle cx="66" cy="102" r="9" style="fill:var(--card);stroke:var(--c-apl);stroke-width:1.6"/>
+<text x="66" y="106" text-anchor="middle" class="t t-b" style="font-size:11px">1</text>
+<rect x="118" y="108" width="108" height="46" rx="8" class="caja"/>
+<text x="172" y="127" text-anchor="middle" class="t t-b" style="font-size:11.5px">cifra el PIN</text>
+<text x="172" y="143" text-anchor="middle" class="t" style="font-size:11px">aquí dentro</text>
+<circle cx="108" cy="131" r="9" style="fill:var(--card);stroke:var(--c-enl);stroke-width:1.6"/>
+<text x="108" y="135" text-anchor="middle" class="t t-b" style="font-size:11px">2</text>
+<path d="M172 186 L312 186" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#ca02-4-enl)"/>
+<text x="242.0" y="179" text-anchor="middle" class="t" style="font-size:11px">bloque cifrado</text>
+<circle cx="186" cy="198" r="9" style="fill:var(--card);stroke:var(--c-enl);stroke-width:1.6"/>
+<text x="186" y="202" text-anchor="middle" class="t t-b" style="font-size:11px">3</text>
+<text x="242" y="225" text-anchor="middle" class="t t-m" style="font-size:11px">solo asteriscos para la pantalla</text>
+<path d="M312 248 L448 248" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#ca02-4-red)"/>
+<text x="380.0" y="241" text-anchor="middle" class="t" style="font-size:11px">bloque cifrado</text>
+<circle cx="326" cy="260" r="9" style="fill:var(--card);stroke:var(--c-red);stroke-width:1.6"/>
+<text x="326" y="264" text-anchor="middle" class="t t-b" style="font-size:11px">4</text>
+<path d="M448 294 L312 294" style="fill:none;stroke:var(--c-apl);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#ca02-4-apl)"/>
+<text x="380.0" y="287" text-anchor="middle" class="t" style="font-size:11px">PIN correcto o no</text>
+<circle cx="326" cy="306" r="9" style="fill:var(--card);stroke:var(--c-apl);stroke-width:1.6"/>
+<text x="326" y="310" text-anchor="middle" class="t t-b" style="font-size:11px">5</text>
+<text x="250" y="372" text-anchor="middle" class="t t-b" style="font-size:12px">La computadora transporta el sobre; no lo abre.</text>
+</svg></div><figcaption><b>Del dedo al banco.</b> El PIN nace dentro del EPP y sale cifrado. La computadora lo pasa sin poder abrirlo. Del lado del banco, el emisor lo verifica dentro de un equipo especial de cifrado (un <b>HSM</b>, <i>Hardware Security Module</i>, módulo de seguridad de <i>hardware</i>).</figcaption></figure><div class="prose"><p>El EPP es resistente a la manipulación (<i>tamper-resistant</i>): si alguien lo abre, perfora o enfría, borra sus claves y deja de funcionar, y hay que reponerlo. Los dispositivos de ingreso de PIN se aprueban con el programa <b>PCI PTS POI</b> (de <i>Payment Card Industry PIN Transaction Security, Point of Interaction</i>), y el manejo de los PIN y sus claves se rige por <b>PCI PIN Security</b>. El bloque de PIN, las claves y el HSM son tema de <a href="https://aaramirez.github.io/banca/21-criptografia-bancaria.html" target="_blank" rel="noopener">Cómo funciona un banco, cap. 21</a>; los estándares PCI, del <a href="https://aaramirez.github.io/banca/22-estandares-de-seguridad.html" target="_blank" rel="noopener">cap. 22</a>.</p><p>El EPP del <code>147</code> está aprobado PCI PTS POI. Por eso cambiar un teclado no es un repuesto cualquiera: el nuevo llega sin claves y hay que cargarlas antes de que atienda.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Busca un teclado cifrado aprobado</h3></div><p>El <b>PCI SSC</b> (<i>Security Standards Council</i>, el consejo que mantiene los estándares PCI) publica la lista de dispositivos aprobados, sin registro. Abre la <a href="https://listings.pcisecuritystandards.org/assessors_and_solutions/pin_transaction_devices" target="_blank" rel="noopener">lista de dispositivos PTS aprobados</a> y acepta el aviso de uso.</p><ol class="steps"><li><span>Busca el nombre de un fabricante de cajeros o de terminales que conozcas, o filtra por el tipo de aprobación <b>EPP</b>.</span></li><li><span>Elige una fila y anota la versión de la norma y la fecha en que vence la aprobación.</span></li><li><span>Compara con otra fila del mismo fabricante.</span></li></ol><p><b>Qué observar:</b> cada aprobación es de un modelo concreto, con una versión de <i>hardware</i> y de <i>firmware</i> (el programa grabado en el aparato), y <b>vence</b>. «Tiene EPP certificado» no basta: pregunta cuál modelo, cuál versión y hasta cuándo.</p></div></section>
+<section><h2>Pantalla, impresora de recibos y diario, cámaras y sensores</h2><div class="prose"><p>Alrededor del dinero hay piezas que informan, dejan constancia y vigilan.</p><div class="tbl"><table><thead><tr><th>Pieza</th><th>En el <code>147</code></th><th>Para qué sirve</th></tr></thead><tbody><tr><td><b>Pantalla</b></td><td>táctil, de 15 pulgadas, con <b>teclas de función</b> (<i>function keys</i>) a los lados</td><td>guiar la operación; las teclas sirven cuando el tacto falla</td></tr><tr><td><b>Impresora de recibos</b> (<i>receipt printer</i>)</td><td>térmica</td><td>el comprobante del cliente</td></tr><tr><td><b>Diario electrónico</b> (<i>electronic journal</i>)</td><td>archivo, sin papel</td><td>registro de cada paso; la prueba en un reclamo</td></tr><tr><td><b>Cámaras</b></td><td>tres: rostro, ranura de tarjeta y boca de billetes</td><td>investigar fraude y reclamos</td></tr><tr><td><b>Audífonos</b></td><td>toma para escuchar la pantalla</td><td>uso por personas ciegas</td></tr><tr><td><b>Sensores</b></td><td>puerta, vibración, inclinación y temperatura de la bóveda</td><td>alertar de un ataque o una avería</td></tr></tbody></table></div><p>El <b>entintado</b> (<i>ink staining</i>) completa la vigilancia: si alguien fuerza un casete, un dispositivo mancha los billetes de tinta, que así pierden valor para el ladrón. El Banco Central Europeo pide <b>no aceptar</b> billetes manchados de tinta, porque probablemente fueron robados.</p><p>La impresora y el diario no son lo mismo: el recibo es para el cliente y puede faltar (papel agotado) sin que el retiro se detenga. El diario es para el banco y el <a href="12-reclamos-y-fraude.html">capítulo 12</a> muestra cuánto pesa.</p></div></section>
+<section><h2>La bóveda y sus niveles de resistencia certificados</h2><div class="prose"><p>La <b>bóveda</b> (<i>safe</i>) es una caja fuerte de acero donde viven el dispensador y el efectivo. No se mide «por el grosor que parece»: hay ensayos de laboratorio. En Europa se usa la norma <b>EN 1143-1</b>, que clasifica cajas fuertes (incluidas las de cajeros) por <b>grados de resistencia</b> (<i>resistance grades</i>): en un ensayo con herramientas, el equipo de prueba intenta abrir un acceso parcial y uno total, y el grado exige una resistencia mínima. Cuanto más alto el número romano, más resiste. Su edición vigente al escribir es la de 2019.</p><p>El <code>147</code> tiene una bóveda <b>EN 1143-1 de grado de resistencia IV</b>, con entintado en los casetes y los sensores de la tabla. En Estados Unidos, <b>UL 291</b> (<i>Automated Teller Systems</i>) es la norma de referencia para cajeros; separa niveles según si el cajero atiende en horario de oficina o las 24 horas. La certificación no dice que no se pueda abrir: dice que cuesta tiempo y herramientas, y ese tiempo es lo que permite a la alarma servir.</p></div><figure class="fig fig-mapa" id="02-diagrama-5"><div class="lienzo"><svg viewBox="0 0 480 330" role="img" aria-label="La bóveda y sus capas de protección, de fuera hacia dentro: el anclaje al piso, el acero certificado EN 1143-1 grado IV, los sensores de puerta, vibración, inclinación y temperatura y el entintado dentro de los casetes. Para abrirla en una visita hacen falta dos personas, el técnico y un custodio.">
+<defs><marker id="ca02-5-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="ca02-5-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="ca02-5-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="ca02-5-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="ca02-5-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="ca02-5-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="ca02-5-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="8" y="12" width="464" height="244" rx="8" class="d-sis"/>
+<text x="240" y="32" text-anchor="middle" class="t t-b" style="font-size:12px">Anclaje: no se puede levantar y llevar</text>
+<rect x="30" y="44" width="420" height="200" rx="8" class="c-fis"/>
+<text x="240" y="64" text-anchor="middle" class="t t-b" style="font-size:12px">Acero certificado: EN 1143-1, grado IV</text>
+<rect x="52" y="76" width="376" height="156" rx="8" class="c-tra"/>
+<text x="240" y="96" text-anchor="middle" class="t t-b" style="font-size:12px">Sensores que dan la alarma</text>
+<text x="240" y="114" text-anchor="middle" class="t" style="font-size:11px">puerta · vibración · inclinación · temperatura</text>
+<rect x="74" y="130" width="332" height="90" rx="8" class="caja"/>
+<text x="240" y="152" text-anchor="middle" class="t t-b" style="font-size:12px">Casetes C1 a C5 con entintado</text>
+<text x="240" y="172" text-anchor="middle" class="t" style="font-size:11px">si se fuerzan, la tinta mancha</text>
+<text x="240" y="188" text-anchor="middle" class="t" style="font-size:11px">los billetes</text>
+<rect x="22" y="272" width="130" height="44" rx="8" class="caja"/>
+<text x="87.0" y="291.5" text-anchor="middle" class="t t-b" style="font-size:12.5px">Técnico</text>
+<text x="87.0" y="306.5" text-anchor="middle" class="t" style="font-size:11px">no abre solo</text>
+<rect x="328" y="272" width="130" height="44" rx="8" class="caja"/>
+<text x="393.0" y="291.5" text-anchor="middle" class="t t-b" style="font-size:12.5px">Custodio</text>
+<text x="393.0" y="306.5" text-anchor="middle" class="t" style="font-size:11px">segunda persona</text>
+<path d="M154 294 L326 294" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#ca02-5-g)" marker-start="url(#ca02-5-g)"/>
+<text x="240" y="287" text-anchor="middle" class="t t-b" style="font-size:12px">control dual</text>
+</svg></div><figcaption><b>La bóveda y lo que la rodea.</b> Las capas que un ladrón tiene que vencer: el anclaje al piso, el acero, los sensores que dan la alarma y la tinta que arruina el botín. Para abrirla en una visita normal hacen falta dos personas.</figcaption></figure><div class="prose"><p>El <b>control dual</b> (<i>dual control</i>) es la regla de que nadie, ni el técnico, abre la bóveda solo: necesita a un segundo custodio. Así se protege el dinero y también a quien lo maneja, porque nadie puede acusarlo de haber actuado sin testigo.</p><p>La visita del jueves sigue este orden:</p></div><figure class="fig fig-flujo" id="02-diagrama-6"><div class="lienzo"><svg viewBox="0 0 480 430" role="img" aria-label="Flujo de la instalación del cajero en seis pasos: anclar al piso, abrir la bóveda con dos personas, instalar y conectar los módulos, encender y revisar cada aparato, prueba de dispensado con billetes de prueba y retirar los billetes de prueba y cuadrar. Si no cuadra, se revisa antes de seguir.">
+<defs><marker id="ca02-6-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="ca02-6-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="ca02-6-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="ca02-6-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="ca02-6-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="ca02-6-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="ca02-6-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="70" y="10" width="340" height="50" rx="8" class="c-fis"/>
+<text x="240.0" y="32.5" text-anchor="middle" class="t t-b" style="font-size:12.5px">Anclar al piso</text>
+<text x="240.0" y="47.5" text-anchor="middle" class="t" style="font-size:11px">antes de cualquier otra cosa</text>
+<circle cx="48" cy="35" r="9" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6"/>
+<text x="48" y="39" text-anchor="middle" class="t t-b" style="font-size:11px">1</text>
+<path d="M240 62 L240 78" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#ca02-6-g)"/>
+<rect x="70" y="80" width="340" height="50" rx="8" class="c-fis"/>
+<text x="240.0" y="102.5" text-anchor="middle" class="t t-b" style="font-size:12.5px">Abrir la bóveda</text>
+<text x="240.0" y="117.5" text-anchor="middle" class="t" style="font-size:11px">técnico más un custodio (control dual)</text>
+<circle cx="48" cy="105" r="9" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6"/>
+<text x="48" y="109" text-anchor="middle" class="t t-b" style="font-size:11px">2</text>
+<path d="M240 132 L240 148" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#ca02-6-g)"/>
+<rect x="70" y="150" width="340" height="50" rx="8" class="c-tra"/>
+<text x="240.0" y="172.5" text-anchor="middle" class="t t-b" style="font-size:12.5px">Instalar y conectar módulos</text>
+<text x="240.0" y="187.5" text-anchor="middle" class="t" style="font-size:11px">dispensador, lector, EPP, impresora, cámaras</text>
+<circle cx="48" cy="175" r="9" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6"/>
+<text x="48" y="179" text-anchor="middle" class="t t-b" style="font-size:11px">3</text>
+<path d="M240 202 L240 218" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#ca02-6-g)"/>
+<rect x="70" y="220" width="340" height="50" rx="8" class="c-red"/>
+<text x="240.0" y="242.5" text-anchor="middle" class="t t-b" style="font-size:12.5px">Encender y revisar cada aparato</text>
+<text x="240.0" y="257.5" text-anchor="middle" class="t" style="font-size:11px">computadora, sensores y comunicaciones</text>
+<circle cx="48" cy="245" r="9" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6"/>
+<text x="48" y="249" text-anchor="middle" class="t t-b" style="font-size:11px">4</text>
+<path d="M240 272 L240 288" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#ca02-6-g)"/>
+<rect x="70" y="290" width="340" height="50" rx="8" class="c-enl"/>
+<text x="240.0" y="312.5" text-anchor="middle" class="t t-b" style="font-size:12.5px">Prueba de dispensado</text>
+<text x="240.0" y="327.5" text-anchor="middle" class="t" style="font-size:11px">5 billetes de prueba de C1 a C4</text>
+<circle cx="48" cy="315" r="9" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6"/>
+<text x="48" y="319" text-anchor="middle" class="t t-b" style="font-size:11px">5</text>
+<path d="M240 342 L240 358" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#ca02-6-g)"/>
+<rect x="70" y="360" width="340" height="50" rx="8" class="c-apl"/>
+<text x="240.0" y="382.5" text-anchor="middle" class="t t-b" style="font-size:12.5px">Retirar pruebas y cuadrar</text>
+<text x="240.0" y="397.5" text-anchor="middle" class="t" style="font-size:11px">boca + C5 = lo que salió de los casetes</text>
+<circle cx="48" cy="385" r="9" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6"/>
+<text x="48" y="389" text-anchor="middle" class="t t-b" style="font-size:11px">6</text>
+</svg></div><figcaption><b>La instalación del <code>147</code>.</b> De las 09:00 en adelante, en orden. El cajero no atiende hasta que la prueba de dispensado cuadra y los billetes de prueba se retiran.</figcaption></figure><div class="prose"><p>Para la prueba, Gerónimo pide 5 billetes de cada casete (C1 a C4): 20 en total. En una recogida del C3 salen dos billetes pegados: los dos van al C5 y se toma otro, que es exactamente lo que debe pasar. Al final, 20 billetes en la boca más 2 en el C5 son los 22 que salieron de los casetes. Gerónimo los retira y deja los casetes vacíos. La primera carga de dinero de verdad la trae Custodia Blindada antes de la apertura.</p></div><div class="ml"><b>En la práctica</b><p>Antes de pedir un técnico, di qué mitad falla: si es la de arriba (pantalla, lector, impresora, computadora), muchas veces se resuelve con un reinicio a distancia o un cambio de papel; si es la de abajo (dispensador, casetes, rechazo), casi siempre hay que ir y abrir la bóveda con dos personas. Esa diferencia cambia el tiempo de respuesta y el costo.</p></div><div class="prose"><p><b>Lo que te llevas:</b> El cajero junta dos mundos: una computadora común que se puede atacar y una caja fuerte que hay que abrir para robar; la seguridad cuida los dos.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué hay en la zona superior y en la inferior del cajero?</summary><p>Arriba, la computadora y lo que toca el cliente; abajo, en la bóveda, el dispensador, los casetes y el rechazo.</p></details><details><summary>¿Para qué sirve la detección de dobles?</summary><p>Para no entregar dos billetes pegados contando uno: se rechazan al C5 y se recoge otro.</p></details><details><summary>¿Qué va al casete C5?</summary><p>Billetes dobles o dañados, los retraídos porque el cliente no los tomó y los depósitos no aptos para reciclar.</p></details><details><summary>¿Qué parte del cajero ve el PIN en claro?</summary><p>Solo el EPP, por dentro; la computadora recibe el PIN ya cifrado.</p></details><details><summary>¿Por qué el cambio de un EPP no es un repuesto cualquiera?</summary><p>Llega sin claves y hay que cargarlas de forma segura antes de que atienda.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Cómo mide el grosor de un billete un sensor?<small>Pista: busca «banknote thickness sensor».</small></li><li>¿Quién actualiza el firmware de un dispensador y cómo se comprueba que es auténtico?<small>Pista: busca «ATM dispenser firmware update».</small></li><li>¿Qué diferencia hay entre los ensayos de herramientas y los de explosivos en cajas fuertes?<small>Pista: busca «EN 1143-1 EX».</small></li><li>¿Qué hace un banco central con los billetes entintados que llegan de buena fe?<small>Pista: busca «ink-stained banknotes».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://www.pcisecuritystandards.org/standards/pts-poi/" target="_blank" rel="noopener">PCI SSC: estándar PTS POI (inglés) <small>norma</small></a><a class="vid" href="https://www.pcisecuritystandards.org/standards/pin-security/" target="_blank" rel="noopener">PCI SSC: estándar PIN Security (inglés) <small>norma</small></a><a class="vid" href="https://knowledge.bsigroup.com/products/secure-storage-units-requirements-classification-and-methods-of-test-for-resistance-to-burglary-safes-atm-safes-strongroom-doors-and-strongrooms" target="_blank" rel="noopener">BSI: EN 1143-1, cajas fuertes y cajas de cajeros (inglés) <small>norma</small></a><a class="vid" href="https://www.shopulstandards.com/ProductDetail.aspx?productId=UL291" target="_blank" rel="noopener">UL 291: Automated Teller Systems (inglés) <small>norma</small></a><a class="vid" href="https://www.ecb.europa.eu/euro/banknotes/ink-stained/html/index.es.html" target="_blank" rel="noopener">Banco Central Europeo: billetes manchados de tinta <small>lectura</small></a><a class="vid" href="https://learn.microsoft.com/en-us/lifecycle/products/windows-10-iot-enterprise-ltsc-2021" target="_blank" rel="noopener">Microsoft: ciclo de vida de Windows 10 IoT Enterprise LTSC 2021 (inglés) <small>documentación</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  // id, etiqueta, x, y, ancho, alto, qué hace, falla típica, efecto, explicación
+  const P=[
+    ['pant','Pantalla táctil',14,14,160,56,'Muestra las instrucciones y recibe los toques.','Se apaga, se raya o deja de reconocer el dedo.','no','Sin ver la pantalla el cliente no puede seguir: el cajero se pone fuera de servicio.'],
+    ['fdk','Teclas de función',184,14,80,56,'Botones junto a la pantalla que eligen opciones.','Una tecla se hunde o no responde.','lim','Con el tacto de la pantalla se puede seguir; algunas personas que dependen de las teclas quedan sin opción.'],
+    ['cam','Cámaras',274,14,72,56,'Graban el rostro, la ranura y la boca de billetes.','Lente sucia, tapada o sin grabar.','lim','El retiro sale, pero sin la evidencia visual. El banco puede decidir cerrar el cajero.'],
+    ['lec','Lector de tarjetas',14,80,120,50,'Lee el chip y la banda; este es motorizado y tiene antiskimming.','Se atasca una tarjeta o hay suciedad.','lim','Queda el lector sin contacto: algunas tarjetas pueden retirar, otras no.'],
+    ['sc','Sin contacto',140,80,82,50,'Lee la tarjeta o el teléfono a unos centímetros.','Antena averiada.','si','La tarjeta se puede insertar en el lector motorizado.'],
+    ['imp','Impresora',228,80,118,50,'Imprime el recibo del cliente.','Sin papel o atasco de papel.','lim','El dinero sale, sin recibo de papel; conviene avisar antes de empezar.'],
+    ['epp','EPP (teclado)',14,140,110,42,'Recibe el PIN y lo cifra dentro de sí mismo.','Manipulación detectada: borra sus claves.','no','Sin PIN no hay autorización del retiro con tarjeta.'],
+    ['boca','Boca de billetes',130,140,120,42,'Obturador por donde salen y entran los billetes.','Se traba o alguien la obstruye.','no','El dinero no puede llegar al cliente.'],
+    ['fib','Enlace de fibra',256,140,90,42,'El camino principal hacia el banco.','Cae el enlace del centro comercial.','si','El respaldo por datos móviles toma el relevo.'],
+    ['pc','Computadora',14,192,332,34,'Ejecuta la aplicación: habla con el host y con cada aparato.','El programa se cuelga o falla el disco.','no','Sin computadora nada se coordina.'],
+    ['dis','Dispensador',14,270,190,44,'Recoge, mide, cuenta y apila los billetes.','Atasco mecánico.','no','Si el mecanismo común se detiene, no sale ningún billete.'],
+    ['sen','Sensores de bóveda',212,270,134,44,'Puerta, vibración, inclinación y temperatura.','Sensor desconectado o falsa alarma.','si','El dinero sigue saliendo, pero nadie se enteraría de un golpe o de una puerta abierta.'],
+    ['cas','Un casete de billetes',14,324,190,44,'Guarda billetes de una denominación (C1 a C4).','Se atasca o se vacía.','lim','Los otros casetes siguen; cambian los montos que se pueden armar.'],
+    ['rec','Casete C5 lleno',212,324,134,44,'Recibe billetes dobles, dañados o retraídos.','Se llena y no cabe un rechazo más.','no','El dispensador no puede rechazar y deja de entregar hasta que lo vacíen.'],
+    ['dep','Módulo de depósito',14,378,332,40,'Recibe y valida los billetes que entran (cap. 3).','Billete doblado atascado al entrar.','si','El retiro no lo usa. Si el cajero recicla, hay menos billetes que volver a sacar.']
+  ];
+  const svg=$('#ca02a-s'),sel=$('#ca02a-l');const ns='http://www.w3.org/2000/svg';
+  const nom={si:'sale igual',lim:'sale, con limitaciones',no:'no sale'};
+  P.forEach((p,i)=>{
+    sel.add(new Option(p[1],i));
+    const g=document.createElementNS(ns,'g');g.setAttribute('class','ca02a-p');g.setAttribute('role','button');g.setAttribute('tabindex','0');g.setAttribute('aria-label',p[1]);
+    const r=document.createElementNS(ns,'rect');r.setAttribute('x',p[2]);r.setAttribute('y',p[3]);r.setAttribute('width',p[4]);r.setAttribute('height',p[5]);r.setAttribute('rx',6);
+    const t=document.createElementNS(ns,'text');t.setAttribute('x',p[2]+p[4]/2);t.setAttribute('y',p[3]+p[5]/2+4);t.setAttribute('text-anchor','middle');
+    let et=p[1];if(p[4]<95&&et.indexOf(' ')>0){const w=et.split(' ');t.setAttribute('y',p[3]+p[5]/2-3);
+      [w[0],w.slice(1).join(' ')].forEach((s,k)=>{const ts=document.createElementNS(ns,'tspan');ts.setAttribute('x',p[2]+p[4]/2);ts.setAttribute('dy',k?14:0);ts.textContent=s;t.appendChild(ts);});}
+    else t.textContent=et;
+    g.append(r,t);svg.appendChild(g);
+    const go=()=>elegir(i);g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});
+  });
+  let cur=0,vistas=new Set();
+  function elegir(i){
+    cur=i;sel.value=i;
+    [...svg.querySelectorAll('.ca02a-p')].forEach((g,k)=>g.setAttribute('aria-pressed',k===i?'true':'false'));
+    $('#ca02a-q').innerHTML='<span><b>'+P[i][1]+'</b>: '+P[i][6]+'</span><span>Falla típica: '+P[i][7]+'</span><span>Si falla, ¿qué pasa con un retiro con tarjeta?</span>';
+    $('#ca02a-o').innerHTML='<span>Elige una respuesta.</span>';
+  }
+  sel.addEventListener('change',()=>elegir(+sel.value));
+  $('#ca02a-b').addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    const p=P[cur],ok=b.dataset.r===p[8];vistas.add(cur);
+    $('#ca02a-o').innerHTML='<span class="'+(ok?'ok':'warn')+'">'+(ok?'Acertaste':'No exactamente')+': el retiro '+nom[p[8]]+'.</span><span>'+p[9]+'</span><span>Piezas respondidas: '+vistas.size+' de '+P.length+'.</span>';
+  });
+  elegir(0);
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const CAS={10:'C1',20:'C2'};
+  function pasos(){
+    const plan=$('#ca02b-p').value.split(',').map(Number),f=$('#ca02b-f').value,k=+$('#ca02b-k').value;
+    const P=[];let salen=0,c5=0,pila=[],n=0,total=plan.reduce((a,b)=>a+b,0);
+    P.push({t:'El host ordena entregar '+total+': '+resumen(plan)+'.',en:'',v:null,salen,c5,pila:[]});
+    plan.forEach((v,i)=>{
+      let falla=(f!=='no'&&i+1===k)?f:null;
+      const uno=(mal)=>{
+        n++;const q=mal==='dob'?2:1;salen+=q;
+        P.push({t:'Recogida '+n+': '+(mal==='dob'?'dos billetes de '+v+' salen pegados':'un billete de '+v)+' del casete '+CAS[v]+'.',en:'cas',v,q,mal,salen,c5,pila:pila.slice()});
+        P.push({t:'Sensor de grosor: '+(mal==='dob'?'grosor 2 veces el normal: son dos.':mal==='dan'?'grosor irregular: el billete está dañado.':'grosor normal: es uno.'),en:'sen',v,q,mal,salen,c5,pila:pila.slice()});
+        if(mal){c5+=q;P.push({t:(mal==='dob'?'Los dos billetes van':'El billete va')+' al casete de rechazo C5. No se cuenta para el retiro y se recoge otro.',en:'c5',v,q,mal,salen,c5,pila:pila.slice()});}
+        else{pila.push(v);P.push({t:'Cuenta: '+pila.length+' de '+plan.length+'. El billete pasa a la pila.',en:'pila',v,q,salen,c5,pila:pila.slice()});}
+      };
+      if(falla){uno(falla);}
+      uno(null);
+    });
+    P.push({t:'La pila se cuenta otra vez: '+pila.length+' billetes por '+total+'. Se abre el obturador.',en:'boca',salen,c5,pila:pila.slice()});
+    P.push({t:'El cliente toma el dinero. Fin: salieron '+salen+' billetes de los casetes = '+pila.length+' entregados + '+c5+' en el C5.',en:'fin',salen,c5,pila:[],fin:true});
+    return P;
+  }
+  function resumen(a){return [20,10].map(v=>{const n=a.filter(x=>x===v).length;return n?n+' de '+v:'';}).filter(Boolean).join(' y ');}
+  let P=[],i=0;
+  const R=(x,y,w,h,on,cl)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="8" class="'+(cl||'ca02b-c')+(on?' ca02b-on':'')+'"/>';
+  const T=(x,y,s,cl)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle"'+(cl?' class="'+cl+'"':'')+'>'+s+'</text>';
+  const billete=(x,y,v,mal)=>'<rect x="'+x+'" y="'+y+'" width="44" height="20" rx="3" class="'+(mal?'ca02b-bad':'ca02b-n')+'"/>'+T(x+22,y+15,v);
+  function draw(){
+    const p=P[i];let h='';
+    h+=R(8,10,110,60,p.en==='cas')+T(63,35,'Casetes')+T(63,55,'C1 · C2','ca02b-m');
+    h+=R(130,10,100,60,p.en==='sen')+T(180,35,'Sensor de')+T(180,55,'grosor');
+    h+=R(242,10,110,60,p.en==='c5')+T(297,35,'C5 rechazo')+T(297,57,p.c5+(p.c5===1?' billete':' billetes'),'ca02b-m');
+    h+='<path d="M120 40 L128 40 M232 40 L240 40 M180 72 L180 108" style="stroke:var(--muted);stroke-width:2;fill:none"/>';
+    h+=R(80,110,200,110,p.en==='pila')+T(180,130,'Pila de entrega: '+p.pila.length);
+    p.pila.forEach((v,j)=>{h+=billete(96+(j%3)*58,140+Math.floor(j/3)*32,v);});
+    h+='<path d="M180 222 L180 248" style="stroke:var(--muted);stroke-width:2;fill:none"/>';
+    h+=R(80,250,200,40,p.en==='boca'||p.en==='fin')+T(180,275,p.en==='boca'?'Boca abierta: tome su dinero':p.en==='fin'?'Boca cerrada':'Obturador cerrado');
+    h+=T(180,315,'Salidos de los casetes: '+p.salen,'ca02b-m');
+    if(p.en==='cas'){for(let q=0;q<p.q;q++)h+=billete(20+q*5,72+q*4,p.v,p.mal);}
+    if(p.en==='sen'){for(let q=0;q<p.q;q++)h+=billete(158+q*5,72+q*4,p.v,p.mal);}
+    if(p.en==='c5'){for(let q=0;q<p.q;q++)h+=billete(275+q*5,72+q*4,p.v,p.mal);}
+    $('#ca02b-s').innerHTML=h;
+    let o='<span class="big">Paso '+(i+1)+' de '+P.length+'</span><span>'+p.t+'</span>';
+    if(p.fin){
+      const a=$('#ca02b-a').value,b=$('#ca02b-b').value;
+      o+='<span>'+(a===''||b===''?'No anotaste las dos apuestas.':(+a===p.salen&&+b===p.c5?'<b>Acertaste las dos.</b>':'Apostaste '+(+a)+' y '+(+b)+'; fueron '+p.salen+' y '+p.c5+'.'))+'</span>';
+    }
+    $('#ca02b-o').innerHTML=o;
+    $('#ca02b-n').disabled=i===P.length-1;
+  }
+  function reiniciar(){P=pasos();i=0;draw();}
+  $('#ca02b-n').addEventListener('click',()=>{i=Math.min(P.length-1,i+1);draw();});
+  $('#ca02b-r').addEventListener('click',()=>{$('#ca02b-a').value='';$('#ca02b-b').value='';reiniciar();});
+  ['ca02b-p','ca02b-f','ca02b-k'].forEach(x=>$('#'+x).addEventListener('change',reiniciar));
+  reiniciar();
+})();
+</script>
+</body>
+</html>

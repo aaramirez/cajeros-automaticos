@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>XFS · Cajeros automáticos · Cajeros automáticos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="El cajero automático de punta a punta, contado para cualquier área: el *hardware*, los depósitos y el reciclaje de billetes, CEN/XFS y el *software* del cajero, el retiro paso a paso, la red de cajeros, el monitoreo del parque, el abastecimiento de efectivo y los ataques físicos y lógicos, del *skimming* al *jackpotting*.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="xfs">
+<header class="topbar"><a class="brand" href="index.html">Cajeros <b>automáticos</b></a><span class="eyebrow">Curso visual e interactivo · Banca y finanzas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 04 DE 12</span><h1>CEN/XFS: un idioma común para el <i>hardware</i> de cualquier fabricante</h1><p class="lede">Viernes. Antes de que el cajero nuevo atienda a nadie, el equipo del banco y el técnico del fabricante le piden al dispensador que entregue billetes de mentira, que los presente, que los recoja. Hablan en un idioma que sirve para cualquier marca.</p><p class="descargas"><a href="04-xfs.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Viernes 2 de julio de 2027. El <code>BEJ00147</code> está anclado y armado desde ayer, pero todavía no atiende. En Los Apamates, el equipo de cajeros de Banco Ejemplo y <b>Gerónimo Chacín</b>, de Metalcaja, prueban los <b>proveedores de servicio</b> del MX-500 con la aplicación que usará el banco, antes de conectarlo. Abren el dispensador, preguntan su estado, le piden billetes de prueba, los presentan y los retiran.</p><p>Eleonora Urbina pregunta lo de fondo: «El año que viene podríamos comprar cajeros de otra marca. ¿Tendremos que reescribir la aplicación?». Este capítulo contesta.</p></div><div class="analogia"><b>Imagínalo así</b><p>El <b>enchufe universal</b> de viaje. Tu cargador no sabe si la pared es de un hotel o de un aeropuerto: el adaptador hace que ambas parezcan iguales. La aplicación del cajero es el cargador; la capa XFS, el adaptador; cada fabricante trae su pared.</p></div></section>
+<section><h2>La analogía del enchufe universal: la aplicación no sabe de qué marca es el dispensador</h2><div class="prose"><p>Cada fabricante tiene su propio motor, sus propios sensores y su propio programa para moverlos. Sin una capa común, un banco con cajeros de Metalcaja y de Cofre Digital tendría que escribir y certificar <b>una aplicación distinta por marca</b>, y cada vez que comprara otra, empezar de nuevo.</p><p><b>CEN/XFS</b> (<i>eXtensions for Financial Services</i>, extensiones para servicios financieros) es la solución: una especificación del <b>CEN</b> (<i>Comité Européen de Normalisation</i>, Comité Europeo de Normalización), publicada como acuerdos de taller o <b>CWA</b> (<i>CEN Workshop Agreement</i>). La generación 3.x es el <b>CWA 16926</b>; los documentos de la versión 3.40 son de 2020. El <a href="https://aaramirez.github.io/banca/14-cajeros-automaticos.html" target="_blank" rel="noopener">capítulo 14 de Banca</a> la presenta; aquí se abre por dentro.</p><p>La aplicación pide cosas genéricas («dispensa», «imprime», «lee la tarjeta») y un programa del fabricante las traduce a motores y sensores. La aplicación multimarca del curso habla <b>XFS 3.x</b> con el MX-500; el cajero también trae XFS4IoT, que el banco todavía no usa.</p></div></section>
+<section><h2>La arquitectura: aplicación, administrador XFS y proveedores de servicio de cada fabricante</h2><div class="prose"><p>Hay cuatro piezas, de arriba abajo:</p><div class="tbl"><table><thead><tr><th>Pieza</th><th>Quién la pone</th><th>Qué hace</th></tr></thead><tbody><tr><td><b>Aplicación</b> (<i>application</i>)</td><td>el banco o su proveedor</td><td>decide las pantallas y pide operaciones</td></tr><tr><td><b>Administrador XFS</b> (<i>XFS Manager</i>, al que Banca llama gestor)</td><td>una implementación del estándar en el cajero</td><td>recibe cada pedido y lo dirige al proveedor correcto</td></tr><tr><td><b>Proveedor de servicio</b> (<i>Service Provider</i>, <b>SP</b>)</td><td>el fabricante del dispositivo</td><td>conoce el <i>hardware</i> y lo maneja</td></tr><tr><td><b>Dispositivo</b></td><td>el fabricante</td><td>motores, sensores, cabezales</td></tr></tbody></table></div><p>La aplicación no llama al proveedor: le habla al administrador con funciones llamadas la <b>API</b> (<i>Application Programming Interface</i>, interfaz de programación de aplicaciones). El administrador habla con el proveedor a través de la <b>SPI</b> (<i>Service Provider Interface</i>, interfaz del proveedor de servicio). Ambas son parte de la norma.</p><p>La aplicación no dice «dispensador de Metalcaja»; usa un <b>nombre lógico</b> (<i>logical service name</i>) que está en la configuración de Windows, por ejemplo <code>DISP1</code> (un nombre de ejemplo). La configuración indica qué programa atiende a ese nombre. Cambiar de fabricante es, en buena parte, cambiar esa configuración.</p></div><figure class="fig fig-capas" id="04-diagrama-1"><div class="lienzo"><svg viewBox="0 0 560 400" role="img" aria-label="Capas de XFS 3.x: la aplicación pide por la API al administrador XFS, que busca el nombre lógico en la configuración de Windows y llama por la SPI al proveedor de servicio de cada fabricante, que maneja el aparato.">
+<defs><marker id="ca04-1-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="ca04-1-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="ca04-1-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker></defs>
+<rect x="60" y="8" width="440" height="48" rx="8" class="c-apl"/>
+<text x="280.0" y="28.1" text-anchor="middle" class="t t-b" style="font-size:13px">Aplicación del banco</text>
+<text x="280.0" y="45.0" text-anchor="middle" class="t" style="font-size:12px">pide «dispensa», «imprime», «lee la tarjeta»</text>
+<text x="290" y="76" text-anchor="start" class="t t-m" style="font-size:11px">API</text>
+<path d="M280 56 L280 86" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#ca04-1-apl)"/>
+<rect x="60" y="88" width="440" height="48" rx="8" class="c-tra"/>
+<text x="280.0" y="108.0" text-anchor="middle" class="t t-b" style="font-size:13px">Administrador XFS</text>
+<text x="280.0" y="125.0" text-anchor="middle" class="t" style="font-size:12px">dirige cada pedido por nombre lógico</text>
+<rect x="60" y="148" width="440" height="34" rx="8" class="caja"/>
+<text x="280.0" y="169.2" text-anchor="middle" class="t" style="font-size:12px">Configuración de Windows: DISP1 = proveedor de Metalcaja</text>
+<text x="290" y="204" text-anchor="start" class="t t-m" style="font-size:11px">SPI</text>
+<path d="M280 182 L280 218" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#ca04-1-tra)"/>
+<rect x="20" y="222" width="162" height="52" rx="8" class="c-enl"/>
+<text x="101.0" y="244.2" text-anchor="middle" class="t t-b" style="font-size:12px">SP dispensador</text>
+<text x="101.0" y="260.2" text-anchor="middle" class="t" style="font-size:11px">del fabricante</text>
+<path d="M101 274 L101 318" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#ca04-1-enl)"/>
+<rect x="198" y="222" width="162" height="52" rx="8" class="c-enl"/>
+<text x="279.0" y="244.2" text-anchor="middle" class="t t-b" style="font-size:12px">SP lector</text>
+<text x="279.0" y="260.2" text-anchor="middle" class="t" style="font-size:11px">del fabricante</text>
+<path d="M279 274 L279 318" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#ca04-1-enl)"/>
+<rect x="376" y="222" width="162" height="52" rx="8" class="c-enl"/>
+<text x="457.0" y="244.2" text-anchor="middle" class="t t-b" style="font-size:12px">SP impresora</text>
+<text x="457.0" y="260.2" text-anchor="middle" class="t" style="font-size:11px">del fabricante</text>
+<path d="M457 274 L457 318" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#ca04-1-enl)"/>
+<rect x="20" y="320" width="162" height="44" rx="8" class="c-fis"/>
+<text x="101.0" y="346.2" text-anchor="middle" class="t t-b" style="font-size:12px">Dispensador</text>
+<rect x="198" y="320" width="162" height="44" rx="8" class="c-fis"/>
+<text x="279.0" y="346.2" text-anchor="middle" class="t t-b" style="font-size:12px">Lector de tarjetas</text>
+<rect x="376" y="320" width="162" height="44" rx="8" class="c-fis"/>
+<text x="457.0" y="346.2" text-anchor="middle" class="t t-b" style="font-size:12px">Impresora</text>
+<text x="280" y="388" text-anchor="middle" class="t t-m" style="font-size:12px">de la línea del SP hacia abajo cambia con la marca</text>
+</svg></div><figcaption><b>Las capas de XFS 3.x.</b> La aplicación pide por un nombre lógico; el administrador busca en la configuración qué proveedor lo atiende; el proveedor mueve el aparato. Solo de la segunda línea para abajo hay cosas del fabricante.</figcaption></figure><div class="prose"><p>La conversación sigue un orden:</p><ol class="steps"><li><span><code>WFSStartUp</code>: la aplicación se presenta al administrador.</span></li><li><span><code>WFSOpen</code>: abre una sesión con un servicio por su nombre lógico y recibe un número de sesión.</span></li><li><span><code>WFSRegister</code>: pide que le avisen de los eventos.</span></li><li><span><code>WFSGetInfo</code>: pregunta (estado, capacidades, casetes) sin mover nada.</span></li><li><span><code>WFSExecute</code> o <code>WFSAsyncExecute</code>: ordena algo (dispensar, imprimir).</span></li><li><span><code>WFSLock</code> y <code>WFSUnlock</code>: reservan el dispositivo cuando varios programas lo comparten.</span></li><li><span><code>WFSClose</code>: cierra la sesión.</span></li></ol><p>La variante <b>asíncrona</b> (<code>WFSAsyncExecute</code>) devuelve enseguida un número de pedido y el resultado llega después como un <b>mensaje de Windows</b>. Así la pantalla no se congela mientras el motor trabaja. Por eso XFS 3.x está muy unido a Windows.</p></div></section>
+<section><h2>Clases de dispositivo: lector, dispensador, teclado, impresora, sensores</h2><div class="prose"><p>La norma agrupa los aparatos en <b>clases de servicio</b> (<i>service classes</i>). Cada clase define sus comandos, sus respuestas y sus eventos, y por eso se llaman igual en cualquier marca.</p><div class="tbl"><table><thead><tr><th>Clase</th><th>Significado</th><th>Aparato del <code>147</code></th></tr></thead><tbody><tr><td><b>IDC</b> (<i>Identification Card</i>)</td><td>tarjetas de identificación</td><td>lector de tarjetas</td></tr><tr><td><b>CDM</b> (<i>Cash Dispenser Module</i>)</td><td>dispensador de billetes</td><td>dispensador y casetes</td></tr><tr><td><b>CIM</b> (<i>Cash-In Module</i>)</td><td>módulo de ingreso de efectivo</td><td>aceptador y custodia</td></tr><tr><td><b>PIN</b> (<i>PIN Keypad</i>)</td><td>teclado del <b>PIN</b> (<i>Personal Identification Number</i>, número de identificación personal: la clave secreta)</td><td><b>EPP</b> (<i>Encrypting PIN Pad</i>, teclado cifrador)</td></tr><tr><td><b>PTR</b> (<i>Printer</i>)</td><td>impresora</td><td>recibos</td></tr><tr><td><b>SIU</b> (<i>Sensors and Indicators Unit</i>)</td><td>sensores e indicadores</td><td>puertas, vibración, luces</td></tr><tr><td><b>CAM</b> (<i>Camera</i>)</td><td>cámara</td><td>las tres cámaras</td></tr></tbody></table></div><p>Hay más: <b>TTU</b> (terminal de texto), <b>VDM</b> (<i>Vendor Dependent Mode</i>, el modo del técnico del fabricante), <b>IPM</b> (<i>Item Processing Module</i>, para cheques), <b>DEP</b> (depósito en sobre), <b>ALM</b> (alarmas), y lectores de códigos de barras o biométricos. Un aparato que hace varias cosas se presenta como varios servicios: el reciclador del <a href="03-depositos-y-reciclaje.html">capítulo 3</a> es un dispensador (CDM) y un aceptador (CIM) que comparten casetes, un <b>dispositivo compuesto</b> (<i>compound device</i>).</p><p>Ninguna máquina tiene que hacer todo. Cada clase declara sus <b>capacidades</b> (<i>capabilities</i>): si hay <b>apilador intermedio</b> (<i>intermediate stacker</i>, la zona donde esperan los billetes antes de salir), cuántos billetes se pueden entregar de una vez, si el obturador lo maneja el proveedor. Una aplicación seria <b>pregunta</b> antes de suponer.</p></div></section>
+<section><h2>Comandos, respuestas y eventos: pedir un retiro y enterarse de que se atascó</h2><div class="prose"><p>Aquí está el corazón. Un proveedor contesta de dos maneras:</p><ul><li>La <b>respuesta</b> de cada comando, con un <b>código</b> (<code>WFS_SUCCESS</code> es «bien»; un código <code>WFS_ERR_…</code> dice qué falló).</li><li>Los <b>eventos</b> (<i>events</i>), avisos que llegan sin que la respuesta se haya cerrado, o sin que nadie haya pedido nada.</li></ul><div class="tbl"><table><thead><tr><th>Tipo de evento</th><th>Prefijo</th><th>Cuándo llega</th></tr></thead><tbody><tr><td>De ejecución</td><td><code>WFS_EXEE_</code></td><td>mientras corre un comando (un casete da error)</td></tr><tr><td>De servicio</td><td><code>WFS_SRVE_</code></td><td>cambió algo del dispositivo (el cliente tomó los billetes)</td></tr><tr><td>De usuario</td><td><code>WFS_USRE_</code></td><td>se pide atención (un casete quedó bajo)</td></tr><tr><td>De sistema</td><td><code>WFS_SYSE_</code></td><td>pasa algo del sistema (un error del <i>hardware</i> o una aplicación que se desconectó)</td></tr></tbody></table></div><p>Para entregar 200 con dos billetes de 50 (del C4) y cinco de 20 (del C2), la aplicación hace así:</p></div><figure class="fig fig-flujo" id="04-diagrama-2"><div class="lienzo"><svg viewBox="0 0 600 478" role="img" aria-label="Secuencia de un retiro con XFS: la aplicación manda dispensar, el proveedor cuenta los billetes al apilador y responde WFS_SUCCESS, la aplicación manda presentar, el proveedor los saca, y cuando la clienta los toma llega el evento ITEMSTAKEN.">
+<defs><marker id="ca04-2-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="ca04-2-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="ca04-2-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="ca04-2-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="ca04-2-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<line x1="75" y1="54" x2="75" y2="470" class="vida"/>
+<line x1="225" y1="54" x2="225" y2="470" class="vida"/>
+<line x1="375" y1="54" x2="375" y2="470" class="vida"/>
+<line x1="525" y1="54" x2="525" y2="470" class="vida"/>
+<rect x="10.0" y="8" width="130" height="46" rx="8" class="c-apl"/>
+<text x="75.0" y="35.2" text-anchor="middle" class="t t-b" style="font-size:12px">Aplicación</text>
+<rect x="160.0" y="8" width="130" height="46" rx="8" class="c-tra"/>
+<text x="225.0" y="27.2" text-anchor="middle" class="t t-b" style="font-size:12px">Administrador</text>
+<text x="225.0" y="43.2" text-anchor="middle" class="t" style="font-size:11px">XFS</text>
+<rect x="310.0" y="8" width="130" height="46" rx="8" class="c-enl"/>
+<text x="375.0" y="27.2" text-anchor="middle" class="t t-b" style="font-size:12px">SP del</text>
+<text x="375.0" y="43.2" text-anchor="middle" class="t" style="font-size:11px">dispensador</text>
+<rect x="460.0" y="8" width="130" height="46" rx="8" class="c-fis"/>
+<text x="525.0" y="35.2" text-anchor="middle" class="t t-b" style="font-size:12px">Dispensador</text>
+<text x="150.0" y="78" text-anchor="middle" class="t" style="font-size:11.5px">① DISPENSE</text>
+<path d="M79 84 L221 84" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#ca04-2-apl)"/>
+<text x="300.0" y="111" text-anchor="middle" class="t" style="font-size:11.5px">② reenvía</text>
+<path d="M229 117 L371 117" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#ca04-2-tra)"/>
+<text x="450.0" y="144" text-anchor="middle" class="t" style="font-size:11.5px">③ recoge 2 y 5</text>
+<path d="M379 150 L521 150" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#ca04-2-enl)"/>
+<text x="450.0" y="177" text-anchor="middle" class="t" style="font-size:11.5px">④ apilados</text>
+<path d="M521 183 L379 183" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca04-2-g)"/>
+<text x="225.0" y="210" text-anchor="middle" class="t" style="font-size:11.5px">⑤ respuesta WFS_SUCCESS</text>
+<path d="M371 216 L79 216" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca04-2-g)"/>
+<text x="150.0" y="243" text-anchor="middle" class="t" style="font-size:11.5px">⑥ PRESENT</text>
+<path d="M79 249 L221 249" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#ca04-2-apl)"/>
+<text x="300.0" y="276" text-anchor="middle" class="t" style="font-size:11.5px">⑦ reenvía</text>
+<path d="M229 282 L371 282" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#ca04-2-tra)"/>
+<text x="450.0" y="309" text-anchor="middle" class="t" style="font-size:11.5px">⑧ abre y presenta</text>
+<path d="M379 315 L521 315" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#ca04-2-enl)"/>
+<text x="225.0" y="342" text-anchor="middle" class="t" style="font-size:11.5px">⑨ respuesta WFS_SUCCESS</text>
+<path d="M371 348 L79 348" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca04-2-g)"/>
+<rect x="314.0" y="367" width="272.0" height="26" rx="6" class="caja"/>
+<text x="450.0" y="384" text-anchor="middle" class="t" style="font-size:11px">la clienta los toma</text>
+<text x="450.0" y="408" text-anchor="middle" class="t" style="font-size:11.5px">⑩ boca vacía</text>
+<path d="M521 414 L379 414" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca04-2-g)"/>
+<text x="225.0" y="441" text-anchor="middle" class="t" style="font-size:11.5px">⑪ evento ITEMSTAKEN</text>
+<path d="M371 447 L79 447" style="fill:none;stroke:var(--warm);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca04-2-warm)"/>
+</svg></div><figcaption><b>Un retiro que sale bien.</b> Dispensar deja los billetes en el apilador intermedio; presentar los lleva a la boca; que el cliente los tome llega como evento, no como respuesta.</figcaption></figure><div class="prose"><p>Dos comandos separan <b>preparar</b> de <b>entregar</b>: <code>WFS_CMD_CDM_DISPENSE</code> con <code>bPresent</code> en falso cuenta los billetes y los deja esperando dentro; <code>WFS_CMD_CDM_PRESENT</code> los presenta en la boca. El aviso de que la clienta los tomó es <code>WFS_SRVE_CDM_ITEMSTAKEN</code>. Si la clienta no los toma, la aplicación puede mandar <code>WFS_CMD_CDM_RETRACT</code> y los billetes se guardan dentro (<a href="06-el-retiro-paso-a-paso.html">capítulo 6</a>).</p><p>Un dispensador sin apilador intermedio ignora <code>bPresent</code> y entrega en el mismo paso: por eso preguntar las capacidades importa.</p><p>Antes de leer qué pasa cuando algo falla, pruébalo y apuesta.</p></div><div class="lab" id="04-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Habla con el dispensador</h3></div><p class="hint">Manda comandos XFS a un dispensador simulado del <code>147</code>. Antes de provocar un atasco, apuesta qué código llegará. Prueba también a dispensar sin abrir la sesión o a presentar sin haber dispensado.</p><style>
+[id="04-lab-1"] select{font:500 .86rem var(--f-display);padding:4px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;max-width:100%}
+[id="04-lab-1"] .ca04a-est{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:8px}
+[id="04-lab-1"] .ca04a-c{border:1.5px solid var(--line);border-radius:10px;background:var(--card);padding:6px 10px;font:500 .84rem var(--f-mono);overflow-wrap:anywhere}
+[id="04-lab-1"] .ca04a-c b{display:block;font:700 .8rem var(--f-display)}
+[id="04-lab-1"] .ca04a-log{font:500 .78rem var(--f-mono);background:var(--paper);border-radius:8px;padding:8px 10px;max-height:300px;overflow:auto;overflow-wrap:anywhere}
+[id="04-lab-1"] .ca04a-ev{color:var(--c-enl)}
+[id="04-lab-1"] .ca04a-er{color:var(--warm);font-weight:700}
+</style>
+<div class="opciones"><label>Atasco que vas a provocar <select id="ca04a-at"><option value="no">ninguno</option><option value="rec">en la recogida del C2 (al dispensar)</option><option value="pre">al presentar: los sensores pierden el rastro del fajo</option></select></label>
+<label id="ca04a-apl" hidden>Antes de correrlo, ¿qué código de respuesta llegará? <select id="ca04a-ap"><option value="">— elige —</option><option value="WFS_SUCCESS">WFS_SUCCESS</option><option value="WFS_ERR_CDM_CASHUNITERROR">WFS_ERR_CDM_CASHUNITERROR</option><option value="WFS_ERR_CDM_NOITEMS">WFS_ERR_CDM_NOITEMS</option><option value="WFS_ERR_CDM_PRERRORUNKNOWN">WFS_ERR_CDM_PRERRORUNKNOWN</option></select></label></div>
+<div class="btns"><button type="button" id="ca04a-open">WFSOpen</button><button type="button" id="ca04a-reg">WFSRegister</button><button type="button" id="ca04a-st">WFSGetInfo (estado)</button></div>
+<div class="btns"><button type="button" class="primary" id="ca04a-dis">DISPENSE 200</button><button type="button" id="ca04a-pre">PRESENT</button><button type="button" id="ca04a-take">La clienta toma</button></div>
+<div class="btns"><button type="button" id="ca04a-ret">RETRACT</button><button type="button" id="ca04a-rej">REJECT</button><button type="button" id="ca04a-rst">RESET</button><button type="button" id="ca04a-x">Reiniciar todo</button></div>
+<div class="ca04a-est" id="ca04a-e"></div>
+<div class="readout texto" id="ca04a-h" aria-live="polite"></div>
+<div class="ca04a-log" id="ca04a-l" role="log" aria-label="Registro de comandos, respuestas y eventos"></div></div><div class="prose"><h3>Y si se atasca</h3><p>El mismo pedido puede terminar de varias formas:</p><div class="tbl"><table><thead><tr><th>Dónde falla</th><th>Qué llega</th><th>Qué sabe la aplicación</th></tr></thead><tbody><tr><td>Al recoger de un casete</td><td>evento <code>WFS_EXEE_CDM_CASHUNITERROR</code> y respuesta <code>WFS_ERR_CDM_CASHUNITERROR</code></td><td>qué casete falló</td></tr><tr><td>Al presentar, sin que salga nada</td><td><code>WFS_ERR_CDM_PRERRORNOITEMS</code></td><td>que no salió nada</td></tr><tr><td>Al presentar, con algo afuera</td><td><code>WFS_ERR_CDM_PRERRORITEMS</code></td><td>que al menos parte salió</td></tr><tr><td>Al presentar, sin saber</td><td><code>WFS_ERR_CDM_PRERRORUNKNOWN</code></td><td><b>no sabe</b> dónde están los billetes</td></tr></tbody></table></div><p>El último es el difícil: la especificación advierte que puede hacer falta que una persona intervenga para cuadrar las cantidades. Ahí no hay respuesta automática que valga. El <a href="08-monitoreo.html">capítulo 8</a> sigue un caso así y el <a href="12-reclamos-y-fraude.html">capítulo 12</a> lo resuelve.</p></div><figure class="fig fig-flujo" id="04-diagrama-3"><div class="lienzo"><svg viewBox="0 0 600 380" role="img" aria-label="Atasco al presentar: la respuesta es PRERRORUNKNOWN porque el aparato no sabe dónde quedaron los billetes; la aplicación lo registra en el diario, informa al host la duda y no confirma ni revierte por su cuenta.">
+<defs><marker id="ca04-3-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="ca04-3-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="ca04-3-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="ca04-3-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker></defs>
+<line x1="75" y1="54" x2="75" y2="372" class="vida"/>
+<line x1="225" y1="54" x2="225" y2="372" class="vida"/>
+<line x1="375" y1="54" x2="375" y2="372" class="vida"/>
+<line x1="525" y1="54" x2="525" y2="372" class="vida"/>
+<rect x="10.0" y="8" width="130" height="46" rx="8" class="c-apl"/>
+<text x="75.0" y="35.2" text-anchor="middle" class="t t-b" style="font-size:12px">Aplicación</text>
+<rect x="160.0" y="8" width="130" height="46" rx="8" class="c-enl"/>
+<text x="225.0" y="27.2" text-anchor="middle" class="t t-b" style="font-size:12px">SP del</text>
+<text x="225.0" y="43.2" text-anchor="middle" class="t" style="font-size:11px">dispensador</text>
+<rect x="310.0" y="8" width="130" height="46" rx="8" class="c-fis"/>
+<text x="375.0" y="35.2" text-anchor="middle" class="t t-b" style="font-size:12px">Dispensador</text>
+<rect x="460.0" y="8" width="130" height="46" rx="8" class="c-red"/>
+<text x="525.0" y="35.2" text-anchor="middle" class="t t-b" style="font-size:12px">Host</text>
+<text x="150.0" y="80" text-anchor="middle" class="t" style="font-size:11.5px">① PRESENT</text>
+<path d="M79 86 L221 86" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#ca04-3-apl)"/>
+<text x="300.0" y="120" text-anchor="middle" class="t" style="font-size:11.5px">② saca el fajo</text>
+<path d="M229 126 L371 126" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#ca04-3-enl)"/>
+<text x="300.0" y="160" text-anchor="middle" class="t" style="font-size:11.5px">③ se atasca</text>
+<path d="M371 166 L229 166" style="fill:none;stroke:var(--warm);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca04-3-warm)"/>
+<text x="150.0" y="200" text-anchor="middle" class="t" style="font-size:11.5px">④ PRERRORUNKNOWN</text>
+<path d="M221 206 L79 206" style="fill:none;stroke:var(--warm);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca04-3-warm)"/>
+<rect x="14.0" y="232" width="122.0" height="26" rx="6" class="caja"/>
+<text x="75.0" y="249" text-anchor="middle" class="t" style="font-size:11px">anota en el diario</text>
+<text x="300.0" y="280" text-anchor="middle" class="t" style="font-size:11.5px">⑤ error, conteo incierto</text>
+<path d="M79 286 L521 286" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#ca04-3-red)"/>
+<rect x="14.0" y="312" width="572.0" height="26" rx="6" class="c-red"/>
+<text x="300.0" y="329" text-anchor="middle" class="t" style="font-size:11px">ni confirma ni revierte: queda en duda para el cuadre</text>
+</svg></div><figcaption><b>Un atasco al presentar.</b> El dispensador no puede decir si los billetes quedaron dentro o fuera. La aplicación no debe adivinar: informa la duda al <i>host</i> (<i>ATM host</i>, el sistema central que maneja los cajeros), registra en el diario y deja el resto para el cuadre.</figcaption></figure><div class="prose"><p>El cajero además <b>se entera solo</b> de muchas cosas: un casete por debajo de su umbral llega como <code>WFS_USRE_CDM_CASHUNITTHRESHOLD</code>. De ahí salen los avisos al centro de monitoreo.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Un proveedor de servicio de juguete con comandos y eventos</h3></div><p>En la carpeta <code>cajeros-automaticos</code> del <a href="01-el-mapa-del-cajero.html">cap. 1</a>, con el entorno activado.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>cd $HOME\cajeros-automaticos</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\Activate.ps1</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/cajeros-automaticos</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Guarda como <code>cap04_xfs.py</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># Proveedor de servicio de juguete: comandos, respuestas y eventos.</span>
+<span class="ln">import asyncio</span>
+<span class="ln"></span>
+<span class="ln">eventos = asyncio.Queue()</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">class Dispensador:</span>
+<span class="ln">    """Los nombres imitan a CEN/XFS 3.x; no es una implementación real."""</span>
+<span class="ln"></span>
+<span class="ln">    def __init__(self, atasco=None):</span>
+<span class="ln">        self.atasco = atasco      # None, "recogida" o "presentacion"</span>
+<span class="ln">        self.casetes = {"C2": 40, "C4": 20}</span>
+<span class="ln">        self.apilador = 0</span>
+<span class="ln"></span>
+<span class="ln">    async def dispensar(self, pedido):</span>
+<span class="ln">        for casete, n in pedido.items():</span>
+<span class="ln">            await asyncio.sleep(0.2)</span>
+<span class="ln">            if self.atasco == "recogida" and casete == "C2":</span>
+<span class="ln">                await eventos.put("WFS_EXEE_CDM_CASHUNITERROR " + casete)</span>
+<span class="ln">                return "WFS_ERR_CDM_CASHUNITERROR"</span>
+<span class="ln">            self.casetes[casete] -= n</span>
+<span class="ln">            self.apilador += n</span>
+<span class="ln">        return "WFS_SUCCESS"</span>
+<span class="ln"></span>
+<span class="ln">    async def presentar(self):</span>
+<span class="ln">        await asyncio.sleep(0.2)</span>
+<span class="ln">        if not self.apilador:</span>
+<span class="ln">            return "WFS_ERR_CDM_NOITEMS"</span>
+<span class="ln">        if self.atasco == "presentacion":</span>
+<span class="ln">            return "WFS_ERR_CDM_PRERRORUNKNOWN"</span>
+<span class="ln">        await eventos.put("WFS_SRVE_CDM_ITEMSTAKEN")</span>
+<span class="ln">        self.apilador = 0</span>
+<span class="ln">        return "WFS_SUCCESS"</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">async def retiro(atasco):</span>
+<span class="ln">    d = Dispensador(atasco)</span>
+<span class="ln">    print(f"--- atasco: {atasco}")</span>
+<span class="ln">    r = await d.dispensar({"C4": 2, "C2": 5})</span>
+<span class="ln">    print("DISPENSE -&gt;", r)</span>
+<span class="ln">    if r == "WFS_SUCCESS":</span>
+<span class="ln">        r = await d.presentar()</span>
+<span class="ln">        print("PRESENT  -&gt;", r)</span>
+<span class="ln">    vistos = []</span>
+<span class="ln">    while not eventos.empty():</span>
+<span class="ln">        vistos.append(eventos.get_nowait())</span>
+<span class="ln">        print("evento:", vistos[-1])</span>
+<span class="ln">    if r == "WFS_SUCCESS" and "WFS_SRVE_CDM_ITEMSTAKEN" in vistos:</span>
+<span class="ln">        print("aplicación: confirma al host que el cliente tomó el dinero")</span>
+<span class="ln">    elif r == "WFS_SUCCESS":</span>
+<span class="ln">        print("aplicación: presentado, sin saber si lo tomó")</span>
+<span class="ln">    elif r == "WFS_ERR_CDM_PRERRORUNKNOWN":</span>
+<span class="ln">        print("aplicación: no sabe si entregó; queda en duda para el cuadre")</span>
+<span class="ln">    else:</span>
+<span class="ln">        print(f"aplicación: informa la falla; en el apilador quedan {d.apilador}")</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">async def main():</span>
+<span class="ln">    for atasco in (None, "recogida", "presentacion"):</span>
+<span class="ln">        await retiro(atasco)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">asyncio.run(main())</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 63 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Ejecútalo:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python cap04_xfs.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Compara las tres salidas: ¿en cuál la aplicación puede afirmar algo sobre el dinero?</span></li><li><span>Quita la línea <code>await eventos.put("WFS_SRVE_CDM_ITEMSTAKEN")</code> de <code>presentar</code>, vuelve a ejecutar y compara qué dice la aplicación en el primer caso.</span></li><li><span>Cambia el pedido a <code>{"C2": 5, "C4": 2}</code> y mira qué queda en el apilador si falla el C2.</span></li></ol><p><b>Qué observar:</b> el resultado no basta: el evento de error dice <b>qué casete</b> falló, y el orden en que se recogen los billetes decide cuántos quedan apilados. Si se pierde un evento, la aplicación deja de saber si el cliente tomó el dinero. En el caso de duda, lo correcto es no afirmar nada.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Lee la especificación del dispensador</h3></div><p>La parte del CWA 16926 que trata el dispensador es un documento público del CEN. Abre <a href="https://www.cencenelec.eu/media/CEN-CENELEC/AreasOfWork/CEN%20sectors/Digital%20Society/CWA%20Download%20Area/XFS/16926-5.pdf" target="_blank" rel="noopener">CWA 16926-5</a> (PDF, en inglés).</p><ol class="steps"><li><span>Busca en el índice el capítulo de comandos (<i>Execute Commands</i>) y localiza <code>WFS_CMD_CDM_DISPENSE</code> y <code>WFS_CMD_CDM_PRESENT</code>.</span></li><li><span>Busca el texto <code>PRERRORUNKNOWN</code> y lee qué dice.</span></li><li><span>Busca <code>bPresent</code> y anota qué pasa si el aparato no tiene apilador intermedio.</span></li></ol><p><b>Qué observar:</b> cada comando lista sus errores posibles y los eventos que puede lanzar. Esa lista es el contrato que cumplen todas las marcas, y por eso sirve como guion de pruebas antes de aceptar un cajero.</p></div></section>
+<section><h2>XFS4IoT: la versión nueva, sobre servicios web y pensada para más seguridad</h2><div class="prose"><p><b>XFS4IoT</b> (<i>XFS for the Internet of Things</i>, XFS para el internet de las cosas) es la generación nueva, <b>CWA 17852</b>; la edición publicada en abril de 2025 recoge la revisión 2024-03. Cambia la forma de conversar:</p><ul><li>Cada aparato es un <b>servicio</b> al que se llega con mensajes en <b>JSON</b> (un formato de texto con datos etiquetados) sobre <b>WebSocket</b> (un canal permanente sobre la web, ver <a href="https://datatracker.ietf.org/doc/html/rfc6455" target="_blank" rel="noopener">RFC 6455</a>). Ya no depende de Windows ni de una sola computadora.</li><li>Los servicios se <b>descubren</b>: la aplicación pregunta en puertos conocidos (80 o 443 y 5846 a 5856) con <code>ServicePublisher.GetServices</code> y recibe la dirección de cada uno, del tipo <code>wss://equipo:puerto/xfs4iot/v1.0/nombre</code>.</li><li>Los mensajes tienen cinco tipos: <b><code>command</code></b> (pedido), <b><code>acknowledge</code></b> (recibido), <b><code>event</code></b> (avance), <b><code>completion</code></b> (resultado) y <b><code>unsolicited</code></b> (aviso sin que nadie pidiera nada).</li></ul></div><figure class="fig fig-flujo" id="04-diagrama-4"><div class="lienzo"><svg viewBox="0 0 600 400" role="img" aria-label="La entrega en XFS4IoT: el cliente manda un comando Dispense por WebSocket, el servicio responde con un acuse, luego la finalización; después Present, su finalización y el evento de billetes tomados.">
+<defs><marker id="ca04-4-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="ca04-4-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="ca04-4-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="300" y="24" text-anchor="middle" class="t t-b" style="font-size:12px">JSON sobre WebSocket (wss://)</text>
+<line x1="100" y1="80" x2="100" y2="392" class="vida"/>
+<line x1="500" y1="80" x2="500" y2="392" class="vida"/>
+<rect x="25.0" y="34" width="150" height="46" rx="8" class="c-apl"/>
+<text x="100.0" y="53.2" text-anchor="middle" class="t t-b" style="font-size:12px">Aplicación</text>
+<text x="100.0" y="69.2" text-anchor="middle" class="t" style="font-size:11px">(cliente)</text>
+<rect x="425.0" y="34" width="150" height="46" rx="8" class="c-enl"/>
+<text x="500.0" y="53.2" text-anchor="middle" class="t t-b" style="font-size:12px">Servicio</text>
+<text x="500.0" y="69.2" text-anchor="middle" class="t" style="font-size:11px">del dispensador</text>
+<text x="300.0" y="106" text-anchor="middle" class="t" style="font-size:11.5px">① command: CashDispenser.Dispense</text>
+<path d="M104 112 L496 112" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#ca04-4-apl)"/>
+<text x="300.0" y="144" text-anchor="middle" class="t" style="font-size:11.5px">② acknowledge: aceptado</text>
+<path d="M496 150 L104 150" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca04-4-g)"/>
+<text x="300.0" y="182" text-anchor="middle" class="t" style="font-size:11.5px">③ completion: apilados</text>
+<path d="M496 188 L104 188" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca04-4-g)"/>
+<text x="300.0" y="220" text-anchor="middle" class="t" style="font-size:11.5px">④ command: CashDispenser.Present</text>
+<path d="M104 226 L496 226" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#ca04-4-apl)"/>
+<text x="300.0" y="258" text-anchor="middle" class="t" style="font-size:11.5px">⑤ acknowledge</text>
+<path d="M496 264 L104 264" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca04-4-g)"/>
+<text x="300.0" y="296" text-anchor="middle" class="t" style="font-size:11.5px">⑥ completion: en la boca</text>
+<path d="M496 302 L104 302" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca04-4-g)"/>
+<rect x="29.0" y="326" width="542.0" height="26" rx="6" class="caja"/>
+<text x="300.0" y="343" text-anchor="middle" class="t" style="font-size:11px">la clienta toma el dinero</text>
+<text x="300.0" y="372" text-anchor="middle" class="t" style="font-size:11.5px">⑦ event: CashManagement.ItemsTakenEvent</text>
+<path d="M496 378 L104 378" style="fill:none;stroke:var(--warm);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca04-4-warm)"/>
+</svg></div><figcaption><b>La misma entrega en XFS4IoT.</b> Antes del resultado llega un acuse de recibo, y que el cliente tome los billetes es un evento. El comando se sigue con un número de pedido, <code>requestId</code>.</figcaption></figure><div class="prose"><p>Los nombres cambian a la forma <code>Interfaz.Comando</code>: <code>CashDispenser.Dispense</code>, <code>CashDispenser.Present</code>, <code>Common.Status</code>, <code>CardReader.…</code>, y eventos como <code>CashManagement.ItemsTakenEvent</code> o <code>CashDispenser.IncompleteDispenseEvent</code>. La forma de un comando, con los campos de la cabecera, es esta (los valores son de ejemplo):</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">{ "header": { "type": "command", "name": "CashDispenser.Present",</span>
+<span class="ln">              "version": "2.0", "requestId": 17, "timeout": 30000 },</span>
+<span class="ln">  "payload": { "position": "outDefault" } }</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><h3>Seguridad de extremo a extremo</h3><p>La mejora de fondo es la <b>seguridad de extremo a extremo</b> (<i>end-to-end security</i>): que la orden de dispensar esté autorizada desde quien paga hasta el aparato. La idea, en palabras simples:</p><ol class="steps"><li><span>El dispensador genera un número único de un solo uso, el <b>nonce</b> (<code>Common.GetCommandNonce</code>).</span></li><li><span>Quien autoriza (el <i>host</i>) arma un <b>testigo</b> (<i>token</i>) que dice cuánto se puede entregar, con ese número y un <b>HMAC</b> (<i>Hash-based Message Authentication Code</i>, código de autenticación con una clave secreta; ver <a href="https://datatracker.ietf.org/doc/html/rfc2104" target="_blank" rel="noopener">RFC 2104</a>).</span></li><li><span>El comando <code>CashDispenser.Dispense</code> lleva el testigo, y <b>el aparato mismo</b> comprueba la firma y lleva la cuenta: no entrega más de lo autorizado.</span></li><li><span>Agotado el monto, el número se borra y el testigo ya no sirve.</span></li></ol></div><figure class="fig fig-flujo" id="04-diagrama-5"><div class="lienzo"><svg viewBox="0 0 600 348" role="img" aria-label="Seguridad de extremo a extremo: el dispensador genera un número único, el host firma un testigo con ese número y el monto, y el dispensador lo comprueba antes de entregar.">
+<defs><marker id="ca04-5-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="ca04-5-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="ca04-5-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="ca04-5-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<line x1="75" y1="54" x2="75" y2="340" class="vida"/>
+<line x1="225" y1="54" x2="225" y2="340" class="vida"/>
+<line x1="375" y1="54" x2="375" y2="340" class="vida"/>
+<line x1="525" y1="54" x2="525" y2="340" class="vida"/>
+<rect x="10.0" y="8" width="130" height="46" rx="8" class="c-red"/>
+<text x="75.0" y="27.2" text-anchor="middle" class="t t-b" style="font-size:12px">Host</text>
+<text x="75.0" y="43.2" text-anchor="middle" class="t" style="font-size:11px">(autoriza)</text>
+<rect x="160.0" y="8" width="130" height="46" rx="8" class="c-apl"/>
+<text x="225.0" y="35.2" text-anchor="middle" class="t t-b" style="font-size:12px">Aplicación</text>
+<rect x="310.0" y="8" width="130" height="46" rx="8" class="c-tra"/>
+<text x="375.0" y="27.2" text-anchor="middle" class="t t-b" style="font-size:12px">Servicio</text>
+<text x="375.0" y="43.2" text-anchor="middle" class="t" style="font-size:11px">(SP)</text>
+<rect x="460.0" y="8" width="130" height="46" rx="8" class="c-fis"/>
+<text x="525.0" y="35.2" text-anchor="middle" class="t t-b" style="font-size:12px">Dispensador</text>
+<text x="375.0" y="80" text-anchor="middle" class="t" style="font-size:11.5px">① nonce nuevo</text>
+<path d="M521 86 L229 86" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca04-5-g)"/>
+<text x="150.0" y="116" text-anchor="middle" class="t" style="font-size:11.5px">② pide autorización + nonce</text>
+<path d="M221 122 L79 122" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#ca04-5-apl)"/>
+<text x="150.0" y="152" text-anchor="middle" class="t" style="font-size:11.5px">③ testigo: monto + HMAC</text>
+<path d="M79 158 L221 158" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#ca04-5-red)"/>
+<text x="300.0" y="188" text-anchor="middle" class="t" style="font-size:11.5px">④ Dispense</text>
+<path d="M229 194 L371 194" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#ca04-5-apl)"/>
+<text x="450.0" y="224" text-anchor="middle" class="t" style="font-size:11.5px">⑤ pasa el testigo</text>
+<path d="M379 230 L521 230" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#ca04-5-tra)"/>
+<rect x="314.0" y="252" width="272.0" height="26" rx="6" class="c-enl"/>
+<text x="450.0" y="269" text-anchor="middle" class="t" style="font-size:11px">el aparato comprueba firma y monto</text>
+<text x="450.0" y="296" text-anchor="middle" class="t" style="font-size:11.5px">⑥ entrega o rechaza</text>
+<path d="M521 302 L379 302" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca04-5-g)"/>
+</svg></div><figcaption><b>Del banco al motor.</b> El testigo viaja por la aplicación y el proveedor sin que ninguno pueda cambiar su contenido; solo el dispensador lo comprueba contra su clave.</figcaption></figure><div class="prose"><p>Los errores también lo reflejan: un testigo con HMAC incorrecto se contesta <code>invalidTokenHMAC</code>, y un número que no coincide, <code>invalidTokenNonce</code>. Un comando sensible sin testigo definido se bloquea cuando el aparato exige la protección.</p><p>Esto <b>no</b> viene gratis: hay que cargar claves en el dispensador, que el <i>host</i> sepa crear testigos y que toda la cadena los soporte. Y el estándar admite conexiones <code>ws://</code> sin cifrar además de <code>wss://</code>: hay que exigir la cifrada.</p></div></section>
+<section><h2>Por qué XFS también es una superficie de ataque (los ataques lógicos están en el capítulo 11)</h2><div class="prose"><p>Un estándar que permite a cualquier programa autorizado decir «entrega billetes» es cómodo y es peligroso. En XFS 3.x, si un programa extraño logra ejecutarse en la computadora del cajero, puede abrir una sesión con el nombre lógico del dispensador y mandar el mismo comando que la aplicación legítima. <b>El dispensador no sabe quién pide ni si el banco aprobó algo.</b> Eso es el <b>jackpotting</b> (hacer que el cajero escupa billetes), y el FBI publicó en 2026 una alerta sobre el programa Ploutus, que aprovecha precisamente XFS (<a href="https://www.ic3.gov/CSA/2026/260219.pdf" target="_blank" rel="noopener">la alerta</a>, ya citada en <a href="https://aaramirez.github.io/banca/14-cajeros-automaticos.html" target="_blank" rel="noopener">Banca cap. 14</a>).</p><p>Las defensas se ubican en capas:</p><div class="tbl"><table><thead><tr><th>Capa</th><th>Defensa</th></tr></thead><tbody><tr><td>Computadora</td><td>lista de programas permitidos, disco cifrado, puertos USB bloqueados, parches</td></tr><tr><td>Comunicación con el dispensador</td><td>cifrado y autenticación entre computadora y aparato</td></tr><tr><td>Autorización</td><td>testigo de extremo a extremo (donde el aparato lo soporte)</td></tr><tr><td>Físico</td><td>llaves propias en la zona superior, sensores y alarmas</td></tr></tbody></table></div><p>El <a href="11-ataques-logicos.html">capítulo 11</a> recorre cada ataque y qué defensa lo detiene. La lección para este: <b>quien puede hablar XFS con el dispensador puede pedirle dinero</b>, así que proteger esa puerta es el trabajo.</p></div><figure class="fig fig-mapa" id="04-diagrama-6"><div class="lienzo"><svg viewBox="0 0 560 330" role="img" aria-label="Por dónde entra un programa extraño: la aplicación legítima y el intruso usan el mismo nombre lógico del dispensador; las barreras están antes, en la computadora, y después, en el aparato y la bóveda.">
+<defs><marker id="ca04-6-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="ca04-6-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="ca04-6-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="ca04-6-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker></defs>
+<rect x="20" y="14" width="200" height="54" rx="8" class="c-apl"/>
+<text x="120.0" y="37.2" text-anchor="middle" class="t t-b" style="font-size:12px">Aplicación legítima</text>
+<text x="120.0" y="53.2" text-anchor="middle" class="t" style="font-size:11px">pide permiso al host</text>
+<rect x="340" y="14" width="200" height="54" rx="8" class="c-red"/>
+<text x="440.0" y="37.2" text-anchor="middle" class="t t-b" style="font-size:12px">Programa extraño</text>
+<text x="440.0" y="53.2" text-anchor="middle" class="t" style="font-size:11px">no pide permiso a nadie</text>
+<rect x="120" y="110" width="320" height="44" rx="8" class="c-tra"/>
+<text x="280.0" y="136.6" text-anchor="middle" class="t t-b" style="font-size:13px">Administrador XFS: DISP1</text>
+<path d="M120 68 L220 108" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#ca04-6-apl)"/>
+<path d="M440 68 L340 108" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#ca04-6-warm)"/>
+<path d="M280 154 L280 192" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#ca04-6-tra)"/>
+<rect x="120" y="194" width="320" height="44" rx="8" class="c-enl"/>
+<text x="280.0" y="220.6" text-anchor="middle" class="t t-b" style="font-size:13px">Proveedor de servicio y dispensador</text>
+<path d="M280 238 L280 270" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#ca04-6-enl)"/>
+<rect x="120" y="272" width="320" height="42" rx="8" class="c-fis"/>
+<text x="280.0" y="297.6" text-anchor="middle" class="t t-b" style="font-size:13px">Billetes (dentro de la bóveda)</text>
+<text x="456" y="100" text-anchor="start" class="t t-m" style="font-size:11px">barrera: qué</text>
+<text x="456" y="115" text-anchor="start" class="t t-m" style="font-size:11px">puede ejecutarse</text>
+<text x="456" y="212" text-anchor="start" class="t t-m" style="font-size:11px">barrera: testigo</text>
+<text x="456" y="227" text-anchor="start" class="t t-m" style="font-size:11px">y cifrado</text>
+</svg></div><figcaption><b>Dónde entra un programa extraño.</b> La aplicación legítima y el intruso usan la misma puerta: el nombre lógico del dispensador. Lo que cambia son las barreras que hay antes y después de ella.</figcaption></figure><div class="prose"><h3>Cambiar de marca</h3><p>La respuesta a Eleonora: con una aplicación que <b>pregunta las capacidades</b> y respeta los eventos, el cambio está en la configuración y en el proveedor de servicio; el resto, casi nada. Pero «casi» importa: cada marca tiene detalles (tiempos, apilador, límites) y <b>hay que probar cada combinación</b>, que es lo que están haciendo hoy en Los Apamates.</p></div><div class="lab" id="04-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Cambio de fabricante</h3></div><p class="hint">Reemplaza el dispensador del <code>147</code> por el de otra marca. Antes de correr la prueba, apuesta si pasará. Compara una aplicación que pregunta con una que da por hecho.</p><style>
+[id="04-lab-2"] select{font:500 .86rem var(--f-display);padding:4px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;max-width:100%}
+[id="04-lab-2"] .ca04b-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px}
+[id="04-lab-2"] .ca04b-c{border:1.5px solid var(--line);border-radius:10px;background:var(--card);padding:8px 10px;font:500 .8rem var(--f-mono);overflow-wrap:anywhere}
+[id="04-lab-2"] .ca04b-c h4{margin:0 0 4px;font:700 .85rem var(--f-display)}
+[id="04-lab-2"] .ca04b-d{color:var(--warm);font-weight:700}
+</style>
+<div class="opciones"><label>Dispensador nuevo <select id="ca04b-m"><option value="met">Metalcaja (el del 147)</option><option value="cof">Cofre Digital (sin apilador)</option><option value="chi">otra marca (entrega hasta 20 billetes por vez)</option></select></label>
+<label>La aplicación… <select id="ca04b-a"><option value="pregunta">pregunta las capacidades antes de actuar</option><option value="asume">da por hecho que funciona como el de Metalcaja</option></select></label></div>
+<label class="ctl">Billetes que hay que entregar <output id="ca04b-n-o"></output><input type="range" id="ca04b-n" min="1" max="60" value="7" step="1"></label>
+<div class="opciones"><label>Antes de correr la prueba: ¿qué pasará con esta combinación? <select id="ca04b-ap"><option value="">— elige —</option><option value="pasa">pasa: entrega todo</option><option value="nada">falla sin entregar ningún billete</option><option value="entrego">falla después de haber entregado billetes</option></select></label></div>
+<div class="btns"><button type="button" class="primary" id="ca04b-go">Correr la prueba</button></div>
+<div class="readout texto" id="ca04b-h" aria-live="polite"></div>
+<div class="ca04b-g"><div class="ca04b-c"><h4>Configuración</h4><div id="ca04b-cfg"></div></div><div class="ca04b-c"><h4>Capacidades que declara</h4><div id="ca04b-cap"></div></div><div class="ca04b-c"><h4>Conversación</h4><div id="ca04b-log"></div></div></div></div><div class="ml"><b>En la práctica</b><p>Antes de comprar cajeros pide al proveedor qué versión de XFS soporta, la lista de capacidades de cada servicio y si el dispensador admite seguridad de extremo a extremo. Si eres de operaciones y ves «error del proveedor de servicio» en un reporte, distingue entre un aparato que falló (el evento dice cuál) y un comando que la marca no soporta (un error de la integración).</p><p>Un ejemplo de lo que la prueba de aceptación debe cazar: una aplicación que supone apilador intermedio y, con un modelo que entrega en el mismo paso, toma el error al presentar como un retiro fallido cuando el dinero ya salió.</p></div><div class="prose"><p><b>Lo que te llevas:</b> XFS separa la aplicación del <i>hardware</i>: por eso un banco puede tener cajeros de varias marcas con un solo <i>software</i>.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué hace el administrador XFS?</summary><p>Recibe los pedidos de la aplicación y los dirige al proveedor de servicio que atiende ese nombre lógico.</p></details><details><summary>¿Quién escribe el proveedor de servicio?</summary><p>El fabricante del dispositivo.</p></details><details><summary>¿En qué se diferencia dispensar de presentar?</summary><p>Dispensar cuenta y apila dentro; presentar lleva los billetes a la boca para que el cliente los tome.</p></details><details><summary>¿Cómo sabe la aplicación que el cliente tomó el dinero?</summary><p>Por un evento de servicio, <code>ITEMSTAKEN</code>, no por la respuesta del comando.</p></details><details><summary>¿Qué cambia XFS4IoT respecto de XFS 3.x?</summary><p>Los aparatos son servicios que hablan JSON sobre WebSocket, sin depender de Windows, y hay seguridad de extremo a extremo.</p></details><details><summary>¿Por qué XFS es una puerta para ataques?</summary><p>Porque un programa que logre ejecutarse en la computadora puede mandar al dispensador el mismo comando que la aplicación.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es el <b>registro de Windows</b> (<i>registry</i>) donde XFS guarda su configuración?<small>Pista: busca «Windows registry» en Microsoft Learn.</small></li><li>¿Cómo llega un mensaje de Windows a la ventana de una aplicación?<small>Pista: busca «Windows message queue».</small></li><li>¿En qué se diferencia una conexión <b>WebSocket</b> de una petición web común?<small>Pista: lee la introducción de la <a href="https://www.rfc-editor.org/rfc/rfc6455" target="_blank" rel="noopener">RFC 6455</a>.</small></li><li>¿Por qué un HMAC necesita una clave secreta y un resumen solo no alcanza?<small>Pista: busca «HMAC vs hash».</small></li><li>¿Qué significa <b>certificar</b> una aplicación de cajero con cada marca?<small>Pista: busca «ATM application certification».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://www.cencenelec.eu/media/CEN-CENELEC/AreasOfWork/CEN%20sectors/Digital%20Society/CWA%20Download%20Area/XFS/16926-1.pdf" target="_blank" rel="noopener">CEN CWA 16926-1: interfaz de programación y del proveedor de servicio, XFS 3.40 (PDF, inglés) <small>norma</small></a><a class="vid" href="https://www.cencenelec.eu/media/CEN-CENELEC/AreasOfWork/CEN%20sectors/Digital%20Society/CWA%20Download%20Area/XFS/16926-5.pdf" target="_blank" rel="noopener">CEN CWA 16926-5: clase del dispensador de efectivo (PDF, inglés) <small>norma</small></a><a class="vid" href="https://www.cencenelec.eu/media/CEN-CENELEC/AreasOfWork/CEN%20sectors/Digital%20Society/CWA%20Download%20Area/XFS/CWA17852/cwa17852_2024-03-release_2025.pdf" target="_blank" rel="noopener">CEN CWA 17852: especificación XFS4IoT, abril de 2025 (PDF, inglés) <small>norma</small></a><a class="vid" href="https://github.com/KAL-ATM-Software/KAL_XFS4IoT_SP-Dev" target="_blank" rel="noopener">KAL: marco de código abierto para proveedores XFS4IoT (inglés) <small>código</small></a><a class="vid" href="https://www.ic3.gov/CSA/2026/260219.pdf" target="_blank" rel="noopener">FBI: alerta sobre jackpotting, febrero de 2026 (PDF, inglés) <small>lectura</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  let s,n;
+  const LOG=(t,c)=>{const d=document.createElement('div');if(c)d.className=c;d.textContent=t;$('#ca04a-l').appendChild(d);$('#ca04a-l').scrollTop=1e6;};
+  function nuevo(){s={abierto:false,reg:false,C2:40,C4:20,apilador:0,boca:0,c5:0,falla:null,duda:false};n=0;$('#ca04a-l').innerHTML='';$('#ca04a-h').innerHTML='<span>Abre la sesión para empezar.</span>';pinta();}
+  function pinta(){
+    const c=(t,v)=>'<div class="ca04a-c"><b>'+t+'</b>'+v+'</div>';
+    $('#ca04a-e').innerHTML=c('Sesión',s.abierto?'abierta':'cerrada')+c('Eventos',s.reg?'registrados':'no registrados')+c('C2 (de 20)',s.C2+(s.falla==='C2'?' · con falla':''))+c('C4 (de 50)',s.C4)+c('Apilador',s.apilador+' billetes')+c('Boca',s.duda?'no se sabe':s.boca+' billetes')+c('C5',s.c5+' billetes');
+  }
+  function cmd(t){n++;LOG('→ ['+n+'] '+t);}
+  function res(r){LOG('← ['+n+'] '+r,r==='WFS_SUCCESS'?'':'ca04a-er');}
+  function ev(e,info){if(s.reg)LOG('⚑ evento '+e+(info?' · '+info:''),'ca04a-ev');else LOG('(el proveedor tenía un evento, pero la aplicación no lo registró: se pierde)','ca04a-er');}
+  function abre(){if(!s.abierto){cmd('cualquier comando');res('WFS_ERR_INVALID_HSERVICE');$('#ca04a-h').innerHTML='<span class="warn">No hay sesión abierta: primero WFSOpen.</span>';return false;}return true;}
+  function msg(t){$('#ca04a-h').innerHTML='<span>'+t+'</span>';pinta();}
+  function apuesta(real){
+    const a=$('#ca04a-ap').value;
+    const t='Llegó <b>'+real+'</b>. '+(a===real?'Acertaste.':'Apostaste '+a+'.');
+    $('#ca04a-apl').dataset.hecho='1';
+    return t+' ';
+  }
+  function bloqueaApuesta(){if($('#ca04a-at').value!=='no'&&!$('#ca04a-ap').value){$('#ca04a-h').innerHTML='<span class="warn">Primero apuesta qué código llegará.</span>';return true;}return false;}
+  $('#ca04a-open').addEventListener('click',()=>{cmd('WFSOpen("DISP1")');s.abierto=true;res('WFS_SUCCESS');msg('Sesión abierta por el nombre lógico. Ahora puedes registrar eventos.');});
+  $('#ca04a-reg').addEventListener('click',()=>{if(!abre())return;cmd('WFSRegister(eventos)');s.reg=true;res('WFS_SUCCESS');msg('El proveedor avisará los eventos.');});
+  $('#ca04a-st').addEventListener('click',()=>{if(!abre())return;cmd('WFSGetInfo(WFS_INF_CDM_STATUS)');res('WFS_SUCCESS');msg('Consultar no mueve nada. C2: '+(s.falla==='C2'?'inoperativo':'en servicio')+'; C4: en servicio.');});
+  $('#ca04a-dis').addEventListener('click',()=>{
+    if(!abre()||bloqueaApuesta())return;const at=$('#ca04a-at').value;
+    cmd('WFSExecute(WFS_CMD_CDM_DISPENSE, 2×50 y 5×20, bPresent=FALSE)');
+    if(s.apilador||s.boca||s.duda){res('WFS_ERR_CDM_ITEMSLEFT');msg('Quedan billetes de un intento anterior: preséntalos, recházalos o reinicia.');return;}
+    if(s.falla==='C2'){res('WFS_ERR_CDM_CASHUNITERROR');ev('WFS_EXEE_CDM_CASHUNITERROR','casete C2');msg('El C2 sigue con falla. RESET intenta recuperarlo.');return;}
+    if(s.C2<5||s.C4<2){res('WFS_ERR_CDM_NOTDISPENSABLE');msg('No quedan billetes suficientes para entregar 200. No sale ninguno. «Reiniciar todo» vuelve a llenar los casetes.');return;}
+    s.C4-=2;s.apilador+=2;
+    if(at==='rec'){s.falla='C2';ev('WFS_EXEE_CDM_CASHUNITERROR','casete C2');res('WFS_ERR_CDM_CASHUNITERROR');msg(apuesta('WFS_ERR_CDM_CASHUNITERROR')+'Los 2 billetes de 50 ya estaban en el apilador; del C2 no salió ninguno. Puedes mandarlos al C5 con REJECT.');return;}
+    s.C2-=5;s.apilador+=5;res('WFS_SUCCESS');
+    msg((at==='no'?'':'La falla elegida ocurre al presentar: el pedido de dispensar todavía sale bien. ')+'7 billetes esperan dentro, en el apilador. Ahora PRESENT.');
+  });
+  $('#ca04a-pre').addEventListener('click',()=>{
+    if(!abre()||bloqueaApuesta())return;const at=$('#ca04a-at').value;
+    cmd('WFSExecute(WFS_CMD_CDM_PRESENT)');
+    if(!s.apilador){res('WFS_ERR_CDM_NOITEMS');msg('No hay nada que presentar.');return;}
+    if(at==='pre'){const k=s.apilador;s.apilador=0;s.duda=true;res('WFS_ERR_CDM_PRERRORUNKNOWN');msg(apuesta('WFS_ERR_CDM_PRERRORUNKNOWN')+'Los '+k+' billetes salieron del apilador y el aparato no sabe dónde están. No habrá evento de que se tomaron: la aplicación queda en duda.');return;}
+    s.boca=s.apilador;s.apilador=0;res('WFS_SUCCESS');
+    msg((at==='rec'&&s.falla?'Presentaste lo que había quedado apilado: el pedido no se completó, así que la aplicación no debería hacerlo. ':'')+'Los billetes están en la boca. Que los tome la clienta no es parte de la respuesta: llegará como evento.');
+  });
+  $('#ca04a-take').addEventListener('click',()=>{
+    if(!s.boca){msg('En la boca no hay billetes que tomar (o no se sabe dónde están).');return;}
+    s.boca=0;LOG('(la clienta toma los billetes)');ev('WFS_SRVE_CDM_ITEMSTAKEN');msg('La aplicación se entera por el evento, si lo registró.');
+  });
+  $('#ca04a-ret').addEventListener('click',()=>{if(!abre())return;cmd('WFSExecute(WFS_CMD_CDM_RETRACT)');if(!s.boca&&!s.duda){res('WFS_ERR_CDM_NOITEMS');msg('No hay billetes en la boca.');return;}s.c5+=s.boca;const duda=s.duda;s.boca=0;s.duda=false;res('WFS_SUCCESS');msg(duda?'La recogida devuelve lo que alcance a la zona de retracción, pero la cuenta exacta solo se sabrá en el cuadre.':'Los billetes de la boca fueron al C5.');});
+  $('#ca04a-rej').addEventListener('click',()=>{if(!abre())return;cmd('WFSExecute(WFS_CMD_CDM_REJECT)');if(!s.apilador){res('WFS_ERR_CDM_NOITEMS');msg('El apilador está vacío.');return;}s.c5+=s.apilador;s.apilador=0;res('WFS_SUCCESS');msg('Lo apilado fue al C5 sin salir.');});
+  $('#ca04a-rst').addEventListener('click',()=>{if(!abre())return;cmd('WFSExecute(WFS_CMD_CDM_RESET)');s.c5+=s.apilador+s.boca;s.apilador=0;s.boca=0;s.falla=null;s.duda=false;res('WFS_SUCCESS');msg('El dispensador vuelve a su estado inicial y manda lo suelto al C5. En un atasco real puede no bastar y tiene que ir un técnico.');});
+  $('#ca04a-x').addEventListener('click',()=>{$('#ca04a-ap').value='';$('#ca04a-at').value='no';$('#ca04a-apl').hidden=true;nuevo();});
+  $('#ca04a-at').addEventListener('change',()=>{$('#ca04a-ap').value='';$('#ca04a-apl').hidden=$('#ca04a-at').value==='no';});
+  nuevo();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  // Valores inventados para la práctica: cada marca declara los suyos
+  const M={met:{n:'Metalcaja',dll:'sp_metalcaja.dll',stacker:true,max:40},cof:{n:'Cofre Digital',dll:'sp_cofre.dll',stacker:false,max:30},chi:{n:'Otra marca',dll:'sp_otra.dll',stacker:true,max:20}};
+  let visto=false;
+  function corre(){
+    const m=M[$('#ca04b-m').value],n=+$('#ca04b-n').value,pregunta=$('#ca04b-a').value==='pregunta';
+    const L=[];const tandas=[];
+    if(pregunta){L.push('GetInfo(CAPABILITIES) → apilador '+(m.stacker?'sí':'no')+', máximo '+m.max);let r=n;while(r>0){const t=Math.min(r,m.max);tandas.push(t);r-=t;}}
+    else tandas.push(n);
+    let entregados=0,creeFallo=false,error='';
+    for(const t of tandas){
+      if(t>m.max){L.push('DISPENSE '+t+' → WFS_ERR_CDM_TOOMANYITEMS');error='pide más billetes de los que el aparato entrega de una vez';creeFallo=true;break;}
+      const usaPresent=pregunta?m.stacker:true;
+      L.push('DISPENSE '+t+(m.stacker?' (bPresent=FALSE) → WFS_SUCCESS, apilados':' → WFS_SUCCESS, ya salieron (bPresent no aplica)'));
+      if(!m.stacker){entregados+=t;L.push('evento ITEMSTAKEN (la clienta los toma)');}
+      if(usaPresent){
+        if(!m.stacker){L.push('PRESENT → WFS_ERR_CDM_NOITEMS');error='cree que falló un retiro que ya entregó';creeFallo=true;break;}
+        L.push('PRESENT → WFS_SUCCESS');entregados+=t;L.push('evento ITEMSTAKEN');
+      }
+    }
+    return {m,n,pregunta,L,entregados,creeFallo,error,tandas};
+  }
+  function draw(){
+    $('#ca04b-n-o').textContent=$('#ca04b-n').value;
+    const m=M[$('#ca04b-m').value];
+    $('#ca04b-cfg').innerHTML='nombre lógico: DISP1<br>marca: '+m.n+'<br>proveedor: <span class="'+($('#ca04b-m').value==='met'?'':'ca04b-d')+'">'+m.dll+'</span>';
+    if(!visto||!$('#ca04b-ap').value){$('#ca04b-cap').textContent='Se ven al correr la prueba.';$('#ca04b-log').textContent='—';$('#ca04b-h').innerHTML='<span>Apuesta y corre la prueba.</span>';return;}
+    const r=corre();
+    $('#ca04b-cap').innerHTML='apilador intermedio: '+(r.m.stacker?'sí':'no')+'<br>máximo por vez: '+r.m.max;
+    $('#ca04b-log').innerHTML=r.L.map(x=>/ERR/.test(x)?'<span class="ca04b-d">'+x+'</span>':x).join('<br>');
+    let h;
+    if(r.creeFallo){
+      h='<span class="big">La prueba falla</span><span>La aplicación '+r.error+'. Ya salieron '+r.entregados+' de '+r.n+' billetes.'+(r.entregados?' Si ahora pide reversar el retiro, el banco regala ese dinero.':' No entrega nada a la clienta.')+'</span>';
+    }else h='<span class="big">La prueba pasa</span><span>Se entregaron los '+r.entregados+' billetes en '+r.tandas.length+(r.tandas.length===1?' tanda':' tandas')+'.</span>';
+    const a=$('#ca04b-ap').value,real=!r.creeFallo?'pasa':(r.entregados?'entrego':'nada');
+    h+='<span>'+(a===real?'Acertaste.':'Apostaste otra cosa.')+' Al cambiar de marca cambian la configuración y el proveedor; si la aplicación pregunta las capacidades, el programa no necesita tocarse, pero cada combinación hay que probarla.</span>';
+    if(!r.pregunta&&!r.creeFallo&&$('#ca04b-m').value!=='met')h+='<span class="warn">Esta vez funcionó por casualidad: prueba con otra marca o más billetes.</span>';
+    $('#ca04b-h').innerHTML=h;
+  }
+  $('#ca04b-go').addEventListener('click',()=>{if(!$('#ca04b-ap').value){$('#ca04b-h').innerHTML='<span class="warn">Apuesta primero.</span>';return;}visto=true;draw();});
+  ['m','a','n'].forEach(k=>$('#ca04b-'+k).addEventListener(k==='n'?'input':'change',()=>{visto=false;$('#ca04b-ap').value='';draw();}));
+  draw();
+})();
+</script>
+</body>
+</html>

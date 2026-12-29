@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El retiro paso a paso · Cajeros automáticos · Cajeros automáticos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="El cajero automático de punta a punta, contado para cualquier área: el *hardware*, los depósitos y el reciclaje de billetes, CEN/XFS y el *software* del cajero, el retiro paso a paso, la red de cajeros, el monitoreo del parque, el abastecimiento de efectivo y los ataques físicos y lógicos, del *skimming* al *jackpotting*.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="el-retiro-paso-a-paso">
+<header class="topbar"><a class="brand" href="index.html">Cajeros <b>automáticos</b></a><span class="eyebrow">Curso visual e interactivo · Banca y finanzas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 06 DE 12</span><h1>El retiro paso a paso: de la tarjeta a los billetes</h1><p class="lede">Viernes, 17:20. Patricia retira 200 en el cajero del centro comercial. En menos de un minuto la tarjeta se lee, el PIN se cifra, el banco decide, siete billetes se cuentan y todo queda escrito. Aquí se sigue segundo a segundo.</p><p class="descargas"><a href="06-el-retiro-paso-a-paso.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Viernes 9 de julio de 2027, 17:20. <b>Patricia Rojas</b> para en el vestíbulo del Centro Comercial Los Apamates, junto a la feria de comida, y saca su débito <b>··2208</b>. Quiere <b>200,00</b>. Introduce la tarjeta en el cajero <b>BEJ00147</b>, teclea su clave, elige «retiro» y el monto. Salen la tarjeta, <b>2 billetes de 50 y 5 de 20</b>, y el comprobante. Ella guarda todo y se va.</p><p>Visto desde fuera fueron unos segundos. Visto desde dentro, hubo una conversación con el chip, un <b>PIN</b> (<i>Personal Identification Number</i>, número de identificación personal) que nunca salió en claro, una pregunta que viajó hasta el banco y volvió, un mecanismo que contó siete billetes y un registro de cada paso. La regla que gobierna todo es sencilla: <b>o sale el dinero y se debita la cuenta, o no pasa ninguna de las dos cosas</b>.</p></div><div class="analogia"><b>Imagínalo así</b><p>Es como entregar un paquete con firma. Primero se comprueba quién lo recibe, después se anota en la planilla que va a salir, se entrega, y se confirma que la persona se lo llevó. Si algo falla en el medio, se tacha la anotación. Y si nadie puede decir si se entregó, no se inventa la respuesta: se revisa la planilla y el depósito.</p></div><figure class="fig fig-flujo" id="06-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 600" role="img" aria-label="Secuencia del retiro de 200 de Patricia: la tarjeta y el PIN en el cajero, la solicitud al host, el mensaje 0200 al switch y a Procesadora Ejemplo, la consulta al antifraude y al core, la respuesta 0210 y la orden de dispensar los billetes.">
+<defs><marker id="ca06-1-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="ca06-1-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="ca06-1-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="ca06-1-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="ca06-1-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="ca06-1-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="ca06-1-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="4.0" y="8" width="112" height="48" rx="8" class="c-fis"/>
+<text x="60.0" y="36.2" text-anchor="middle" class="t t-b" style="font-size:12px">Patricia</text>
+<line x1="60" y1="56" x2="60" y2="592" class="vida"/>
+<rect x="134.0" y="8" width="112" height="48" rx="8" class="c-fis"/>
+<text x="190.0" y="28.2" text-anchor="middle" class="t t-b" style="font-size:12px">Cajero</text>
+<text x="190.0" y="44.2" text-anchor="middle" class="t" style="font-size:12px">BEJ00147</text>
+<line x1="190" y1="56" x2="190" y2="592" class="vida"/>
+<rect x="264.0" y="8" width="112" height="48" rx="8" class="c-apl"/>
+<text x="320.0" y="28.2" text-anchor="middle" class="t t-b" style="font-size:12px">Host de</text>
+<text x="320.0" y="44.2" text-anchor="middle" class="t" style="font-size:12px">cajeros</text>
+<line x1="320" y1="56" x2="320" y2="592" class="vida"/>
+<rect x="394.0" y="8" width="112" height="48" rx="8" class="c-tra"/>
+<text x="450.0" y="36.2" text-anchor="middle" class="t t-b" style="font-size:12px">Switch</text>
+<line x1="450" y1="56" x2="450" y2="592" class="vida"/>
+<rect x="524.0" y="8" width="112" height="48" rx="8" class="c-red"/>
+<text x="580.0" y="28.2" text-anchor="middle" class="t t-b" style="font-size:12px">Procesadora</text>
+<text x="580.0" y="44.2" text-anchor="middle" class="t" style="font-size:12px">Ejemplo</text>
+<line x1="580" y1="56" x2="580" y2="592" class="vida"/>
+<rect x="644.0" y="8" width="112" height="48" rx="8" class="c-enl"/>
+<text x="700.0" y="28.2" text-anchor="middle" class="t t-b" style="font-size:12px">Fraude</text>
+<text x="700.0" y="44.2" text-anchor="middle" class="t" style="font-size:12px">y core</text>
+<line x1="700" y1="56" x2="700" y2="592" class="vida"/>
+<text x="125.0" y="90" text-anchor="middle" class="t" style="font-size:11.5px">① tarjeta, PIN, 200</text>
+<path d="M64 96 L186 96" style="fill:none;stroke:var(--c-fis);stroke-width:1.8" marker-end="url(#ca06-1-fis)"/>
+<text x="255.0" y="132" text-anchor="middle" class="t" style="font-size:11.5px">② solicitud</text>
+<path d="M194 138 L316 138" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#ca06-1-apl)"/>
+<text x="385.0" y="174" text-anchor="middle" class="t" style="font-size:11.5px">③ 0200</text>
+<path d="M324 180 L446 180" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#ca06-1-tra)"/>
+<text x="515.0" y="216" text-anchor="middle" class="t" style="font-size:11.5px">④ 0200</text>
+<path d="M454 222 L576 222" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#ca06-1-red)"/>
+<text x="640.0" y="258" text-anchor="middle" class="t" style="font-size:11.5px">⑤ riesgo, saldo</text>
+<path d="M584 264 L696 264" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#ca06-1-enl)"/>
+<text x="640.0" y="300" text-anchor="middle" class="t" style="font-size:11.5px">ok, memo</text>
+<path d="M696 306 L584 306" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca06-1-g)"/>
+<text x="515.0" y="342" text-anchor="middle" class="t" style="font-size:11.5px">⑥ 0210: 00</text>
+<path d="M576 348 L454 348" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca06-1-g)"/>
+<text x="385.0" y="384" text-anchor="middle" class="t" style="font-size:11.5px">0210: 00</text>
+<path d="M446 390 L324 390" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca06-1-g)"/>
+<text x="255.0" y="426" text-anchor="middle" class="t" style="font-size:11.5px">⑦ orden</text>
+<path d="M316 432 L194 432" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca06-1-g)"/>
+<text x="125.0" y="484" text-anchor="middle" class="t" style="font-size:11.5px">⑧ tarjeta</text>
+<path d="M186 490 L64 490" style="fill:none;stroke:var(--c-fis);stroke-width:1.8" marker-end="url(#ca06-1-fis)"/>
+<text x="125.0" y="524" text-anchor="middle" class="t" style="font-size:11.5px">⑨ billetes</text>
+<path d="M186 530 L64 530" style="fill:none;stroke:var(--c-fis);stroke-width:1.8" marker-end="url(#ca06-1-fis)"/>
+<text x="255.0" y="568" text-anchor="middle" class="t" style="font-size:11.5px">⑩ listo</text>
+<path d="M194 574 L316 574" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#ca06-1-apl)"/>
+</svg></div><figcaption><b>El retiro de 200 de punta a punta.</b> Las columnas son quienes intervienen; el tiempo baja. El <b>host de cajeros</b> (<i>ATM host</i>) es el sistema central que atiende a los cajeros y el <b>switch</b>, el programa que envía cada operación a quien debe decidirla. Las flechas continuas son preguntas u órdenes y las punteadas, respuestas. El dinero no sale hasta que la respuesta vuelve desde el banco.</figcaption></figure></section>
+<section><h2>Leer la tarjeta: chip, banda o sin contacto</h2><div class="prose"><p>El 147 tiene un <b>lector motorizado</b> (<i>motorized card reader</i>): traga la tarjeta, la sostiene mientras dura la operación y la devuelve. Además tiene un lector <b>sin contacto</b> (<i>contactless</i>), de esos donde basta acercar la tarjeta o el teléfono. Hay tres caminos:</p><ul><li><b>Chip:</b> el cajero y el chip mantienen un <b>diálogo EMV</b> (la norma de Europay, Mastercard y Visa): se elige la aplicación por su <b>AID</b> (<i>Application Identifier</i>, identificador de la aplicación), se leen datos, y la tarjeta firma la operación con un <b>criptograma</b>, un sello calculado con su clave que no se puede copiar.</li><li><b>Banda magnética</b> (<i>magnetic stripe</i>): la información es fija, así que copiarla es fácil (<a href="10-ataques-fisicos.html">capítulo 10</a>). Se usa de respaldo si el chip falla, y el banco decide si la acepta.</li><li><b>Sin contacto:</b> el diálogo es el mismo en versión corta; la tarjeta no entra al cajero, así que no hay nada que pueda quedar trabado.</li></ul><p>Patricia <b>inserta</b> su débito: es el camino <b>chip</b>. El AID es <code>A0000000031010</code>, la aplicación de Visa como ejemplo público. El diálogo orden por orden, con las verificaciones del chip y el voto entre tarjeta, terminal y emisor, se explica en <a href="https://aaramirez.github.io/puntos-de-venta/07-el-dialogo-emv.html" target="_blank" rel="noopener">Puntos de venta, cap. 7</a>. Lo que importa aquí es que un cajero <b>siempre pregunta al emisor en línea</b>: nunca entrega efectivo sin conexión.</p></div><figure class="fig fig-flujo" id="06-diagrama-2"><div class="lienzo"><svg viewBox="0 0 600 330" role="img" aria-label="Cómo se decide la lectura de la tarjeta: sin contacto si el cliente la acerca; si la inserta, el chip; si el chip no responde, el banco decide si acepta la banda o rechaza.">
+<defs><marker id="ca06-2-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="ca06-2-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="ca06-2-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="ca06-2-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="ca06-2-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="ca06-2-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="ca06-2-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="200" y="8" width="200" height="40" rx="8" class="c-fis"/>
+<text x="300.0" y="32.2" text-anchor="middle" class="t t-b" style="font-size:12px">¿Cómo llega la tarjeta?</text>
+<path d="M240 48 L130 92" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#ca06-2-g)"/>
+<path d="M360 48 L470 92" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#ca06-2-g)"/>
+<text x="150" y="72" text-anchor="end" class="t" style="font-size:11px">la acerca</text>
+<text x="450" y="72" text-anchor="start" class="t" style="font-size:11px">la inserta</text>
+<rect x="40" y="96" width="180" height="52" rx="8" class="c-enl"/>
+<text x="130.0" y="118.2" text-anchor="middle" class="t t-b" style="font-size:12px">Sin contacto</text>
+<text x="130.0" y="134.2" text-anchor="middle" class="t" style="font-size:12px">diálogo corto</text>
+<rect x="380" y="96" width="180" height="52" rx="8" class="c-apl"/>
+<text x="470.0" y="118.2" text-anchor="middle" class="t t-b" style="font-size:12px">Chip</text>
+<text x="470.0" y="134.2" text-anchor="middle" class="t" style="font-size:12px">diálogo EMV</text>
+<path d="M470 148 L470 190" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#ca06-2-g)"/>
+<text x="482" y="174" text-anchor="start" class="t" style="font-size:11px">no responde</text>
+<rect x="380" y="194" width="180" height="44" rx="8" class="c-tra"/>
+<text x="470.0" y="220.2" text-anchor="middle" class="t t-b" style="font-size:12px">¿Banco acepta banda?</text>
+<path d="M420 238 L340 274" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#ca06-2-g)"/>
+<path d="M520 238 L520 272" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#ca06-2-warm)"/>
+<text x="360" y="254" text-anchor="end" class="t" style="font-size:11px">sí</text>
+<text x="532" y="258" text-anchor="start" class="t" style="font-size:11px">no</text>
+<rect x="220" y="276" width="180" height="44" rx="8" class="c-fis"/>
+<text x="310.0" y="302.2" text-anchor="middle" class="t t-b" style="font-size:12px">Lee la banda</text>
+<rect x="440" y="276" width="150" height="44" rx="8" class="caja"/>
+<text x="515.0" y="302.2" text-anchor="middle" class="t t-b" style="font-size:12px">Rechaza</text>
+</svg></div><figcaption><b>Cómo se decide la lectura.</b> El cajero prefiere el chip; si no puede usarlo, el banco decide si acepta la banda o rechaza.</figcaption></figure><div class="prose"><p>Además, cuando el emisor comprueba ese PIN en línea y aprueba la operación, se ponen en cero los contadores de compras sin contacto de la tarjeta: es lo que permitirá a Patricia pagar sin clave al día siguiente (<a href="https://aaramirez.github.io/puntos-de-venta/08-sin-contacto.html" target="_blank" rel="noopener">Puntos de venta, cap. 8</a>).</p></div></section>
+<section><h2>El PIN en el teclado cifrado y el bloque que viaja</h2><div class="prose"><p>El PIN no lo teclea Patricia en la computadora del cajero, sino en el <b>EPP</b> (<i>Encrypting PIN Pad</i>, teclado cifrador del PIN): una pieza blindada que <b>cifra la clave antes de entregarla</b>. Si alguien intenta abrirla, borra sus claves.</p><p>Del teclado sale un <b>bloque de PIN</b> (<i>PIN block</i>): la clave mezclada con parte del número de tarjeta y cifrada, según la norma <b>ISO 9564</b>. La computadora solo ve ese bloque, igual que la red. En el host se <b>traduce</b> a la clave del siguiente tramo dentro de un <b>HSM</b> (<i>Hardware Security Module</i>, módulo de seguridad de hardware), y solo se comprueba en el lado del emisor, sin que nadie lo vea en claro.</p></div><figure class="fig fig-arquitectura" id="06-diagrama-3"><div class="lienzo"><svg viewBox="0 0 600 250" role="img" aria-label="Quién ve qué del PIN: en claro solo dentro del teclado cifrado; la computadora del cajero, la red y el host solo ven el bloque cifrado, que un módulo de seguridad traduce; el emisor lo verifica sin mostrarlo.">
+<defs><marker id="ca06-3-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="ca06-3-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="ca06-3-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="ca06-3-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="ca06-3-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="ca06-3-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="ca06-3-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="8" y="50" width="104" height="92" rx="8" class="c-fis"/>
+<text x="60.0" y="84.5" text-anchor="middle" class="t t-b" style="font-size:11.5px">Teclado (EPP)</text>
+<text x="60.0" y="100.0" text-anchor="middle" class="t" style="font-size:11.5px">PIN en claro</text>
+<text x="60.0" y="115.5" text-anchor="middle" class="t" style="font-size:11.5px">aquí cifra</text>
+<rect x="128" y="50" width="104" height="92" rx="8" class="c-enl"/>
+<text x="180.0" y="84.5" text-anchor="middle" class="t t-b" style="font-size:11.5px">Computadora</text>
+<text x="180.0" y="100.0" text-anchor="middle" class="t" style="font-size:11.5px">del cajero</text>
+<text x="180.0" y="115.5" text-anchor="middle" class="t" style="font-size:11.5px">bloque cifrado</text>
+<rect x="248" y="50" width="104" height="92" rx="8" class="c-apl"/>
+<text x="300.0" y="84.5" text-anchor="middle" class="t t-b" style="font-size:11.5px">Host</text>
+<text x="300.0" y="100.0" text-anchor="middle" class="t" style="font-size:11.5px">+ HSM</text>
+<text x="300.0" y="115.5" text-anchor="middle" class="t" style="font-size:11.5px">traduce la clave</text>
+<rect x="368" y="50" width="104" height="92" rx="8" class="c-tra"/>
+<text x="420.0" y="92.3" text-anchor="middle" class="t t-b" style="font-size:11.5px">Switch y red</text>
+<text x="420.0" y="107.8" text-anchor="middle" class="t" style="font-size:11.5px">bloque cifrado</text>
+<rect x="488" y="50" width="104" height="92" rx="8" class="c-red"/>
+<text x="540.0" y="84.5" text-anchor="middle" class="t t-b" style="font-size:11.5px">Emisor</text>
+<text x="540.0" y="100.0" text-anchor="middle" class="t" style="font-size:11.5px">+ HSM</text>
+<text x="540.0" y="115.5" text-anchor="middle" class="t" style="font-size:11.5px">verifica</text>
+<path d="M112 96 L126 96" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#ca06-3-g)"/>
+<path d="M232 96 L246 96" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#ca06-3-g)"/>
+<path d="M352 96 L366 96" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#ca06-3-g)"/>
+<path d="M472 96 L486 96" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#ca06-3-g)"/>
+<text x="60" y="30" text-anchor="middle" class="t t-b" style="font-size:11.5px">solo aquí en claro</text>
+<line x1="8" y1="164" x2="112" y2="164" class="ln"/>
+<line x1="128" y1="164" x2="592" y2="164" class="ln ln-d"/>
+<text x="360" y="186" text-anchor="middle" class="t t-m" style="font-size:12px">siempre cifrado: nadie del banco lo lee</text>
+<text x="300" y="222" text-anchor="middle" class="t t-m" style="font-size:12px">Cada tramo usa su propia clave; el HSM traduce sin mostrar el PIN.</text>
+</svg></div><figcaption><b>Quién ve qué del PIN.</b> La clave existe en claro solo dentro del EPP. Los tramos siguientes la llevan cifrada y cada HSM la traduce o la verifica sin mostrarla.</figcaption></figure><div class="prose"><p>El cómo de las claves, el bloque y el HSM es de <a href="https://aaramirez.github.io/banca/21-criptografia-bancaria.html" target="_blank" rel="noopener">Cómo funciona un banco, cap. 21</a>. Aquí alcanza con esto: <b>ni el personal del banco ni el cajero conocen el PIN de Patricia</b>.</p></div></section>
+<section><h2>El mensaje al <i>host</i> de cajeros y la autorización del emisor</h2><div class="prose"><p>Con el PIN tecleado y el monto elegido, el cajero manda la <b>solicitud de transacción</b> (<i>transaction request</i>) al host, por el protocolo <b>NDC</b> (<i>NCR Direct Connect</i>, conexión directa de NCR) que se explica en el <a href="05-la-aplicacion-del-cajero.html">capítulo 5</a>. Lleva, simplificado: el identificador del cajero, los datos leídos de la tarjeta, el código de la operación (las teclas que eligió), el monto, el bloque de PIN y los datos del chip. El chip firmó con un <b>ARQC</b> (<i>Authorisation Request Cryptogram</i>, criptograma de solicitud de autorización) y el contador de la tarjeta (<b>ATC</b>, <i>Application Transaction Counter</i>) marca <code>0147</code>.</p><p>El host convierte eso en un mensaje <b>ISO 8583</b>, el idioma de las transacciones con tarjeta (<a href="https://aaramirez.github.io/banca/13-iso-8583.html" target="_blank" rel="noopener">Cómo funciona un banco, cap. 13</a>): un <code>0200</code> (pedido financiero) que viaja al <i>switch</i>. Como la tarjeta es del mismo banco (es <b>on-us</b>, «de la casa»), el <i>switch</i> la manda a <b>Procesadora Ejemplo</b>, que pregunta al motor antifraude y al sistema central de cuentas (el <i>core</i>), donde anota el débito en el <b>memo</b> (<i>memo posting</i>, el registro provisional de lo que ya salió). La respuesta es un <code>0210</code>.</p><div class="tbl"><table><thead><tr><th>Campo</th><th>Qué es</th><th>En el retiro de Patricia</th></tr></thead><tbody><tr><td>0</td><td>tipo de mensaje</td><td><code>0200</code></td></tr><tr><td>2</td><td>número de tarjeta</td><td><code>4555 01•• •••• 2208</code></td></tr><tr><td>3</td><td>código de proceso (<i>processing code</i>)</td><td><code>011000</code>: retiro (<code>01</code>) desde la cuenta de ahorro (<code>10</code>)</td></tr><tr><td>4 y 49</td><td>monto y moneda</td><td><code>000000020000</code> y <code>840</code></td></tr><tr><td>7</td><td>fecha y hora de transmisión, universal</td><td><code>0709212027</code>: 21:20:27, las 17:20:27 locales</td></tr><tr><td>11 y 37</td><td><b>STAN</b> (<i>System Trace Audit Number</i>, número de traza) y <b>RRN</b> (<i>Retrieval Reference Number</i>, referencia de recuperación)</td><td><code>004718</code> y <code>719021004718</code></td></tr><tr><td>18</td><td>categoría del comercio</td><td><code>6011</code>: entrega automática de efectivo</td></tr><tr><td>22</td><td>cómo se leyó la tarjeta</td><td><code>051</code>: chip con PIN</td></tr><tr><td>41</td><td>identificador del terminal</td><td><code>BEJ00147</code></td></tr><tr><td>43</td><td>nombre y lugar</td><td><code>CC LOS APAMATES PB</code></td></tr><tr><td>52 y 55</td><td>bloque de PIN y datos del chip</td><td>cifrado · <code>ATC 0147</code>, ARQC</td></tr></tbody></table></div><p>La referencia del curso arma el RRN así: último dígito del año (<code>7</code>), día del año (<code>190</code>, el 9 de julio), hora universal (<code>21</code>) y STAN (<code>004718</code>).</p><p>El emisor comprueba tarjeta, PIN, criptograma, límites (el límite de retiro diario de la débito estándar es <b>500</b>, y el de una operación, 300), fraude y saldo, y responde <code>00</code> con la autorización <b>742906</b>. Cómo decide, pregunta por pregunta, está en <a href="https://aaramirez.github.io/procesadores-de-tarjetas/07-la-autorizacion-paso-a-paso.html" target="_blank" rel="noopener">Procesadores de tarjetas, cap. 7</a>; el viaje por el <i>switch</i> y sus relojes, en <a href="https://aaramirez.github.io/switch-transaccional/03-tiempos-y-reversos.html" target="_blank" rel="noopener">Switch transaccional, cap. 3</a>.</p><p>La <b>orden de respuesta</b> (<i>transaction reply command</i>) del host al cajero no dice solo «sí»: dice <b>a qué estado ir</b>, <b>cuántos billetes sacar de cada casete</b>, qué pantalla mostrar, qué imprimir, y si devolver o retener la tarjeta. La respuesta lleva además el <b>ARPC</b> (<i>Authorisation Response Cryptogram</i>, criptograma de respuesta de autorización), con el que el chip comprueba que contestó su emisor.</p><p>Antes de seguir con lo que pasa dentro del dispensador, recorre el retiro completo.</p></div><div class="lab" id="06-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Retiro completo</h3></div><p class="hint">Inserta la tarjeta, teclea un PIN (el de prueba es 2468), pide un monto y sigue cada paso. A la derecha verás el estado del cajero, los mensajes con el host, los campos ISO 8583 y las líneas del diario. Antes de pedir el dinero, apuesta cuántos billetes de cada valor saldrán si pides 300.</p><style>
+[id="06-lab-1"] .ca06a-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+[id="06-lab-1"] .ca06a-pant{background:var(--ink);color:var(--card);border-radius:10px;padding:16px;min-height:130px;display:grid;gap:8px;align-content:center;text-align:center;font:600 1rem var(--f-mono)}
+[id="06-lab-1"] .ca06a-pant small{opacity:.75;font-size:.75rem}
+[id="06-lab-1"] .ca06a-log{max-height:230px;overflow:auto;font:500 .76rem var(--f-mono);display:grid;gap:3px;align-content:start;overflow-wrap:anywhere}
+[id="06-lab-1"] .ca06a-up{color:var(--c-apl)}
+[id="06-lab-1"] .ca06a-dn{color:var(--c-enl)}
+[id="06-lab-1"] .ca06a-bet{display:flex;flex-wrap:wrap;gap:8px 14px;font:500 .86rem var(--f-display)}
+[id="06-lab-1"] .ca06a-bet select{margin-left:4px}
+[id="06-lab-1"] h4{margin:0 0 4px;font:600 .8rem var(--f-display);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+</style>
+<div class="ca06a-bet" role="group" aria-label="Tu apuesta de billetes">
+<span>Tu apuesta para un retiro de 300:</span>
+<label>de 50<select id="ca06a-a50"></select></label><label>de 20<select id="ca06a-a20"></select></label><label>de 10<select id="ca06a-a10"></select></label>
+</div>
+<div class="ca06a-g">
+<div><h4 id="ca06a-est">Estado</h4><div class="ca06a-pant" id="ca06a-p" aria-live="polite"></div><div class="btns" id="ca06a-b"></div></div>
+<div><h4>Mensajes cajero y host</h4><div class="readout texto"><div class="ca06a-log" id="ca06a-m" aria-live="polite"></div></div></div>
+<div><h4>ISO 8583 del host (simplificado)</h4><div class="readout texto"><div class="ca06a-log" id="ca06a-i"></div></div></div>
+<div><h4>Diario electrónico</h4><div class="readout texto"><div class="ca06a-log" id="ca06a-d"></div></div></div>
+</div>
+<div class="readout texto" id="ca06a-r" aria-live="polite"></div>
+<div class="btns"><button type="button" id="ca06a-x">Reiniciar el día</button></div></div></section>
+<section><h2>Dispensar, presentar y retraer: el cliente que no toma los billetes</h2><div class="prose"><p>La mezcla de billetes la decide el host con lo que hay en cada casete. Los del 147 guardan billetes de 10 (C1), 20 (C2 y C3) y 50 (C4). En este curso la regla es que los de 50 entran a partir de 200, uno por cada 100 del monto, y el resto va en 20 (y en 10 si sobra). Para 200 son <b>2 de 50 del C4 y 5 de 20 del C2</b>.</p><p>Entregar billetes es una cadena de pasos físicos, con sensores en cada uno:</p><ol class="steps"><li><span><b>Recoger</b> (<i>pick</i>): el dispensador saca billete por billete del casete.</span></li><li><span><b>Comprobar:</b> un sensor mide el grosor; si salen dos pegados (<b>doble</b>, <i>double</i>), van al casete de rechazo C5.</span></li><li><span><b>Apilar</b> los billetes buenos en una pila.</span></li><li><span><b>Presentar</b> (<i>present</i>): el obturador se abre y ofrece el fajo.</span></li><li><span><b>Confirmar</b> que el cliente lo tomó.</span></li><li><span>Si no lo toma en <b>30 segundos</b> (con pitidos de aviso), <b>retraer</b> (<i>retract</i>): el fajo vuelve adentro y va al C5.</span></li></ol></div><figure class="fig fig-flujo" id="06-diagrama-4"><div class="lienzo"><svg viewBox="0 0 600 500" role="img" aria-label="Recorrido de los billetes: recoger, comprobar doble, apilar, presentar y esperar. Un doble va al casete de rechazo; si el cliente toma el fajo, termina; si no en 30 segundos, se retrae al casete de rechazo; un atasco deja el conteo incierto.">
+<defs><marker id="ca06-4-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="ca06-4-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="ca06-4-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="ca06-4-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="ca06-4-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="ca06-4-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="ca06-4-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="170" y="8" width="200" height="42" rx="8" class="c-apl"/>
+<text x="270.0" y="33.2" text-anchor="middle" class="t t-b" style="font-size:12px">1 · Recoger del casete</text>
+<rect x="170" y="80" width="200" height="42" rx="8" class="c-apl"/>
+<text x="270.0" y="105.2" text-anchor="middle" class="t t-b" style="font-size:12px">2 · Comprobar (grosor)</text>
+<rect x="170" y="152" width="200" height="42" rx="8" class="c-apl"/>
+<text x="270.0" y="177.2" text-anchor="middle" class="t t-b" style="font-size:12px">3 · Apilar</text>
+<rect x="170" y="224" width="200" height="42" rx="8" class="c-apl"/>
+<text x="270.0" y="249.2" text-anchor="middle" class="t t-b" style="font-size:12px">4 · Presentar</text>
+<rect x="170" y="296" width="200" height="42" rx="8" class="c-enl"/>
+<text x="270.0" y="321.2" text-anchor="middle" class="t t-b" style="font-size:12px">5 · Esperar 30 s</text>
+<path d="M270 50 L270 78" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#ca06-4-g)"/>
+<path d="M270 122 L270 150" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#ca06-4-g)"/>
+<path d="M270 194 L270 222" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#ca06-4-g)"/>
+<path d="M270 266 L270 294" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#ca06-4-g)"/>
+<path d="M270 338 L270 372" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#ca06-4-g)"/>
+<text x="282" y="360" text-anchor="start" class="t" style="font-size:11px">lo toma</text>
+<rect x="170" y="374" width="200" height="42" rx="8" class="c-fis"/>
+<text x="270.0" y="399.2" text-anchor="middle" class="t t-b" style="font-size:12px">Entregado</text>
+<rect x="420" y="80" width="170" height="42" rx="8" class="c-tra"/>
+<text x="505.0" y="105.2" text-anchor="middle" class="t t-b" style="font-size:12px">C5: rechazo</text>
+<path d="M370 101 L418 101" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#ca06-4-warm)"/>
+<text x="394" y="94" text-anchor="middle" class="t" style="font-size:11px">doble</text>
+<path d="M370 317 C480 317 505 250 505 124" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#ca06-4-warm)"/>
+<text x="430" y="338" text-anchor="start" class="t" style="font-size:11px">no lo toma: retraer</text>
+<rect x="10" y="152" width="130" height="56" rx="8" class="caja"/>
+<text x="75.0" y="176.3" text-anchor="middle" class="t t-b" style="font-size:11.5px">Atasco</text>
+<text x="75.0" y="191.8" text-anchor="middle" class="t" style="font-size:11.5px">conteo incierto</text>
+<path d="M170 29 C90 40 75 90 75 150" style="fill:none;stroke:var(--warm);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca06-4-warm)"/>
+<text x="300" y="466" text-anchor="middle" class="t t-m" style="font-size:12px">Cada flecha es lo que dice un sensor.</text>
+</svg></div><figcaption><b>El recorrido de los billetes.</b> Cada caja es un estado del dispensador y cada flecha, lo que dice un sensor. Un atasco o una pila que no se tomó no llevan al mismo lugar.</figcaption></figure><div class="prose"><p>Antes de los billetes sale la <b>tarjeta</b>: la regla habitual es que el cliente retire primero la tarjeta y después el efectivo, porque quien se va con el dinero en la mano olvida el plástico. Si no la toma en el plazo, el lector la retiene.</p><p>El cajero del 147 es <b>reciclador</b> y tiene un lector de billetes. En este curso, cuando retrae un fajo lo cuenta al pasarlo al C5. Eso permite decir si volvieron todos.</p></div></section>
+<section><h2>El reverso cuando el cajero no pudo entregar</h2><div class="prose"><p>Si la cuenta ya quedó debitada y el dinero no salió, hay que <b>deshacer</b>. El mensaje es el <b>reverso</b> (<i>reversal</i>), que en ISO 8583 es un <code>0400</code> (pedido) o un <code>0420</code> (<b>aviso</b>, <i>advice</i>: comunica un hecho consumado, sin pedir permiso), con su acuse <code>0410</code> o <code>0430</code>.</p><p>Antes de ver la regla, provoca las fallas y apuesta qué pasa con la cuenta.</p></div><div class="lab" id="06-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Falla a mitad</h3></div><p class="hint">Elige qué se rompe, predice si la cuenta quedará debitada y si habrá reverso, y después ejecuta. Mira el reverso, la retracción y lo que queda escrito en el diario.</p><style>
+[id="06-lab-2"] .ca06b-log{font:500 .78rem var(--f-mono);display:grid;gap:3px;overflow-wrap:anywhere}
+[id="06-lab-2"] .ca06b-up{color:var(--c-apl)}
+[id="06-lab-2"] .ca06b-dn{color:var(--c-enl)}
+[id="06-lab-2"] .ca06b-q{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font:500 .86rem var(--f-display)}
+[id="06-lab-2"] select{max-width:100%}
+</style>
+<p class="hint">Patricia pide 200. El banco autoriza y la cuenta queda debitada. Entonces algo falla. Predice antes de ejecutar.</p>
+<div class="ctls">
+<div class="ctl" style="grid-column:1/-1"><label for="ca06b-f">Qué falla</label><select id="ca06b-f">
+<option value="antes">El dispensador se traba y cuenta que no salió nada</option>
+<option value="parte">Salen 150 y el resto se atasca (conteo seguro)</option>
+<option value="incierto">Atasco: el sensor no sabe cuántos salieron</option>
+<option value="notoma">Patricia no toma el fajo (retracción)</option>
+<option value="sinrta">La respuesta del host no llega al cajero</option></select></div>
+<div class="ctl" id="ca06b-c1"><label for="ca06b-t">Fajo retraído</label><select id="ca06b-t"><option value="todo">Vuelve completo</option><option value="falta">Falta algún billete</option></select></div>
+<div class="ctl" id="ca06b-c2"><label for="ca06b-n">El cajero cuenta lo retraído</label><select id="ca06b-n"><option value="si">Sí</option><option value="no">No</option></select></div>
+<div class="ctl"><label for="ca06b-a">Envíos del reverso sin acuse</label><output id="ca06b-a-o"></output><input type="range" id="ca06b-a" min="0" max="6" value="0"></div>
+</div>
+<div class="ca06b-q"><span>Al final, la cuenta queda debitada en:</span><div class="btns" id="ca06b-p1"><button type="button" data-v="0">0</button><button type="button" data-v="50">50</button><button type="button" data-v="150">150</button><button type="button" data-v="200">200</button></div></div>
+<div class="ca06b-q"><span>¿Saldrá un reverso?</span><div class="btns" id="ca06b-p2"><button type="button" data-v="si">Sí</button><button type="button" data-v="no">No</button></div></div>
+<div class="btns"><button type="button" class="primary" id="ca06b-go">Ejecutar</button></div>
+<div class="readout texto" id="ca06b-o" aria-live="polite"></div>
+<div class="readout texto"><div class="ca06b-log" id="ca06b-l" aria-live="polite"></div></div></div><div class="prose"><div class="tbl"><table><thead><tr><th>Qué pasó</th><th>¿Reverso automático?</th><th>Por qué</th></tr></thead><tbody><tr><td>El banco rechazó (por ejemplo, fondos insuficientes)</td><td>No</td><td>no hubo débito</td></tr><tr><td>No llegó respuesta antes de que venza el plazo</td><td>Sí, total</td><td>el cajero no entrega; no se sabe si se debitó, y deshacer lo que no ocurrió no hace daño</td></tr><tr><td>El dispensador falló antes de presentar y <b>contó que no salió nada</b></td><td>Sí, total</td><td>se sabe que no hubo entrega</td></tr><tr><td>Salió una parte conocida</td><td>Sí, parcial</td><td>se corrige al monto entregado (campo 95, montos de reemplazo)</td></tr><tr><td>La clienta no tomó el fajo y el 147 contó que volvió completo</td><td>Sí, total</td><td>se sabe que no se lo llevó</td></tr><tr><td>Volvió incompleto, o el sensor no puede decir cuántos salieron</td><td><b>No</b></td><td>queda <b>en duda</b>: lo resuelven los contadores, el diario y el cuadre</td></tr></tbody></table></div><p>La última fila es la más delicada: si el cajero reversara sin estar seguro, un cliente podría quedarse con parte del fajo y recibir el débito devuelto entero. Por eso los bancos prefieren <b>dejarlo en duda</b> y revisarlo con los billetes en la mano (el <a href="08-monitoreo.html">capítulo 8</a> y el <a href="12-reclamos-y-fraude.html">capítulo 12</a> siguen un caso así). Esto precisa el resumen de <a href="https://aaramirez.github.io/banca/14-cajeros-automaticos.html" target="_blank" rel="noopener">Cómo funciona un banco, cap. 14</a>, donde ante un atasco el centro «reversa la operación»: es así cuando el cajero sabe con seguridad cuánto salió.</p></div><figure class="fig fig-flujo" id="06-diagrama-5"><div class="lienzo"><svg viewBox="0 0 600 430" role="img" aria-label="Un reverso que insiste: el cajero informa que no entregó, el host manda un 0420, no llega acuse, reintenta cada 30 segundos hasta cinco veces y, si nunca llega, la operación queda en duda para el cuadre.">
+<defs><marker id="ca06-5-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="ca06-5-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="ca06-5-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="ca06-5-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="ca06-5-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="ca06-5-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="ca06-5-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="15.0" y="8" width="130" height="40" rx="8" class="c-fis"/>
+<text x="80.0" y="32.2" text-anchor="middle" class="t t-b" style="font-size:12px">Cajero</text>
+<line x1="80" y1="48" x2="80" y2="370" class="vida"/>
+<rect x="230.0" y="8" width="140" height="40" rx="8" class="c-apl"/>
+<text x="300.0" y="32.2" text-anchor="middle" class="t t-b" style="font-size:12px">Host y switch</text>
+<line x1="300" y1="48" x2="300" y2="370" class="vida"/>
+<rect x="450.0" y="8" width="140" height="40" rx="8" class="c-red"/>
+<text x="520.0" y="32.2" text-anchor="middle" class="t t-b" style="font-size:12px">Emisor</text>
+<line x1="520" y1="48" x2="520" y2="370" class="vida"/>
+<text x="190.0" y="78" text-anchor="middle" class="t" style="font-size:11.5px">① no entregué</text>
+<path d="M84 84 L296 84" style="fill:none;stroke:var(--c-fis);stroke-width:1.8" marker-end="url(#ca06-5-fis)"/>
+<text x="410.0" y="120" text-anchor="middle" class="t" style="font-size:11.5px">② 0420 (aviso)</text>
+<path d="M304 126 L516 126" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#ca06-5-red)"/>
+<text x="410" y="150" text-anchor="middle" class="t" style="font-size:11.5px">✕ sin acuse</text>
+<text x="410.0" y="194" text-anchor="middle" class="t" style="font-size:11.5px">③ 0420, 30 s después</text>
+<path d="M304 200 L516 200" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#ca06-5-red)"/>
+<text x="410" y="224" text-anchor="middle" class="t" style="font-size:11.5px">✕ … hasta 5 reintentos</text>
+<text x="410.0" y="270" text-anchor="middle" class="t" style="font-size:11.5px">④ 0420</text>
+<path d="M304 276 L516 276" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#ca06-5-red)"/>
+<text x="410.0" y="312" text-anchor="middle" class="t" style="font-size:11.5px">0430: recibido</text>
+<path d="M516 318 L304 318" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca06-5-g)"/>
+<rect x="100" y="346" width="400" height="60" rx="8" class="caja"/>
+<text x="300.0" y="372.2" text-anchor="middle" class="t t-b" style="font-size:12px">Si nunca hay acuse</text>
+<text x="300.0" y="388.2" text-anchor="middle" class="t" style="font-size:12px">la operación queda «en duda» y la resuelve el cuadre</text>
+</svg></div><figcaption><b>Un reverso que insiste.</b> El host no recibe el acuse, reintenta cada 30 segundos hasta 5 veces y, si nunca llega, la operación queda en duda para el cuadre.</figcaption></figure><div class="prose"><p>El plazo de los reintentos lo fija el <a href="https://aaramirez.github.io/switch-transaccional/03-tiempos-y-reversos.html" target="_blank" rel="noopener"><i>switch</i> de Banco Ejemplo</a>. En el 147, el cajero espera la respuesta del host hasta <b>30 segundos</b>: cada reloj de afuera debe ser más largo que el de adentro.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Simula un retiro con fallas</h3></div><p>Vas a escribir las reglas de la tabla anterior en un programa pequeño. En la carpeta <code>cajeros-automaticos</code> del <a href="01-el-mapa-del-cajero.html">cap. 1</a>, activa el entorno:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>cd $HOME\cajeros-automaticos</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\Activate.ps1</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/cajeros-automaticos</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Guarda este programa como <code>ca06_retiro.py</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># Qué hace el host cuando un retiro no termina limpio (simplificado).</span>
+<span class="ln">MONTO = 20000                      # en centavos</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def cerrar(entregado, seguro=True, acuses_que_fallan=0):</span>
+<span class="ln">    """entregado: centavos que el cajero sabe que salieron."""</span>
+<span class="ln">    if not seguro:</span>
+<span class="ln">        return "en duda: no se reversa; se resuelve en el cuadre", MONTO</span>
+<span class="ln">    if entregado == MONTO:</span>
+<span class="ln">        return "completado", MONTO</span>
+<span class="ln">    falta = MONTO - entregado</span>
+<span class="ln">    for intento in range(6):       # primer envío y 5 reintentos, cada 30 s</span>
+<span class="ln">        if intento &gt;= acuses_que_fallan:</span>
+<span class="ln">            tipo = "total" if entregado == 0 else "parcial"</span>
+<span class="ln">            return f"reverso {tipo} 0420 confirmado a los {30 * intento} s", MONTO - falta</span>
+<span class="ln">        print(f"    t+{30 * intento:&gt;3} s  0420 sin acuse")</span>
+<span class="ln">    return "en duda: 5 reintentos sin acuse", MONTO</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">casos = [("Entrega completa", MONTO, True, 0),</span>
+<span class="ln">         ("Falla antes de presentar, no salió nada", 0, True, 0),</span>
+<span class="ln">         ("Salió una parte conocida (150,00)", 15000, True, 0),</span>
+<span class="ln">         ("No se sabe cuánto salió", 0, False, 0),</span>
+<span class="ln">         ("Falla y el enlace cae al reversar", 0, True, 9)]</span>
+<span class="ln"></span>
+<span class="ln">for nombre, entregado, seguro, fallas in casos:</span>
+<span class="ln">    print(nombre)</span>
+<span class="ln">    estado, debito = cerrar(entregado, seguro, fallas)</span>
+<span class="ln">    print(f"  {estado}\n  la cuenta queda debitada en {debito / 100:.2f}")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 29 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Ejecútalo:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python ca06_retiro.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Cambia el último caso a <code>3</code> fallas y mira cuántos segundos tarda el reverso en entrar.</span></li><li><span>Agrega un caso de «retracción incompleta» y decide con qué parámetros va.</span></li></ol><p><b>Qué observar:</b> la palabra importante es <code>seguro</code>: sin certeza de cuánto salió, el programa no toca la cuenta aunque sea tentador devolver todo. Y un reverso que no recibe acuse no desaparece: termina en duda.</p></div></section>
+<section><h2>El diario electrónico: la evidencia de cada operación</h2><div class="prose"><p>El <b>diario electrónico</b> (<i>electronic journal</i>, el antiguo rollo de papel pasado a archivo) es la bitácora del cajero: una línea por hecho, con hora. No guarda el PIN ni el número completo de la tarjeta. Así quedó el retiro de Patricia (formato simplificado):</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">2027-07-09 17:20:02  BEJ00147  TARJETA INSERTADA ····2208 (chip)</span>
+<span class="ln">2027-07-09 17:20:04  APLICACION A0000000031010</span>
+<span class="ln">2027-07-09 17:20:15  PIN INGRESADO (cifrado en el EPP)</span>
+<span class="ln">2027-07-09 17:20:24  RETIRO AHORRO 200,00 SOLICITADO</span>
+<span class="ln">2027-07-09 17:20:27  SOLICITUD ENVIADA  ATC 0147</span>
+<span class="ln">2027-07-09 17:20:29  RESPUESTA 00  AUT 742906  STAN 004718  RRN 719021004718</span>
+<span class="ln">2027-07-09 17:20:31  DISPENSA C4 2x50  C2 5x20  RECHAZADOS 0</span>
+<span class="ln">2027-07-09 17:20:35  TARJETA DEVUELTA</span>
+<span class="ln">2027-07-09 17:20:38  TARJETA TOMADA</span>
+<span class="ln">2027-07-09 17:20:40  EFECTIVO PRESENTADO 7 BILLETES</span>
+<span class="ln">2027-07-09 17:20:44  EFECTIVO TOMADO</span>
+<span class="ln">2027-07-09 17:20:46  COMPROBANTE IMPRESO</span>
+<span class="ln">2027-07-09 17:20:47  OPERACION TERMINADA</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>El diario se compara con los <b>contadores</b> del cajero (cuántos billetes quedan y cuántos se movieron) y, si hace falta, con el video. Para que sirva de evidencia tiene que estar <b>completo, con la hora correcta</b> y protegido contra cambios; muchos bancos lo envían al centro apenas se escribe, para que dañar el cajero no borre la historia.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Un diario que detecta cambios</h3></div><p>Un diario en el que se puede editar una línea no prueba nada. Con la biblioteca estándar de Python vas a encadenar las líneas con un <b>hash</b> (una huella corta que cambia si el texto cambia): cada huella incluye la anterior. En la carpeta <code>cajeros-automaticos</code>, con el entorno activado, guarda esto como <code>ca06_diario.py</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># Un diario encadenado: si alguien cambia una línea, se nota.</span>
+<span class="ln">import hashlib</span>
+<span class="ln"></span>
+<span class="ln">LINEAS = ["17:20:02 TARJETA INSERTADA 2208",</span>
+<span class="ln">          "17:20:29 RESPUESTA 00 AUT 742906",</span>
+<span class="ln">          "17:20:31 DISPENSA C4 2x50 C2 5x20",</span>
+<span class="ln">          "17:20:44 EFECTIVO TOMADO",</span>
+<span class="ln">          "17:20:47 OPERACION TERMINADA"]</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def encadenar(lineas):</span>
+<span class="ln">    anterior, salida = "0" * 12, []</span>
+<span class="ln">    for linea in lineas:</span>
+<span class="ln">        anterior = hashlib.sha256((anterior + linea).encode()).hexdigest()[:12]</span>
+<span class="ln">        salida.append((linea, anterior))</span>
+<span class="ln">    return salida</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def verificar(diario):</span>
+<span class="ln">    anterior = "0" * 12</span>
+<span class="ln">    for n, (linea, huella) in enumerate(diario, 1):</span>
+<span class="ln">        calculada = hashlib.sha256((anterior + linea).encode()).hexdigest()[:12]</span>
+<span class="ln">        if calculada != huella:</span>
+<span class="ln">            return f"ALTERADA en la línea {n}: {linea}"</span>
+<span class="ln">        anterior = huella</span>
+<span class="ln">    return "cadena intacta"</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">diario = encadenar(LINEAS)</span>
+<span class="ln">for linea, huella in diario:</span>
+<span class="ln">    print(huella, linea)</span>
+<span class="ln">print(verificar(diario))</span>
+<span class="ln"></span>
+<span class="ln">falso = list(diario)</span>
+<span class="ln">falso[2] = ("17:20:31 DISPENSA C4 1x50 C2 5x20", falso[2][1])</span>
+<span class="ln">print(verificar(falso))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 36 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python ca06_diario.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Añade al final del programa las líneas <code>copia = list(diario)</code>, <code>del copia[3]</code> y <code>print(verificar(copia))</code> (borran la línea 4 de una copia del diario intacto) y vuelve a ejecutar.</span></li><li><span>Piensa qué pasaría si un intruso pudiera recalcular todas las huellas.</span></li></ol><p><b>Qué observar:</b> cambiar o quitar una línea rompe la cadena desde ese punto. Pero quien controle el equipo puede rehacer la cadena entera: por eso, además, el diario se envía fuera del cajero.</p></div></section>
+<section><h2>Retiro sin tarjeta: código en la app o QR en la pantalla</h2><div class="prose"><p>Se puede sacar dinero sin plástico (<i>cardless withdrawal</i>). La idea es que la <b>app del banco</b>, donde el cliente ya se identificó, autorice el retiro:</p><ul><li><b>Código:</b> en la app se pide el monto y sale un código de un solo uso (por ejemplo, de 8 dígitos, válido 15 minutos). En el cajero se elige «retiro sin tarjeta» y se teclea.</li><li><b>QR</b> (<i>Quick Response</i>, respuesta rápida: el cuadrado de puntos que lee una cámara): el cajero muestra un QR de una sola operación; el cliente lo escanea con la app, confirma el monto y la huella o el rostro, y el cajero entrega.</li></ul></div><figure class="fig fig-flujo" id="06-diagrama-6"><div class="lienzo"><svg viewBox="0 0 600 440" role="img" aria-label="Retiro con QR: el cajero pide al host una sesión y muestra un código QR, la clienta lo escanea con la app del banco y confirma monto y huella, el host da la orden de entregar al cajero.">
+<defs><marker id="ca06-6-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="ca06-6-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="ca06-6-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="ca06-6-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="ca06-6-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="ca06-6-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="ca06-6-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="10.0" y="8" width="120" height="46" rx="8" class="c-fis"/>
+<text x="70.0" y="27.2" text-anchor="middle" class="t t-b" style="font-size:12px">Cliente</text>
+<text x="70.0" y="43.2" text-anchor="middle" class="t" style="font-size:12px">y su app</text>
+<line x1="70" y1="54" x2="70" y2="430" class="vida"/>
+<rect x="225.0" y="8" width="150" height="46" rx="8" class="c-fis"/>
+<text x="300.0" y="35.2" text-anchor="middle" class="t t-b" style="font-size:12px">Cajero</text>
+<line x1="300" y1="54" x2="300" y2="430" class="vida"/>
+<rect x="450.0" y="8" width="140" height="46" rx="8" class="c-apl"/>
+<text x="520.0" y="27.2" text-anchor="middle" class="t t-b" style="font-size:12px">Banco</text>
+<text x="520.0" y="43.2" text-anchor="middle" class="t" style="font-size:12px">host y app</text>
+<line x1="520" y1="54" x2="520" y2="430" class="vida"/>
+<text x="410.0" y="90" text-anchor="middle" class="t" style="font-size:11.5px">① pide una sesión</text>
+<path d="M304 96 L516 96" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#ca06-6-apl)"/>
+<text x="410.0" y="136" text-anchor="middle" class="t" style="font-size:11.5px">② código de sesión</text>
+<path d="M516 142 L304 142" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca06-6-g)"/>
+<text x="185.0" y="182" text-anchor="middle" class="t" style="font-size:11.5px">③ muestra el QR</text>
+<path d="M296 188 L74 188" style="fill:none;stroke:var(--c-fis);stroke-width:1.8" marker-end="url(#ca06-6-fis)"/>
+<text x="295.0" y="234" text-anchor="middle" class="t" style="font-size:11.5px">④ escanea, elige monto y confirma</text>
+<path d="M74 240 L516 240" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#ca06-6-tra)"/>
+<text x="410.0" y="286" text-anchor="middle" class="t" style="font-size:11.5px">⑤ orden: entregar 100</text>
+<path d="M516 292 L304 292" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#ca06-6-red)"/>
+<text x="185.0" y="332" text-anchor="middle" class="t" style="font-size:11.5px">⑥ billetes</text>
+<path d="M296 338 L74 338" style="fill:none;stroke:var(--c-fis);stroke-width:1.8" marker-end="url(#ca06-6-fis)"/>
+<text x="410.0" y="384" text-anchor="middle" class="t" style="font-size:11.5px">⑦ entregado</text>
+<path d="M304 390 L516 390" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#ca06-6-apl)"/>
+<text x="295.0" y="416" text-anchor="middle" class="t" style="font-size:11.5px">⑧ aviso en la app</text>
+<path d="M516 422 L74 422" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca06-6-g)"/>
+</svg></div><figcaption><b>Retiro con QR.</b> El cajero pide un código de sesión, la app lo autoriza y el host da la orden de entregar. La tarjeta no interviene; las reglas de reverso y diario son las mismas.</figcaption></figure><div class="prose"><p>Lo que se gana es que no hay banda que copiar ni plástico que robar. Lo que se abre son otros riesgos: alguien puede <b>convencer</b> al cliente de que le dicte el código, o pegar un QR falso sobre la pantalla. Se reducen con códigos de un solo uso, de vida corta, atados a un cajero y a un monto, y con una confirmación que muestre el lugar. Cómo se identifica al cliente en la app es tema de <a href="https://aaramirez.github.io/banca-digital/04-autenticacion-fuerte.html" target="_blank" rel="noopener">Banca digital, cap. 4</a>.</p></div><div class="caso"><b>Un caso real</b><p>La <b>EAST</b> (<i>European Association for Secure Transactions</i>, asociación europea para transacciones seguras), que publica estadísticas de delitos contra cajeros, incluye entre ellos el <b>fraude de reverso de transacción</b> (<i>transaction reversal fraud</i>): el delincuente provoca que el cajero crea que no entregó, para que el banco devuelva el débito, y se queda con el dinero. La lección para este capítulo: un reverso automático es una promesa de que se sabe qué pasó; cuando no se sabe, el caso va a revisión.</p></div><div class="ml"><b>En la práctica</b><p>Ante un reclamo, pide la hora aproximada, el monto y el lugar, y busca la operación por <b>RRN</b> o <b>STAN</b> antes de revisar nada más. Con el diario a la vista, la pregunta útil es «¿qué dicen los sensores después de la respuesta?»: presentado y tomado, retraído o incierto. Lo que el cliente recuerda no basta, y lo que la cuenta muestra tampoco.</p></div><div class="prose"><p><b>Lo que te llevas:</b> Un retiro solo termina bien si el dinero salió y la cuenta se debitó, o si no pasó ninguna de las dos: el reverso y el diario cuidan esa regla.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Dónde está en claro el PIN de Patricia?</summary><p>Solo dentro del EPP, antes de cifrarse; después viaja como bloque cifrado y lo verifica el emisor.</p></details><details><summary>¿Qué quiere decir <code>011000</code> en el campo 3?</summary><p>Retiro de efectivo (<code>01</code>) desde una cuenta de ahorro (<code>10</code>).</p></details><details><summary>¿Qué decide la orden de respuesta además de «aprobado»?</summary><p>El estado siguiente, los billetes de cada casete, la pantalla, lo que se imprime y qué hacer con la tarjeta.</p></details><details><summary>¿Por qué no se reversa cuando el conteo es incierto?</summary><p>Porque no se sabe cuánto salió; devolver todo podría regalar dinero. Se resuelve en el cuadre.</p></details><details><summary>¿Qué pasa si el fajo no se toma?</summary><p>Tras el plazo de 30 segundos el cajero lo retrae al C5; en el 147 lo cuenta y, si volvió completo, se reversa.</p></details><details><summary>¿Por qué el diario se envía fuera del cajero?</summary><p>Para que un daño o una manipulación del equipo no borre la evidencia.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es un <b>campo</b> y un <b>mapa de bits</b> en un mensaje ISO 8583?<small>Pista: lee el capítulo de ISO 8583 de «Cómo funciona un banco».</small></li><li>¿Qué es la <b>categoría de comercio</b> (MCC, <i>Merchant Category Code</i>) y para qué la usan los bancos?<small>Pista: busca «merchant category code 6011».</small></li><li>¿Cómo se mantiene igual la hora de un cajero y la de los sistemas del banco, para que el diario sirva de evidencia?<small>Pista: busca «NTP network time protocol».</small></li><li>¿Qué significa <b>atomicidad</b> en una transacción y por qué se compara con «o las dos o ninguna»?<small>Pista: busca «atomicidad ACID».</small></li><li>¿Qué <b>formatos de bloque de PIN</b> define ISO 9564 y por qué hay un formato más nuevo, el 4?<small>Pista: busca «ISO 9564 PIN block format 4».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/ISO_8583" target="_blank" rel="noopener">ISO 8583, resumen en Wikipedia (en inglés) <small>introducción</small></a><a class="vid" href="https://www.emvco.com/emv-technologies/emv-contact-chip/" target="_blank" rel="noopener">EMVCo: la tecnología del chip de contacto (en inglés) <small>introducción</small></a><a class="vid" href="https://www.pcisecuritystandards.org/standards/pts-poi/" target="_blank" rel="noopener">PCI SSC: seguridad de dispositivos de ingreso de PIN, PTS POI (en inglés) <small>norma</small></a><a class="vid" href="https://www.pcisecuritystandards.org/standards/pin-security/" target="_blank" rel="noopener">PCI SSC: PIN Security (en inglés) <small>norma</small></a><a class="vid" href="https://www.association-secure-transactions.eu/" target="_blank" rel="noopener">European Association for Secure Transactions (en inglés) <small>lectura</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  ['50','20','10'].forEach(v=>{$('#ca06a-a'+v).innerHTML='<option value="">–</option>'+Array.from({length:16},(_,i)=>'<option>'+i+'</option>').join('');});
+  let st,pin,intentos,monto,m,iso,d,seg,stan,atc,aut,usado,res,retenida;
+  const p2=n=>String(n).padStart(2,'0');
+  const hora=()=>'17:'+p2(20+Math.floor(seg/60))+':'+p2(seg%60);
+  const diario=(t,dt)=>{seg+=dt||2;d.push(hora()+'  '+t);};
+  const msg=(c,t)=>m.push('<span class="'+c+'">'+t+'</span>');
+  function mezcla(a){const n50=a>=200?Math.floor(a/100):0;const r=a-50*n50;const n20=Math.floor(r/20);const n10=(r-20*n20)/10;return {n50,n20,n10,n:n50+n20+n10};}
+  function nuevoDia(){st='A';pin='';intentos=0;usado=0;stan=4718;atc=147;aut=742906;seg=0;m=[];iso=[];d=[];res='';retenida=false;draw();}
+  function cierre(){st='J';}
+  function accion(a){
+    if(a==='ins'){res='';intentos=0;pin='';iso=[];seg+=seg?30:0;st='B';
+      diario('TARJETA INSERTADA ····2208 (chip)');diario('APLICACION A0000000031010');msg('','lector: diálogo EMV con el chip');}
+    else if(a==='bor'){pin=pin.slice(0,-1);}
+    else if(a==='ok'){if(pin.length<4){res='El PIN tiene cuatro dígitos.';draw();return;}res='';st='E';diario('PIN INGRESADO (cifrado en el EPP)',11);msg('','EPP: entrega el bloque de PIN cifrado');}
+    else if(a.length===1&&/\d/.test(a)){if(pin.length<4)pin+=a;}
+    else if(a==='ret'){st='F';res='';}
+    else if(a==='con'){pedir(0);}
+    else if(a.startsWith('m:')){pedir(+a.slice(2));}
+    else if(a==='tc'){diario('TARJETA TOMADA',3);st=monto&&iso.ok?'D':'A';if(st==='D')diario('EFECTIVO PRESENTADO '+mezcla(monto).n+' BILLETES',2);if(st==='A')res+=' Sesión terminada.';}
+    else if(a==='cash'){diario('EFECTIVO TOMADO',4);diario('COMPROBANTE IMPRESO');diario('OPERACION TERMINADA',1);msg('ca06a-up','→ host: listo, entrega confirmada');st='A';}
+    draw();
+  }
+  function pedir(a){
+    monto=a;const consulta=a===0;
+    if(!consulta)diario('RETIRO AHORRO '+a+',00 SOLICITADO',9);
+    st='I';
+    msg('ca06a-up','→ host: solicitud de transacción ('+(consulta?'consulta de saldo':'retiro '+a)+', PIN cifrado, ARQC, ATC 0'+atc+')');
+    diario('SOLICITUD ENVIADA  ATC 0'+atc,3);
+    const s=String(stan).padStart(6,'0'),rrn='719021'+s;
+    let rc='00';
+    if(pin!=='2468'){intentos++;rc=intentos>=3?'75':'55';}
+    else if(!consulta&&a>300)rc='61';
+    else if(!consulta&&usado+a>500)rc='61';
+    iso=['<span class="ca06a-up">0200 · 3='+(consulta?'311000':'011000')+(consulta?'':' · 4='+String(a*100).padStart(12,'0'))+'</span>',
+      '<span class="ca06a-up">11='+s+' · 22=051 · 37='+rrn+'</span>',
+      '<span class="ca06a-up">18=6011 · 41=BEJ00147 · 49=840 · 52=[cifrado]</span>',
+      '<span class="ca06a-dn">0210 · 39='+rc+(rc==='00'&&!consulta?' · 38='+aut:'')+'</span>'];
+    iso.ok=rc==='00'&&!consulta;
+    stan++;atc++;
+    diario('RESPUESTA '+rc+(iso.ok?'  AUT '+aut+'  STAN '+s+'  RRN '+rrn:''),2);
+    if(rc==='55'){msg('ca06a-dn','← host: PIN incorrecto (55); volver al estado B');st='B';pin='';res='Intento '+intentos+' de 3 fallido.';return;}
+    if(rc==='75'){msg('ca06a-dn','← host: intentos agotados (75); retener la tarjeta');diario('TARJETA RETENIDA');st='A';res='La tarjeta quedó retenida.';retenida=true;return;}
+    if(rc==='61'){msg('ca06a-dn','← host: límite excedido (61); devolver la tarjeta');res=a>300?'Supera el máximo de 300 por operación.':'Supera el límite diario de 500 (hoy van '+usado+').';diario('TARJETA DEVUELTA');cierre();return;}
+    if(consulta){msg('ca06a-dn','← host: aprobada; mostrar saldo y devolver la tarjeta');res='Consulta aprobada.';diario('TARJETA DEVUELTA');cierre();return;}
+    aut++;usado+=a;
+    const x=mezcla(a);
+    const t=[x.n50&&x.n50+' de 50 (C4)',x.n20&&x.n20+' de 20 (C2)',x.n10&&x.n10+' de 10 (C1)'].filter(Boolean).join(' + ');
+    msg('ca06a-dn','← host: aprobada, estado J; dispensar '+t+'; devolver tarjeta; ARPC para el chip');
+    diario('DISPENSA '+[x.n50&&'C4 '+x.n50+'x50',x.n20&&'C2 '+x.n20+'x20',x.n10&&'C1 '+x.n10+'x10'].filter(Boolean).join('  ')+'  RECHAZADOS 0',2);
+    diario('TARJETA DEVUELTA',4);
+    const bet=[['50',x.n50],['20',x.n20],['10',x.n10]];
+    const dado=a===300?bet.filter(([v])=>$('#ca06a-a'+v).value!==''):[];
+    res='Salen '+t+'.'+(dado.length?(bet.every(([v,n])=>+$('#ca06a-a'+v).value===n)?' Acertaste la apuesta.':' Tu apuesta no coincide: el host eligió esta mezcla.'):'');
+    st='J';
+  }
+  function draw(){
+    const E={A:['A · lectura de tarjeta','Inserte su tarjeta'],B:['B · ingreso de PIN','Ingrese su PIN<br>'+'• '.repeat(pin.length)],E:['E · selección','Elija una operación'],F:['F · monto','¿Cuánto desea retirar?'],I:['I · solicitud','Procesando…'],J:['J · cierre','Retire su tarjeta'],D:['dispensador','Retire su dinero']};
+    $('#ca06a-est').textContent='Estado '+E[st][0];
+    $('#ca06a-p').innerHTML='<div>'+E[st][1]+'</div>'+(st==='B'?'<small>PIN de prueba: 2468</small>':'')+(retenida&&st==='A'?'<small>Tarjeta retenida: pulsa «Reiniciar el día»</small>':'');
+    let b=[];
+    if(st==='A')b=[['ins',retenida?'Tarjeta retenida':'Insertar tarjeta ··2208']];
+    if(st==='B')b=['1','2','3','4','5','6','7','8','9','0'].map(x=>[x,x]).concat([['bor','Borrar'],['ok','Aceptar']]);
+    if(st==='E')b=[['ret','Retiro'],['con','Consulta']];
+    if(st==='F')b=[20,60,100,200,300,400].map(x=>['m:'+x,x]);
+    if(st==='J')b=[['tc','Tomar la tarjeta']];
+    if(st==='D')b=[['cash','Tomar el dinero']];
+    $('#ca06a-b').innerHTML=b.map(x=>'<button type="button" data-a="'+x[0]+'"'+(retenida&&st==='A'?' disabled':'')+'>'+x[1]+'</button>').join('');
+    [['#ca06a-m',m,'Sin mensajes todavía.'],['#ca06a-i',iso,'El host aún no armó ningún mensaje.'],['#ca06a-d',d,'El diario está vacío.']].forEach(([s,l,v])=>{const e=$(s);e.innerHTML=l.length?l.map(x=>x.startsWith('<')?x:'<span>'+x+'</span>').join(''):'<span>'+v+'</span>';e.scrollTop=e.scrollHeight;});
+    $('#ca06a-r').innerHTML=res?'<span>'+res+'</span>':'<span>Retirado hoy con la tarjeta: '+usado+' de 500.</span>';
+  }
+  $('#ca06a-b').addEventListener('click',e=>{const b=e.target.closest('button');if(b)accion(b.dataset.a);});
+  $('#ca06a-x').addEventListener('click',nuevoDia);
+  nuevoDia();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  let pd=null,pr=null;
+  const p2=n=>String(n).padStart(2,'0');
+  function limpiar(){
+    const f=$('#ca06b-f').value,nt=f!=='notoma';
+    $('#ca06b-c1').style.display=nt?'none':'';$('#ca06b-c2').style.display=nt?'none':'';
+    $('#ca06b-a-o').textContent=$('#ca06b-a').value==='6'?'los 6':$('#ca06b-a').value;
+    $('#ca06b-o').innerHTML='<span>Elige la falla, marca tus dos predicciones y pulsa «Ejecutar».</span>';
+    $('#ca06b-l').innerHTML='<span>Aquí aparecen los mensajes y el diario.</span>';
+  }
+  function marca(cont,v){cont.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));}
+  function ejecutar(){
+    const f=$('#ca06b-f').value,falta=$('#ca06b-t').value==='falta',cuenta=$('#ca06b-n').value==='si',nf=+$('#ca06b-a').value;
+    const L=[];let seg=0;
+    const t=()=>'17:'+p2(20+Math.floor((27+seg)/60))+':'+p2((27+seg)%60);
+    const dj=(x,dt)=>{seg+=dt===undefined?1:dt;L.push('<span>'+t()+'  '+x+'</span>');};
+    const up=x=>L.push('<span class="ca06b-up">→ '+x+'</span>'),dn=x=>L.push('<span class="ca06b-dn">← '+x+'</span>');
+    dj('SOLICITUD ENVIADA  ATC 0147',0);up('cajero: solicitud de transacción, retiro 200');
+    up('host: 0200 al switch y a Procesadora Ejemplo');
+    let rev=null,motivo='';
+    if(f==='sinrta'){
+      dn('0210 aprobada: el emisor debitó, pero no llega al cajero');dj('SIN RESPUESTA A LOS 30 s',29);dj('TARJETA DEVUELTA · NO SE PUDO COMPLETAR');rev=200;motivo='el cajero no entregó nada y no sabe si se debitó';
+    } else {
+      dn('0210 · 00 · aut 742906');dn('host: dispensar 2x50 (C4) + 5x20 (C2)');dj('RESPUESTA 00  AUT 742906  RRN 719021004718',2);dj('DISPENSA C4 2x50  C2 5x20',2);
+      if(f==='antes'){dj('ATASCO EN LA RECOGIDA · ENTREGADOS 0');up('cajero: falla del dispensador, entregados 0');rev=200;motivo='el contador confirma que no salió nada';}
+      else if(f==='parte'){dj('PRESENTADOS 150 (1 de 50 y 5 de 20)');dj('EFECTIVO TOMADO',4);up('cajero: entrega parcial, 150 de 200');rev=50;motivo='se sabe que salieron 150';}
+      else if(f==='incierto'){dj('ERROR DE DISPENSADO · CONTEO INCIERTO');dj('BILLETES AL C5');up('cajero: error de dispensado, conteo incierto');motivo='nadie sabe cuánto salió';}
+      else{dj('TARJETA DEVUELTA',4);dj('TARJETA TOMADA',3);dj('EFECTIVO PRESENTADO 7 BILLETES',2);dj('NO SE TOMA A LOS 30 s',30);dj('RETRACCION AL C5',2);
+        if(!cuenta){dj('CONTEO NO DISPONIBLE');up('cajero: fajo retraído sin contar');motivo='el cajero no cuenta lo que vuelve';}
+        else if(falta){dj('CONTADOS 6 DE 7 AL RETRAER');up('cajero: retraídos 6 de 7 billetes');motivo='volvió incompleto';}
+        else{dj('CONTADOS 7 DE 7 AL RETRAER');up('cajero: retraídos 7 de 7 billetes');rev=200;motivo='el fajo volvió completo';}}
+    }
+    let deb=200,duda=false,hubo=rev!==null;
+    if(!hubo){duda=f!=='parte';}
+    else{
+      const tipo=rev===200?'total':'parcial';
+      let ok=false;
+      for(let i=0;i<6;i++){
+        up('host: 0420 reverso '+tipo+' de '+rev+(i?' (reintento '+i+', +'+30*i+' s)':''));
+        if(i>=nf){dn('0430 acuse');ok=true;break;}
+        L.push('<span>   sin acuse</span>');
+      }
+      if(ok){deb=200-rev;dj('REVERSO '+tipo.toUpperCase()+' CONFIRMADO');}
+      else{duda=true;dj('REVERSO SIN ACUSE · EN DUDA');}
+    }
+    if(!hubo)dj('OPERACION EN DUDA · SE RESUELVE EN EL CUADRE');
+    const sal=[];
+    sal.push('<span class="big">Cuenta debitada: '+deb+'</span>');
+    sal.push('<span>'+(hubo?'Salió un reverso porque '+motivo+'.':'No hay reverso automático: '+motivo+'.')+'</span>');
+    if(duda)sal.push('<span class="warn">La operación queda en duda. El débito se mantiene hasta que el cuadre diga qué pasó.</span>');
+    const a=[];
+    if(pd!==null)a.push(+pd===deb?'acertaste el débito':'el débito no era '+pd);
+    if(pr!==null)a.push((pr==='si')===hubo?'acertaste el reverso':'el reverso no salió como pensabas');
+    if(a.length)sal.push('<span class="ok">Tu predicción: '+a.join(' y ')+'.</span>');
+    $('#ca06b-o').innerHTML=sal.join('');$('#ca06b-l').innerHTML=L.join('');
+  }
+  ['#ca06b-p1','#ca06b-p2'].forEach((s,i)=>$(s).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(i)pr=b.dataset.v;else pd=b.dataset.v;marca($(s),b.dataset.v);limpiar();}));
+  ['#ca06b-f','#ca06b-t','#ca06b-n','#ca06b-a'].forEach(s=>{$(s).addEventListener('input',limpiar);$(s).addEventListener('change',limpiar);});
+  $('#ca06b-go').addEventListener('click',ejecutar);
+  limpiar();
+})();
+</script>
+</body>
+</html>

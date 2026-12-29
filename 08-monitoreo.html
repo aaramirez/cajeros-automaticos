@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Monitoreo · Cajeros automáticos · Cajeros automáticos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="El cajero automático de punta a punta, contado para cualquier área: el *hardware*, los depósitos y el reciclaje de billetes, CEN/XFS y el *software* del cajero, el retiro paso a paso, la red de cajeros, el monitoreo del parque, el abastecimiento de efectivo y los ataques físicos y lógicos, del *skimming* al *jackpotting*.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="monitoreo">
+<header class="topbar"><a class="brand" href="index.html">Cajeros <b>automáticos</b></a><span class="eyebrow">Curso visual e interactivo · Banca y finanzas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 08 DE 12</span><h1>Monitoreo del parque: saber en minutos qué cajero no funciona</h1><p class="lede">Sábado, 22:46. En el cajero de Los Apamates un casete se atasca en mitad de un retiro. Nadie está frente a la pantalla del banco mirando ese cajero, y aun así alguien se entera en menos de un minuto.</p><p class="descargas"><a href="08-monitoreo.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Sábado 10 de julio de 2027, 22:46:31. <b>Ezequiel Soteldo</b>, cliente de Banco Ejemplo, pide <b>140,00</b> en el <code>BEJ00147</code>. El banco aprueba (respuesta <code>00</code>, autorización <code>530611</code>) y el cajero empieza a sacar siete billetes de 20 del casete C2. Los cuenta, pero la <b>recogida</b> del C2 (el mecanismo que toma los billetes uno por uno) se atasca al terminar. La compuerta de la boca, el <b>obturador</b> (<i>shutter</i>), no se abre. El cajero manda los billetes al casete de rechazo, el C5, y su sensor no puede confirmar cuántos cayeron.</p><p>En el <b>centro de monitoreo de cajeros</b> del banco, <b>Yolimar Bracho</b> tiene el turno de noche. A las <b>22:47</b> su pantalla muestra una alerta roja: <code>BEJ00147</code>, dispensador, conteo incierto. Ella no vio nada. Se enteró porque el cajero se lo contó.</p></div><div class="analogia"><b>Imagínalo así</b><p>Es como la torre de control de un aeropuerto. El controlador no va al avión a preguntarle cómo está: cada aeronave informa su posición y sus problemas, y la torre mira todo a la vez. Lo que no informa es lo peligroso: un avión que deja de hablar es una alarma por sí solo.</p></div></section>
+<section><h2>La analogía de la torre de control: cientos de cajeros en una pantalla</h2><div class="prose"><p>Banco Ejemplo tiene <b>220 cajeros propios</b>. Ningún equipo puede recorrerlos cada día, así que la regla es la contraria: <b>los cajeros informan y el centro escucha</b>. El <b>monitoreo</b> (<i>monitoring</i>) es el conjunto de herramientas y personas que recibe esos informes, decide qué es importante y pone a alguien a arreglarlo. En el caso se usa una herramienta del mercado y hay gente de turno a toda hora.</p><p>El camino de un aviso tiene tres tramos. El <b>dispositivo</b> (el dispensador, el lector, la impresora) le dice algo a la aplicación del cajero por medio de <b>XFS</b> (<i>eXtensions for Financial Services</i>, la capa estándar entre el <i>software</i> del cajero y el <i>hardware</i>; <a href="04-xfs.html">cap. 4</a>). La aplicación lo transmite al <i>host</i> de cajeros con un <b>mensaje de estado no solicitado</b> (<i>unsolicited status message</i>), en el idioma <b>NDC</b> (<i>NCR Direct Connect</i>, conexión directa de NCR, el protocolo entre el cajero y el centro): «no me lo preguntaste, pero pasó esto» (<a href="07-la-red-de-cajeros.html">cap. 7</a>). Y el <i>host</i> lo entrega al monitoreo, que lo compara con lo que ya sabía y decide si levantar una alerta.</p></div><figure class="fig fig-arquitectura" id="08-diagrama-1"><div class="lienzo"><svg viewBox="0 0 640 300" role="img" aria-label="El aviso sube del dispositivo a la aplicación del cajero por XFS, de la aplicación al host por NDC y del host al centro de monitoreo; las órdenes bajan por el mismo camino.">
+<defs><marker id="ca08-1-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="ca08-1-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="ca08-1-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="ca08-1-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="ca08-1-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="ca08-1-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="ca08-1-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="ca08-1-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+<rect x="10" y="90" width="125" height="80" rx="8" class="c-fis"/>
+<text x="72.5" y="118.2" text-anchor="middle" class="t t-b" style="font-size:12px">Dispositivo</text>
+<text x="72.5" y="134.2" text-anchor="middle" class="t" style="font-size:11px">dispensador,</text>
+<text x="72.5" y="150.2" text-anchor="middle" class="t" style="font-size:11px">lector, impresora</text>
+<rect x="175" y="90" width="125" height="80" rx="8" class="c-apl"/>
+<text x="237.5" y="126.2" text-anchor="middle" class="t t-b" style="font-size:12px">Aplicación</text>
+<text x="237.5" y="142.2" text-anchor="middle" class="t" style="font-size:11px">del cajero</text>
+<rect x="340" y="90" width="125" height="80" rx="8" class="c-tra"/>
+<text x="402.5" y="126.2" text-anchor="middle" class="t t-b" style="font-size:12px">Host de</text>
+<text x="402.5" y="142.2" text-anchor="middle" class="t" style="font-size:11px">cajeros</text>
+<rect x="505" y="90" width="125" height="80" rx="8" class="c-red"/>
+<text x="567.5" y="118.2" text-anchor="middle" class="t t-b" style="font-size:12px">Monitoreo</text>
+<text x="567.5" y="134.2" text-anchor="middle" class="t" style="font-size:11px">Yolimar</text>
+<text x="567.5" y="150.2" text-anchor="middle" class="t" style="font-size:11px">en turno</text>
+<path d="M137 112 L172 112" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#ca08-1-apl)"/>
+<path d="M172 148 L137 148" style="fill:none;stroke:var(--c-tra);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca08-1-tra)"/>
+<text x="155" y="66" text-anchor="middle" class="t t-b" style="font-size:12px">XFS</text>
+<text x="155" y="82" text-anchor="middle" class="t t-m" style="font-size:10.5px">evento</text>
+<path d="M302 112 L337 112" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#ca08-1-apl)"/>
+<path d="M337 148 L302 148" style="fill:none;stroke:var(--c-tra);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca08-1-tra)"/>
+<text x="320" y="66" text-anchor="middle" class="t t-b" style="font-size:12px">NDC</text>
+<text x="320" y="82" text-anchor="middle" class="t t-m" style="font-size:10.5px">estado</text>
+<path d="M467 112 L502 112" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#ca08-1-apl)"/>
+<path d="M502 148 L467 148" style="fill:none;stroke:var(--c-tra);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca08-1-tra)"/>
+<text x="485" y="66" text-anchor="middle" class="t t-b" style="font-size:12px">alerta</text>
+<text x="485" y="82" text-anchor="middle" class="t t-m" style="font-size:10.5px">en pantalla</text>
+<text x="320" y="24" text-anchor="middle" class="t t-b" style="font-size:12.5px">Aviso: sube (flecha continua). Orden: baja (punteada)</text>
+<rect x="257" y="220" width="290" height="54" rx="8" class="caja"/>
+<text x="402.0" y="243.2" text-anchor="middle" class="t t-b" style="font-size:12px">Silencio: sin latido, el host avisa solo</text>
+<text x="402.0" y="259.2" text-anchor="middle" class="t" style="font-size:11px">cajero sin energía o sin ningún enlace</text>
+<path d="M402 172 L402 218" style="fill:none;stroke:var(--warm);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca08-1-warm)"/>
+</svg></div><figcaption><b>Del dispositivo a la persona.</b> El aviso sube del dispositivo a la aplicación por XFS, del cajero al <i>host</i> por NDC y del <i>host</i> a la pantalla del centro de monitoreo. La respuesta baja por el mismo camino: un reinicio, un cambio de configuración o la orden de dejar de usar un casete.</figcaption></figure><div class="prose"><p>Hay un cuarto aviso que no es un mensaje: el <b>silencio</b>. Si el cajero deja de contestar, no puede avisar que no contesta. El <i>host</i> le pregunta periódicamente si sigue ahí, un <b>latido</b> (<i>heartbeat</i>), y si faltan varias respuestas, levanta la alerta él. Para una fibra cortada o un cajero sin energía, el silencio es la única señal. En el 147 el enlace de respaldo por datos móviles (<a href="07-la-red-de-cajeros.html">cap. 7</a>) evita que un corte de la fibra del centro comercial lo calle.</p></div></section>
+<section><h2>Qué informa el cajero: estado de cada dispositivo, efectivo restante, papel, puertas y conexión</h2><div class="prose"><p>El cajero no informa «estoy bien» o «estoy mal». Informa <b>por dispositivo</b>. La generación nueva de XFS, <b>XFS4IoT</b>, la pone por escrito: cada servicio responde un comando de estado y envía un evento cuando algo cambia. Estos son algunos valores que la norma define (los de la generación 3.x que usa el MX-500 expresan la misma idea con otros nombres):</p><div class="tbl"><table><thead><tr><th>Qué se vigila</th><th>Valores de la norma</th><th>En lenguaje del día a día</th></tr></thead><tbody><tr><td><b>El dispositivo</b> en general</td><td><code>online</code>, <code>offline</code>, <code>powerOff</code>, <code>hardwareError</code>, <code>userError</code>, <code>deviceBusy</code></td><td>funciona, apagado a propósito, sin energía, roto, alguien lo está estorbando, ocupado</td></tr><tr><td><b>Intento de fraude</b></td><td><code>fraudAttempt</code>, <code>potentialFraud</code></td><td>detectó un ataque y se detuvo; sospecha y sigue</td></tr><tr><td><b>Efectivo en cada casete</b></td><td><code>ok</code>, <code>low</code>, <code>empty</code>, <code>high</code>, <code>full</code></td><td>suficiente, poco, vacío, casi lleno, lleno</td></tr><tr><td><b>El dispensador como un todo</b></td><td><code>ok</code>, <code>attention</code>, <code>stop</code></td><td>todo bien; algún casete falla pero se puede entregar; no se puede entregar</td></tr><tr><td><b>Papel y tinta</b></td><td><code>full</code>, <code>low</code>, <code>out</code></td><td>hay, queda poco, se acabó</td></tr></tbody></table></div><p>Aparte van las <b>puertas</b> (la superior de la computadora y la de la bóveda), los <b>sensores</b> de vibración, inclinación y temperatura, las <b>cámaras</b> y la <b>conexión</b> (qué enlace usa). En el caso, el aviso del sábado, en representación simplificada (no es el formato real de NDC; el <b>STAN</b>, <i>System Trace Audit Number</i>, es el número de traza que identifica la operación):</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">Estado no solicitado (cajero → host), sábado 10-7-2027, 22:46:52</span>
+<span class="ln">terminal      BEJ00147</span>
+<span class="ln">dispositivo   dispensador</span>
+<span class="ln">falla         atasco en la recogida del casete C2</span>
+<span class="ln">retiro        en curso, STAN 005377, conteo incierto</span>
+<span class="ln">casetes       C1 ok, C2 fuera de servicio, C3 ok, C4 ok</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Cuando el conteo es incierto, el cajero <b>no sabe si entregó</b>. Por eso no manda un reverso automático: devolver el dinero a la cuenta de alguien que se llevó los billetes también sería un error. La operación queda <b>en duda</b> (<a href="https://aaramirez.github.io/switch-transaccional/03-tiempos-y-reversos.html" target="_blank" rel="noopener">Switch transaccional, cap. 3</a>) y a Ezequiel se le han debitado 140,00. Lo resuelve el cuadre (<a href="12-reclamos-y-fraude.html">cap. 12</a>); el monitoreo solo se asegura de que quede anotado.</p></div><figure class="fig fig-mapa" id="08-diagrama-2"><div class="lienzo"><svg viewBox="0 0 640 380" role="img" aria-label="Mapa de las fuentes de aviso del cajero BEJ00147: dispensador y casete C2 encendidos en rojo; lector, teclado, impresora, depósito, puertas, sensores, cámaras y conexión en verde.">
+<defs><marker id="ca08-2-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="ca08-2-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="ca08-2-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="ca08-2-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="ca08-2-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="ca08-2-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="ca08-2-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="ca08-2-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="320" y="20" text-anchor="middle" class="t t-b" style="font-size:13px">Fuentes de aviso del cajero 147, sábado 22:46</text>
+<rect x="20" y="45" width="180" height="52" rx="8" class="c-enl"/>
+<text x="110.0" y="67.2" text-anchor="middle" class="t t-b" style="font-size:12px">Lector de tarjetas</text>
+<text x="110.0" y="83.2" text-anchor="middle" class="t" style="font-size:11px">en línea</text>
+<rect x="230" y="45" width="180" height="52" rx="8" class="c-enl"/>
+<text x="320.0" y="67.2" text-anchor="middle" class="t t-b" style="font-size:12px">Teclado cifrado</text>
+<text x="320.0" y="83.2" text-anchor="middle" class="t" style="font-size:11px">en línea</text>
+<rect x="440" y="45" width="180" height="52" rx="8" class="c-enl"/>
+<text x="530.0" y="67.2" text-anchor="middle" class="t t-b" style="font-size:12px">Impresora</text>
+<text x="530.0" y="83.2" text-anchor="middle" class="t" style="font-size:11px">papel: full</text>
+<rect x="20" y="115" width="180" height="52" rx="8" class="c-enl"/>
+<text x="110.0" y="137.2" text-anchor="middle" class="t t-b" style="font-size:12px">Depósito</text>
+<text x="110.0" y="153.2" text-anchor="middle" class="t" style="font-size:11px">en línea</text>
+<rect x="230" y="115" width="180" height="52" rx="8" class="c-enl"/>
+<text x="320.0" y="137.2" text-anchor="middle" class="t t-b" style="font-size:12px">Puertas</text>
+<text x="320.0" y="153.2" text-anchor="middle" class="t" style="font-size:11px">cerradas</text>
+<rect x="440" y="115" width="180" height="52" rx="8" class="c-enl"/>
+<text x="530.0" y="137.2" text-anchor="middle" class="t t-b" style="font-size:12px">Sensores</text>
+<text x="530.0" y="153.2" text-anchor="middle" class="t" style="font-size:11px">sin alarma</text>
+<rect x="20" y="185" width="180" height="52" rx="8" class="c-enl"/>
+<text x="110.0" y="207.2" text-anchor="middle" class="t t-b" style="font-size:12px">Cámaras</text>
+<text x="110.0" y="223.2" text-anchor="middle" class="t" style="font-size:11px">grabando</text>
+<rect x="230" y="185" width="180" height="52" rx="8" class="c-enl"/>
+<text x="320.0" y="207.2" text-anchor="middle" class="t t-b" style="font-size:12px">Conexión</text>
+<text x="320.0" y="223.2" text-anchor="middle" class="t" style="font-size:11px">fibra</text>
+<rect x="440" y="185" width="180" height="52" rx="8" class="caja"/>
+<text x="530.0" y="207.2" text-anchor="middle" class="t t-b" style="font-size:12px">Dispensador</text>
+<text x="530.0" y="223.2" text-anchor="middle" class="t" style="font-size:11px">attention</text>
+<rect x="440" y="185" width="180" height="52" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:2"/>
+<text x="530.0" y="207.2" text-anchor="middle" class="t t-b" style="font-size:12px">Dispensador</text>
+<text x="530.0" y="223.2" text-anchor="middle" class="t" style="font-size:11px">attention</text>
+<text x="320" y="266" text-anchor="middle" class="t t-b" style="font-size:12px">Casetes</text>
+<rect x="20" y="276" width="112" height="52" rx="8" class="c-enl"/>
+<text x="76.0" y="298.2" text-anchor="middle" class="t t-b" style="font-size:12px">C1 (10)</text>
+<text x="76.0" y="314.2" text-anchor="middle" class="t" style="font-size:11px">ok</text>
+<rect x="142" y="276" width="112" height="52" rx="8" class="caja"/>
+<text x="198.0" y="298.2" text-anchor="middle" class="t t-b" style="font-size:12px">C2 (20)</text>
+<text x="198.0" y="314.2" text-anchor="middle" class="t" style="font-size:11px">fuera</text>
+<rect x="142" y="276" width="112" height="52" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:2"/>
+<text x="198.0" y="298.2" text-anchor="middle" class="t t-b" style="font-size:12px">C2 (20)</text>
+<text x="198.0" y="314.2" text-anchor="middle" class="t" style="font-size:11px">fuera</text>
+<rect x="264" y="276" width="112" height="52" rx="8" class="c-enl"/>
+<text x="320.0" y="298.2" text-anchor="middle" class="t t-b" style="font-size:12px">C3 (20)</text>
+<text x="320.0" y="314.2" text-anchor="middle" class="t" style="font-size:11px">ok</text>
+<rect x="386" y="276" width="112" height="52" rx="8" class="c-enl"/>
+<text x="442.0" y="298.2" text-anchor="middle" class="t t-b" style="font-size:12px">C4 (50)</text>
+<text x="442.0" y="314.2" text-anchor="middle" class="t" style="font-size:11px">ok</text>
+<rect x="508" y="276" width="112" height="52" rx="8" class="c-fis"/>
+<text x="564.0" y="298.2" text-anchor="middle" class="t t-b" style="font-size:12px">C5 rechazo</text>
+<text x="564.0" y="314.2" text-anchor="middle" class="t" style="font-size:11px">sin contar</text>
+<text x="320" y="358" text-anchor="middle" class="t t-m" style="font-size:11.5px">Rojo: lo que falló. Verde: lo que sigue sirviendo.</text>
+</svg></div><figcaption><b>Lo que el 147 cuenta de sí mismo.</b> Cada bloque es una fuente de avisos. En rojo, lo que se encendió el sábado a las 22:46: el dispensador y el casete C2. El resto seguía en verde.</figcaption></figure><div class="prose"><p>El efectivo que informan los casetes es el que el cajero <b>cree</b> tener, a partir de sus contadores, y no el que hay dentro. La diferencia se descubre en el cuadre (<a href="09-abastecimiento-de-efectivo.html">cap. 9</a>). Del mismo modo, una impresora que dice <code>low</code> puede quedarse sin papel en un día de muchas operaciones: un umbral bien puesto avisa antes, no cuando ya no hay.</p></div></section>
+<section><h2>Disponibilidad: cómo se mide y por qué un cajero encendido puede no estar sirviendo</h2><div class="prose"><p>La <b>disponibilidad</b> (<i>availability</i>) es la parte del tiempo en que el cajero hizo lo que debía hacer. Para medirla hacen falta dos decisiones: <b>qué horas cuentan</b> y <b>qué se considera estar fuera</b>.</p><div class="math-display">A = \frac{T_{prog} - T_{fuera}}{T_{prog}}</div><p>donde <span class="math">A</span> es la disponibilidad, <span class="math">T_{prog}</span> el tiempo programado (las horas en que el cajero debe atender) y <span class="math">T_{fuera}</span> el tiempo, dentro de esas horas, en que no lo hizo.</p><p>El 147 atiende de 07:00 a 23:00: 16 horas al día. Si de noche está apagado con la persiana abajo, ese tiempo no cuenta en contra. El fin de semana del atasco fueron 1 920 minutos programados. El cajero estuvo fuera de servicio de 22:46 a 22:58 del sábado (12 minutos) y de 09:05 a 09:30 del domingo, con la bóveda abierta para desatascar (25 minutos): 37 minutos en total. La cuenta da 1 883 de 1 920 minutos, <b>98,1 %</b>.</p><p>Aparte quedan 127 minutos en que el cajero atendió <b>degradado</b>, sin el C2 (de 22:58 a 23:00 del sábado y de 07:00 a 09:05 del domingo). Como seguía entregando con el C1, el C3 (que también da billetes de 20) y el C4, no restan disponibilidad, pero se informan por separado.</p><p>La meta del parque es <b>98,5 %</b>. Suena alta, pero en un cajero de 16 horas permite 7,2 horas fuera al mes; en 220 cajeros, equivale a tener unos 3 apagados todo el tiempo.</p><p>El problema está en la segunda decisión. «Encendido y en línea» es fácil de medir y dice poco. Un cajero puede estar encendido y, sin embargo, no servirle a quien está enfrente:</p><ul><li>sin billetes de 10: quien quiera 10 o 30 no puede sacarlos con casetes de 20 y 50;</li><li>sin papel: el que necesita el recibo se va;</li><li>con el depósito fuera: la panadería no puede depositar;</li><li>solo consulta: la máquina está «en servicio» y no entrega efectivo.</li></ul><p>Ese es el patrón del capítulo: <b>disponible no es encendido</b>. Un cajero sirve si puede hacer lo que el cliente vino a hacer. La medida <b>que ve el cliente</b> reparte el tiempo por función: qué parte de las intenciones de quienes llegaron se pudo cumplir. El sábado a las 22:58, el 147 volvió a entregar efectivo <b>sin el C2</b>, con los casetes de 10 (C1), de 20 (C3) y de 50 (C4): para casi cualquier monto, el cliente no notó nada. Con dos fallas a la vez, como sin el C1 y sin el C3, la historia sería otra.</p></div><div class="lab" id="08-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>¿Disponible de verdad?</h3></div><p class="hint">Apaga piezas del cajero y ajusta a qué viene la gente. Antes de comparar, apuesta qué porcentaje de las visitas podrá cumplirse. Compara esa cifra con la disponibilidad que el cajero reporta por estar encendido y conectado.</p><style>
+[id="08-lab-2"] .ca08b-l{display:inline-flex;gap:4px;align-items:center;margin:3px 12px 3px 0;font-size:.9rem}
+[id="08-lab-2"] fieldset{border:1px solid var(--line);border-radius:8px;margin:8px 0;padding:8px}
+[id="08-lab-2"] legend{font:700 .85rem var(--f-display)}
+[id="08-lab-2"] .ca08b-b{height:16px;background:var(--paper);border:1px solid var(--line);border-radius:5px;overflow:hidden}
+[id="08-lab-2"] .ca08b-b i{display:block;height:100%;background:var(--accent)}
+</style>
+<fieldset><legend>Qué está fallando</legend>
+<label class="ca08b-l"><input type="checkbox" id="ca08b-10"> casete de 10 vacío</label>
+<label class="ca08b-l"><input type="checkbox" id="ca08b-20"> casetes de 20 vacíos</label>
+<label class="ca08b-l"><input type="checkbox" id="ca08b-50"> casete de 50 vacío</label>
+<label class="ca08b-l"><input type="checkbox" id="ca08b-pap"> sin papel</label>
+<label class="ca08b-l"><input type="checkbox" id="ca08b-dep"> depósito fuera</label>
+<label class="ca08b-l"><input type="checkbox" id="ca08b-red"> sin conexión</label></fieldset>
+<div class="ctls">
+<div class="ctl"><label for="ca08b-r">Vienen a retirar</label><output id="ca08b-ro"></output><input type="range" id="ca08b-r" min="0" max="100" step="5" value="70"></div>
+<div class="ctl"><label for="ca08b-d">De los demás, vienen a depositar</label><output id="ca08b-do"></output><input type="range" id="ca08b-d" min="0" max="100" step="5" value="50"></div>
+<div class="ctl"><label for="ca08b-x">Quienes se van si no hay recibo</label><output id="ca08b-xo"></output><input type="range" id="ca08b-x" min="0" max="100" step="5" value="20"></div>
+<div class="ctl"><label for="ca08b-a">Tu apuesta: visitas que se podrán cumplir</label><output id="ca08b-ao"></output><input type="range" id="ca08b-a" min="0" max="100" step="5" value="100"></div>
+</div>
+<div class="btns"><button type="button" class="primary" id="ca08b-v">Comparar</button></div>
+<div class="readout texto" id="ca08b-o" aria-live="polite"></div></div><figure class="fig fig-comparacion" id="08-diagrama-3"><div class="lienzo"><svg viewBox="0 0 640 300" role="img" aria-label="Línea de tiempo del fin de semana del cajero 147: fuera de servicio el sábado de 22:46 a 22:58 y el domingo de 09:05 a 09:30; casete C2 fuera de 22:46 del sábado a 09:30 del domingo; cerrado por horario de 23:00 a 07:00.">
+<defs><marker id="ca08-3-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="ca08-3-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="ca08-3-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="ca08-3-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="ca08-3-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="ca08-3-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="ca08-3-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="ca08-3-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="320" y="20" text-anchor="middle" class="t t-b" style="font-size:13px">Sábado 22:00 a domingo 10:00</text>
+<line x1="150" y1="42" x2="150" y2="220" class="ln ln-d"/>
+<text x="150" y="238" text-anchor="middle" class="t t-m" style="font-size:11px">22:00</text>
+<line x1="189" y1="42" x2="189" y2="220" class="ln ln-d"/>
+<text x="189" y="238" text-anchor="middle" class="t t-m" style="font-size:11px">23:00</text>
+<line x1="502" y1="42" x2="502" y2="220" class="ln ln-d"/>
+<text x="502" y="238" text-anchor="middle" class="t t-m" style="font-size:11px">07:00</text>
+<line x1="600" y1="42" x2="600" y2="220" class="ln ln-d"/>
+<text x="600" y="252" text-anchor="middle" class="t t-m" style="font-size:11px">09:30</text>
+<line x1="620" y1="42" x2="620" y2="220" class="ln ln-d"/>
+<text x="620" y="238" text-anchor="middle" class="t t-m" style="font-size:11px">10:00</text>
+<text x="140" y="75" text-anchor="end" class="t t-b" style="font-size:12px">Cerrado (horario)</text>
+<text x="140" y="125" text-anchor="end" class="t t-b" style="font-size:12px">Cajero fuera</text>
+<text x="140" y="175" text-anchor="end" class="t t-b" style="font-size:12px">Pieza: C2</text>
+<rect x="189.2" y="58" width="313.3" height="26" rx="4" class="c-fis"/>
+<text x="346" y="76" text-anchor="middle" class="t" style="font-size:11.5px">no cuenta en contra</text>
+<rect x="180.0" y="108" width="7.8" height="26" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:2"/>
+<text x="196" y="125" text-anchor="start" class="t" style="font-size:11.5px">22:46–22:58: 12 min</text>
+<rect x="583.7" y="108" width="16.3" height="26" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:2"/>
+<text x="578" y="119" text-anchor="end" class="t" style="font-size:11.5px">09:05–09:30</text>
+<text x="578" y="133" text-anchor="end" class="t" style="font-size:11.5px">25 min</text>
+<rect x="180.0" y="158" width="420.0" height="26" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:2"/>
+<text x="392" y="176" text-anchor="middle" class="t" style="font-size:11.5px">faltó el C2; sirve con C1, C3 y C4</text>
+<text x="320" y="272" text-anchor="middle" class="t t-b" style="font-size:12px">Disponibilidad del fin de semana: 1 883 de 1 920 min = 98,1 %</text>
+<text x="320" y="291" text-anchor="middle" class="t t-m" style="font-size:11.5px">Aparte: 127 min degradado sin el C2, que no restan</text>
+</svg></div><figcaption><b>El fin de semana del 147, visto de dos maneras.</b> Arriba, lo que el cajero reporta como fuera de servicio. Debajo, qué pieza faltó. El C2 estuvo fuera desde el sábado 22:46 hasta el domingo 09:30, pero, salvo en los dos tramos fuera de servicio, el cajero siguió entregando efectivo con los otros casetes.</figcaption></figure><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Calcula dos disponibilidades a partir de un registro de estados</h3></div><p>En la carpeta <code>cajeros-automaticos</code> del <a href="01-el-mapa-del-cajero.html">cap. 1</a>, con el entorno activado, lee un registro de estados de un día y compara la disponibilidad que reporta el cajero con la que ve un cliente que viene a depositar o a retirar con recibo.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>cd $HOME\cajeros-automaticos</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\Activate.ps1</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/cajeros-automaticos</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Guarda este programa como <code>ca08_disponibilidad.py</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">from datetime import datetime</span>
+<span class="ln"></span>
+<span class="ln">ABRE, CIERRA = "07:00", "23:00"</span>
+<span class="ln"># (hora, pieza, estado): 0 falla, 1 vuelve</span>
+<span class="ln">registro = [("09:10", "papel", 0), ("11:40", "deposito", 0), ("12:05", "papel", 1),</span>
+<span class="ln">            ("15:00", "conexion", 0), ("15:12", "conexion", 1), ("16:30", "deposito", 1)]</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def minutos(h):</span>
+<span class="ln">    t = datetime.strptime(h, "%H:%M")</span>
+<span class="ln">    return t.hour * 60 + t.minute</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">estado = {"papel": 1, "deposito": 1, "conexion": 1, "dispensador": 1}</span>
+<span class="ln">reporta = vive = 0</span>
+<span class="ln">ahora, total = minutos(ABRE), minutos(CIERRA) - minutos(ABRE)</span>
+<span class="ln">for hora, pieza, valor in registro + [(CIERRA, "conexion", 1)]:</span>
+<span class="ln">    tramo = minutos(hora) - ahora</span>
+<span class="ln">    encendido = estado["conexion"]</span>
+<span class="ln">    reporta += tramo * encendido</span>
+<span class="ln">    vive += tramo * (encendido and estado["papel"] and estado["deposito"]</span>
+<span class="ln">                     and estado["dispensador"])</span>
+<span class="ln">    estado[pieza], ahora = valor, minutos(hora)</span>
+<span class="ln"></span>
+<span class="ln">for nombre, m in [("Reporta (encendido y en línea)", reporta), ("Vive el cliente", vive)]:</span>
+<span class="ln">    print(f"{nombre:32} {100 * m / total:5.1f} %  ({total - m} min fuera)")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 26 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python ca08_disponibilidad.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Cambia la línea de «vive» para que solo exija la conexión (como un cliente que solo quiere retirar sin recibo).</span></li><li><span>Añade al registro una falla del dispensador, en orden de hora, por ejemplo <code>("18:00", "dispensador", 0)</code> y <code>("18:45", "dispensador", 1)</code>, y cuenta los minutos.</span></li></ol><p><b>Qué observar:</b> con el mismo registro las dos cifras difieren mucho; la de «vive el cliente» depende de qué vino a hacer. Antes de comparar dos bancos o dos proveedores hay que saber cuál de las dos definiciones usan.</p></div></section>
+<section><h2>De la alerta al incidente: primer nivel a distancia, segundo nivel en sitio</h2><div class="prose"><p>Un aviso no es todavía un problema. La herramienta recibe miles de mensajes al día; <b>alerta</b> (<i>alert</i>) es el aviso que alguien debe mirar, e <b>incidente</b> (<i>incident</i>) es el problema abierto, con responsable y reloj, hasta que se cierre. Para pasar de uno a otro el monitoreo agrupa repeticiones (diez avisos de «poco papel» no son diez incidentes), ignora lo que se arregla solo y pone <b>prioridad</b> según el daño: no vale igual un atasco en una sucursal cerrada que en un centro comercial un sábado.</p><p>Después hay dos niveles de atención:</p><ul><li><b>Primer nivel</b> (<i>first level</i>), a distancia: reiniciar el dispensador o la aplicación, revisar cámaras, apartar un casete, cambiar una configuración. Lo hace el operador de turno.</li><li><b>Segundo nivel</b> (<i>second level</i>), en sitio: el técnico del fabricante, la <b>transportadora</b> (la empresa de transporte de valores que carga los casetes), el proveedor del enlace o la seguridad del lugar.</li></ul><p>El atasco del sábado siguió ese camino:</p><div class="tbl"><table><thead><tr><th>Hora</th><th>Qué pasó</th></tr></thead><tbody><tr><td>22:46:31</td><td>Ezequiel pide 140,00; la recogida del C2 se atasca al final</td></tr><tr><td>22:47</td><td>Alerta en el centro de monitoreo; Yolimar la toma</td></tr><tr><td>22:55</td><td>Yolimar reinicia el dispensador a distancia; el C2 no vuelve</td></tr><tr><td>22:58</td><td>El cajero vuelve a servicio <b>sin el C2</b></td></tr><tr><td>23:00</td><td>El vestíbulo cierra: el cajero queda fuera de servicio por horario</td></tr><tr><td>23:02</td><td>Yolimar abre el incidente <code>INC-20270710-018</code> y avisa a Metalcaja</td></tr><tr><td>Domingo 07:00</td><td>El vestíbulo abre; el 147 atiende sin el C2</td></tr><tr><td>08:15</td><td>Ezequiel llama al 0800-555-0200: reclamo <code>RCL-2027-071104</code></td></tr><tr><td>08:40</td><td><b>Gerónimo Chacín</b>, técnico de Metalcaja, llega al sitio</td></tr><tr><td>09:05</td><td>Abre la bóveda con un custodio de Custodia Blindada (control dual); el cajero queda fuera de servicio</td></tr><tr><td>09:30</td><td>El C2 vuelve a servicio</td></tr></tbody></table></div></div><figure class="fig fig-flujo" id="08-diagrama-4"><div class="lienzo"><svg viewBox="0 0 640 540" role="img" aria-label="Secuencia del incidente: el cajero avisa al monitoreo a las 22:47; reinicio remoto sin éxito a las 22:55; sigue sin el C2 a las 22:58; aviso a Metalcaja a las 23:02; el domingo Ezequiel llama a las 08:15, Gerónimo llega 08:40 y el C2 vuelve a las 09:30.">
+<defs><marker id="ca08-4-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="ca08-4-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="ca08-4-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="ca08-4-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="ca08-4-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="ca08-4-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="ca08-4-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="ca08-4-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+<rect x="20" y="8" width="120" height="46" rx="8" class="c-fis"/>
+<text x="80.0" y="27.2" text-anchor="middle" class="t t-b" style="font-size:12px">Cajero</text>
+<text x="80.0" y="43.2" text-anchor="middle" class="t" style="font-size:11px">BEJ00147</text>
+<line x1="80" y1="54" x2="80" y2="530" class="vida"/>
+<rect x="180" y="8" width="120" height="46" rx="8" class="c-red"/>
+<text x="240.0" y="27.2" text-anchor="middle" class="t t-b" style="font-size:12px">Monitoreo</text>
+<text x="240.0" y="43.2" text-anchor="middle" class="t" style="font-size:11px">Yolimar</text>
+<line x1="240" y1="54" x2="240" y2="530" class="vida"/>
+<rect x="340" y="8" width="120" height="46" rx="8" class="c-enl"/>
+<text x="400.0" y="27.2" text-anchor="middle" class="t t-b" style="font-size:12px">Metalcaja</text>
+<text x="400.0" y="43.2" text-anchor="middle" class="t" style="font-size:11px">Gerónimo</text>
+<line x1="400" y1="54" x2="400" y2="530" class="vida"/>
+<rect x="500" y="8" width="120" height="46" rx="8" class="c-apl"/>
+<text x="560.0" y="27.2" text-anchor="middle" class="t t-b" style="font-size:12px">Cliente</text>
+<text x="560.0" y="43.2" text-anchor="middle" class="t" style="font-size:11px">Ezequiel</text>
+<line x1="560" y1="54" x2="560" y2="530" class="vida"/>
+<path d="M557 96 L84 96" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#ca08-4-apl)"/>
+<text x="320.0" y="89" text-anchor="middle" class="t" style="font-size:11.5px">22:46 pide 140,00</text>
+<path d="M83 140 L236 140" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#ca08-4-red)"/>
+<text x="160.0" y="133" text-anchor="middle" class="t" style="font-size:11.5px">22:47 alerta</text>
+<path d="M237 188 L84 188" style="fill:none;stroke:var(--c-red);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca08-4-red)"/>
+<text x="160.0" y="181" text-anchor="middle" class="t" style="font-size:11.5px">22:55 reinicio</text>
+<path d="M83 232 L236 232" style="fill:none;stroke:var(--c-fis);stroke-width:1.8" marker-end="url(#ca08-4-fis)"/>
+<text x="160.0" y="225" text-anchor="middle" class="t" style="font-size:11.5px">22:58 sin C2</text>
+<path d="M243 280 L396 280" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#ca08-4-red)"/>
+<text x="320.0" y="273" text-anchor="middle" class="t" style="font-size:11.5px">23:02 incidente</text>
+<line x1="10" y1="306" x2="630" y2="306" class="ln ln-d"/>
+<text x="560" y="322" text-anchor="middle" class="t t-m" style="font-size:11px">domingo</text>
+<path d="M557 364 L244 364" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#ca08-4-apl)"/>
+<text x="400.0" y="357" text-anchor="middle" class="t" style="font-size:11.5px">08:15 reclamo (0800)</text>
+<rect x="340" y="388" width="120" height="40" rx="8" class="c-enl"/>
+<text x="400.0" y="412.2" text-anchor="middle" class="t t-b" style="font-size:12px">08:40 en sitio</text>
+<rect x="240" y="444" width="320" height="40" rx="8" class="caja"/>
+<text x="400.0" y="468.2" text-anchor="middle" class="t t-b" style="font-size:12px">09:05 bóveda con custodio (control dual)</text>
+<path d="M397 510 L84 510" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#ca08-4-enl)"/>
+<text x="240.0" y="503" text-anchor="middle" class="t" style="font-size:11.5px">09:30 el C2 vuelve</text>
+</svg></div><figcaption><b>El atasco del sábado, paso a paso.</b> Cajero, centro de monitoreo, técnico y cliente, cada uno en su columna. Lo que ocurre a distancia se hace en minutos; lo que exige abrir la bóveda espera al técnico y a la transportadora.</figcaption></figure><div class="prose"><p>Gerónimo encontró un billete roto atascado en la recogida del C2, lo sacó y lo dejó en el C5, que quedó <b>sellado sin contar</b>: contar es cosa de la transportadora, no del técnico. El técnico tampoco abre la bóveda solo: el <b>control dual</b> (<i>dual control</i>) exige dos personas, de dos organizaciones, para que nadie pueda tocar el efectivo sin testigo. El cuadre del lunes resuelve el dinero de Ezequiel (<a href="12-reclamos-y-fraude.html">cap. 12</a>).</p></div><figure class="fig fig-flujo" id="08-diagrama-5"><div class="lienzo"><svg viewBox="0 0 640 340" role="img" aria-label="Estados de un incidente: aviso, alerta, incidente abierto, primer nivel a distancia, segundo nivel en sitio, verificación y cerrado; si la verificación falla vuelve a la cola.">
+<defs><marker id="ca08-5-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="ca08-5-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="ca08-5-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="ca08-5-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="ca08-5-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="ca08-5-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="ca08-5-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="ca08-5-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+<rect x="10" y="20" width="150" height="50" rx="8" class="c-fis"/>
+<text x="85.0" y="41.2" text-anchor="middle" class="t t-b" style="font-size:12px">Aviso</text>
+<text x="85.0" y="57.2" text-anchor="middle" class="t" style="font-size:11px">del cajero</text>
+<rect x="245" y="20" width="150" height="50" rx="8" class="c-red"/>
+<text x="320.0" y="41.2" text-anchor="middle" class="t t-b" style="font-size:12px">Alerta</text>
+<text x="320.0" y="57.2" text-anchor="middle" class="t" style="font-size:11px">alguien debe mirar</text>
+<rect x="480" y="20" width="150" height="50" rx="8" class="c-enl"/>
+<text x="555.0" y="41.2" text-anchor="middle" class="t t-b" style="font-size:12px">Se cierra solo</text>
+<text x="555.0" y="57.2" text-anchor="middle" class="t" style="font-size:11px">o es repetido</text>
+<rect x="245" y="110" width="150" height="50" rx="8" class="c-apl"/>
+<text x="320.0" y="131.2" text-anchor="middle" class="t t-b" style="font-size:12px">Incidente</text>
+<text x="320.0" y="147.2" text-anchor="middle" class="t" style="font-size:11px">responsable y reloj</text>
+<rect x="60" y="205" width="150" height="50" rx="8" class="c-tra"/>
+<text x="135.0" y="226.2" text-anchor="middle" class="t t-b" style="font-size:12px">1.º nivel</text>
+<text x="135.0" y="242.2" text-anchor="middle" class="t" style="font-size:11px">a distancia</text>
+<rect x="430" y="205" width="150" height="50" rx="8" class="c-enl"/>
+<text x="505.0" y="226.2" text-anchor="middle" class="t t-b" style="font-size:12px">2.º nivel</text>
+<text x="505.0" y="242.2" text-anchor="middle" class="t" style="font-size:11px">en sitio</text>
+<rect x="245" y="280" width="150" height="50" rx="8" class="caja"/>
+<text x="320.0" y="301.2" text-anchor="middle" class="t t-b" style="font-size:12px">Verificar</text>
+<text x="320.0" y="317.2" text-anchor="middle" class="t" style="font-size:11px">volvió la función</text>
+<path d="M160 45 L243 45" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#ca08-5-g)"/>
+<path d="M395 45 L478 45" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#ca08-5-g)"/>
+<path d="M320 70 L320 108" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#ca08-5-g)"/>
+<path d="M245 140 L140 140 L140 203" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#ca08-5-tra)"/>
+<path d="M395 140 L505 140 L505 203" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#ca08-5-enl)"/>
+<path d="M210 230 L428 230" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#ca08-5-warm)"/>
+<text x="320" y="222" text-anchor="middle" class="t t-m" style="font-size:11px">no resolvió</text>
+<path d="M135 255 L135 305 L243 305" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#ca08-5-tra)"/>
+<path d="M505 255 L505 305 L397 305" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#ca08-5-enl)"/>
+<path d="M245 290 L225 290 L225 175 L300 175 L300 162" style="fill:none;stroke:var(--warm);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#ca08-5-warm)"/>
+<text x="218" y="275" text-anchor="end" class="t t-m" style="font-size:11px">no: a la cola</text>
+<text x="630" y="334" text-anchor="end" class="t t-m" style="font-size:11px">sí: cerrado</text>
+</svg></div><figcaption><b>El ciclo de un incidente.</b> Un aviso puede cerrarse solo, resolverse a distancia o pasar al segundo nivel. Ningún incidente se cierra sin comprobar que la función volvió; si no volvió, regresa a la cola.</figcaption></figure><div class="prose"><p>Ahora te toca estar en el turno.</p></div><div class="lab" id="08-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Torre de control</h3></div><p class="hint">Un fin de semana simulado en el parque. Elige qué alerta atiendes y qué haces con ella: reiniciar a distancia, enviar técnico, pedir a la transportadora, avisar a seguridad o dejarlo programado. Cada decisión consume tiempo y cada cajero caído acumula clientes sin atender.</p><style>
+[id="08-lab-1"] .ca08a-cola{display:grid;gap:8px}
+[id="08-lab-1"] .ca08a-a{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--paper);display:grid;gap:6px}
+[id="08-lab-1"] .ca08a-a b{font-family:var(--f-display)}
+[id="08-lab-1"] .ca08a-btns{display:flex;flex-wrap:wrap;gap:6px}
+[id="08-lab-1"] .ca08a-btns button{font-size:.78rem;padding:5px 8px}
+[id="08-lab-1"] table{font-size:.82rem;width:100%}
+</style>
+<p class="hint">Atiendes una alerta a la vez. Un reinicio a distancia o un aviso toma 10 minutos; el técnico llega en unas 2 horas (de 07:00 a 22:00; de noche, desde las 07:00); la transportadora de emergencia, en 6 horas. Los «clientes por hora» son los que se quedan sin atender mientras dure la falla (de 07:00 a 23:00, con el vestíbulo abierto).</p>
+<div class="readout texto" id="ca08a-r" aria-live="polite"></div>
+<div class="ca08a-cola" id="ca08a-c"></div>
+<div class="btns"><button type="button" id="ca08a-rei">Empezar de nuevo</button></div>
+<div class="readout texto" id="ca08a-f" aria-live="polite"></div></div></section>
+<section><h2>Acuerdos de servicio con el fabricante, el técnico y la transportadora</h2><div class="prose"><p>El banco no arregla casi nada con sus manos. Su disponibilidad depende de terceros, y se la pide por escrito en un <b>acuerdo de nivel de servicio</b> (<b>SLA</b>, <i>Service Level Agreement</i>): qué se promete, cómo se mide y qué pasa si no se cumple. En el caso:</p><div class="tbl"><table><thead><tr><th>Con quién</th><th>Qué promete</th><th>Cómo se mide</th></tr></thead><tbody><tr><td><b>Metalcaja</b> (fabricante y mantenimiento)</td><td>Técnico en sitio en <b>4 horas</b>, de 07:00 a 22:00; fuera de ese horario el plazo corre desde las 07:00</td><td>Desde que se abre el incidente hasta que el técnico llega</td></tr><tr><td><b>Custodia Blindada</b> (transportadora)</td><td>Carga los <b>lunes y jueves a las 08:00</b> y atiende emergencias en <b>6 horas</b></td><td>Cumplimiento de la ventana y cuadre sin errores</td></tr><tr><td><b>Centro de monitoreo</b> (interno)</td><td>Reconocer una alerta en 5 minutos y decidir su primer paso en 15</td><td>Marcas de tiempo de la herramienta</td></tr></tbody></table></div><p>El incidente del sábado se abrió a las 23:02, fuera del horario de Metalcaja: su reloj empezó el domingo a las 07:00 y vencía a las 11:00. Gerónimo llegó a las 08:40, a tiempo. Cumplir el plazo no es lo mismo que resolver: el SLA de <b>llegada</b> no dice cuándo queda reparado, y la <b>disponibilidad</b> que ve el cliente sí.</p><p>Un buen acuerdo además dice <b>quién para el reloj</b> (si el local está cerrado y nadie abre la puerta, ¿cuenta?), qué se hace con las repeticiones (un cajero que falla tres veces por lo mismo no está arreglado) y qué penalidad o revisión se aplica. Medir con datos propios, y no solo con los del proveedor, evita discusiones.</p></div></section>
+<section><h2>El tablero del parque: los indicadores que mira la gerencia</h2><div class="prose"><p><b>Eleonora Urbina</b>, gerenta del canal de cajeros, no mira alertas. Mira el <b>tablero</b> (<i>dashboard</i>): pocas cifras, por semana o por mes, que dicen si el parque está sano. Estas son las que suelen acompañar a la disponibilidad:</p><div class="tbl"><table><thead><tr><th>Indicador</th><th>En inglés</th><th>Qué contesta</th></tr></thead><tbody><tr><td>Disponibilidad</td><td><i>availability</i></td><td>¿qué parte del tiempo sirvió?</td></tr><tr><td>Tiempo medio entre fallas</td><td><b>MTBF</b> (<i>Mean Time Between Failures</i>)</td><td>¿cada cuánto se rompe?</td></tr><tr><td>Tiempo medio de reparación</td><td><b>MTTR</b> (<i>Mean Time To Repair</i>)</td><td>¿cuánto tarda en volver?</td></tr><tr><td>Resueltos a distancia</td><td><i>remote resolution rate</i></td><td>¿cuántos no necesitaron visita?</td></tr><tr><td>Cumplimiento del SLA</td><td><i>SLA compliance</i></td><td>¿cumplieron los proveedores?</td></tr><tr><td>Tiempo sin efectivo</td><td><i>cash-out time</i></td><td>¿cuánto se quedó sin billetes?</td></tr></tbody></table></div><p>Para la semana del 5 al 11 de julio, con datos simulados, el parque dio <b>98,1 %</b>, debajo de la meta de 98,5 %. La cifra sola no dice qué hacer; partida sí:</p></div><figure class="fig fig-comparacion" id="08-diagrama-6"><div class="lienzo"><svg viewBox="0 0 640 370" role="img" aria-label="Tablero simulado de la semana: parque 98,1 por ciento contra meta 98,5; Metalcaja 98,8 y Cofre Digital 97,6. Del tiempo fuera: dispensador 34, sin efectivo 27, conexión 17, lector 9, otros 13 por ciento.">
+<defs><marker id="ca08-6-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="ca08-6-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="ca08-6-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="ca08-6-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="ca08-6-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="ca08-6-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="ca08-6-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="ca08-6-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="320" y="20" text-anchor="middle" class="t t-b" style="font-size:13px">Disponibilidad de la semana del 5 al 11 de julio (simulada)</text>
+<text x="150" y="63" text-anchor="end" class="t t-b" style="font-size:12px">Parque (220)</text>
+<rect x="160" y="45" width="294" height="28" rx="4" class="c-apl"/>
+<text x="462" y="64" text-anchor="start" class="t" style="font-size:12px">98,1 %</text>
+<text x="150" y="103" text-anchor="end" class="t t-b" style="font-size:12px">Metalcaja (88)</text>
+<rect x="160" y="85" width="392" height="28" rx="4" class="c-enl"/>
+<text x="560" y="104" text-anchor="start" class="t" style="font-size:12px">98,8 %</text>
+<text x="150" y="143" text-anchor="end" class="t t-b" style="font-size:12px">Cofre Digital (132)</text>
+<rect x="160" y="125" width="224" height="28" rx="4" class="c-fis"/>
+<text x="392" y="144" text-anchor="start" class="t" style="font-size:12px">97,6 %</text>
+<line x1="510" y1="36" x2="510" y2="160" style="stroke:var(--warm);stroke-width:2;stroke-dasharray:6 4"/>
+<text x="510" y="176" text-anchor="middle" class="t t-m" style="font-size:11px">meta 98,5 %</text>
+<text x="160" y="176" text-anchor="start" class="t t-m" style="font-size:10.5px">eje desde 96 %</text>
+<text x="320" y="208" text-anchor="middle" class="t t-b" style="font-size:13px">En qué se fue el tiempo fuera de servicio</text>
+<text x="150" y="236" text-anchor="end" class="t" style="font-size:12px">Dispensador</text>
+<rect x="160" y="222" width="374" height="20" rx="4" class="c-red"/>
+<text x="542" y="237" text-anchor="start" class="t" style="font-size:12px">34 %</text>
+<text x="150" y="264" text-anchor="end" class="t" style="font-size:12px">Sin efectivo</text>
+<rect x="160" y="250" width="297" height="20" rx="4" class="c-red"/>
+<text x="465" y="265" text-anchor="start" class="t" style="font-size:12px">27 %</text>
+<text x="150" y="292" text-anchor="end" class="t" style="font-size:12px">Conexión</text>
+<rect x="160" y="278" width="187" height="20" rx="4" class="c-red"/>
+<text x="355" y="293" text-anchor="start" class="t" style="font-size:12px">17 %</text>
+<text x="150" y="320" text-anchor="end" class="t" style="font-size:12px">Lector</text>
+<rect x="160" y="306" width="99" height="20" rx="4" class="c-red"/>
+<text x="267" y="321" text-anchor="start" class="t" style="font-size:12px">9 %</text>
+<text x="150" y="348" text-anchor="end" class="t" style="font-size:12px">Otros</text>
+<rect x="160" y="334" width="143" height="20" rx="4" class="c-red"/>
+<text x="311" y="349" text-anchor="start" class="t" style="font-size:12px">13 %</text>
+</svg></div><figcaption><b>El tablero de una semana (datos simulados).</b> Arriba, disponibilidad por fabricante contra la meta. Abajo, en qué se fue el tiempo fuera de servicio: el dispensador y la falta de efectivo pesan más que la conexión o el lector.</figcaption></figure><div class="prose"><p>Los 88 cajeros Metalcaja dieron 98,8 % y los 132 Cofre Digital, 97,6 %, con dispensadores más viejos. Eleonora ya tiene una pregunta de negocio: ¿cuántas décimas se ganan cambiando dispensadores y cuántas pronosticando mejor el efectivo (<a href="09-abastecimiento-de-efectivo.html">cap. 9</a>)? Los mismos datos que sirven para operar sirven para decidir en qué gastar.</p><p>Dos cuidados antes de celebrar un número. Un promedio del parque esconde los extremos: un 98 % puede ser unos 216 cajeros perfectos y 4 muertos toda la semana. Y un indicador que se premia se manipula: si el equipo apaga las alarmas para no abrir incidentes, la disponibilidad sube y el cliente no nota nada bueno.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Escribe las reglas de la primera respuesta</h3></div><p>En la carpeta <code>cajeros-automaticos</code> del <a href="01-el-mapa-del-cajero.html">cap. 1</a>, con el entorno activado, clasifica una tanda de avisos en prioridad y nivel.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>cd $HOME\cajeros-automaticos</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\Activate.ps1</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/cajeros-automaticos</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Guarda este programa como <code>ca08_alertas.py</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">import json</span>
+<span class="ln"></span>
+<span class="ln">AVISOS = """</span>
+<span class="ln">{"cajero": "BEJ00061", "dispositivo": "impresora", "estado": "low", "trafico": 30}</span>
+<span class="ln">{"cajero": "BEJ00147", "dispositivo": "dispensador", "estado": "hardwareError", "trafico": 40}</span>
+<span class="ln">{"cajero": "BEJ00022", "dispositivo": "conexion", "estado": "respaldo", "trafico": 20}</span>
+<span class="ln">{"cajero": "BEJ00170", "dispositivo": "puerta", "estado": "fraudAttempt", "trafico": 10}</span>
+<span class="ln">{"cajero": "BEJ00134", "dispositivo": "aplicacion", "estado": "offline", "trafico": 25}</span>
+<span class="ln">{"cajero": "BEJ00204", "dispositivo": "dispensador", "estado": "empty", "trafico": 15}</span>
+<span class="ln">""".strip().splitlines()</span>
+<span class="ln"></span>
+<span class="ln">REGLAS = {  # estado: (nivel, peso)</span>
+<span class="ln">    "fraudAttempt": ("seguridad", 100), "hardwareError": ("remoto y, si no, técnico", 10),</span>
+<span class="ln">    "offline": ("remoto", 8), "empty": ("transportadora", 6),</span>
+<span class="ln">    "respaldo": ("proveedor del enlace", 2), "low": ("programar visita", 1)}</span>
+<span class="ln"></span>
+<span class="ln">cola = []</span>
+<span class="ln">for linea in AVISOS:</span>
+<span class="ln">    a = json.loads(linea)</span>
+<span class="ln">    nivel, peso = REGLAS[a["estado"]]</span>
+<span class="ln">    cola.append((peso * a["trafico"], a["cajero"], a["estado"], nivel))</span>
+<span class="ln"></span>
+<span class="ln">for puntos, cajero, estado, nivel in sorted(cola, reverse=True):</span>
+<span class="ln">    print(f"{puntos:5}  {cajero}  {estado:14} -&gt; {nivel}")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 24 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python ca08_alertas.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Baja el peso de <code>fraudAttempt</code> a <code>5</code> y mira en qué lugar queda la puerta abierta.</span></li><li><span>Triplica el tráfico del <code>BEJ00204</code> y observa si cambia el orden.</span></li></ol><p><b>Qué observar:</b> la prioridad sale del daño (peso) por la gente que afecta (tráfico). Sin una regla especial para seguridad, un ataque en un cajero tranquilo quedaría detrás de un atasco en uno concurrido: por eso conviene atenderlas por fuera de la suma.</p></div><div class="caso"><b>Un caso real</b><p>En un banco mediano de la región, el tablero mostraba una disponibilidad alta y aun así llegaban quejas de «el cajero no daba billetes chicos». El sistema contaba como disponible cualquier cajero en línea. Al medir por función, los casetes de 10 vacíos en días de pago aparecieron como la causa principal. No hubo que comprar máquinas: se cambió la proporción de billetes en la carga y se avisó con un umbral más alto.</p></div><div class="ml"><b>En la práctica</b><p>Si atiendes reclamos y alguien dice «el cajero estaba encendido, pero no me dio», no descartes el caso porque «figura en línea». Pide hora y cajero: el registro muestra qué dispositivo falló. Si trabajas en operaciones, anota para cada incidente la hora de la alerta, del primer intento, de la llegada y de la recuperación: sin esas cuatro marcas no se puede discutir un SLA.</p></div><div class="prose"><p><b>Lo que te llevas:</b> disponible no es encendido: un cajero sirve si puede hacer lo que el cliente vino a hacer, y el monitoreo tiene que medir eso.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Cómo se entera el centro de un cajero sin energía?</summary><p>Por el silencio: faltan las respuestas al latido y el <i>host</i> levanta la alerta.</p></details><details><summary>¿Por qué el atasco de Ezequiel no genera un reverso automático?</summary><p>Porque el conteo es incierto: el cajero no sabe si entregó los billetes, así que la operación queda en duda para el cuadre.</p></details><details><summary>¿Cuánto tiempo programado tiene el 147 en un fin de semana y cuánto estuvo fuera?</summary><p>1 920 minutos, con 37 fuera de servicio (12 el sábado y 25 el domingo, con la bóveda abierta): 98,1 %. Los 127 minutos sin el C2 se informan aparte.</p></details><details><summary>¿Cuál es la diferencia entre alerta e incidente?</summary><p>La alerta es un aviso que alguien debe mirar; el incidente es un problema abierto con responsable y reloj hasta cerrarse.</p></details><details><summary>¿Por qué Gerónimo no abrió la bóveda solo?</summary><p>Por el control dual: hace falta otra persona, en este caso un custodio de Custodia Blindada.</p></details><details><summary>¿Por qué un 98 % de parque puede ocultar un problema grave?</summary><p>Porque el promedio puede esconder cajeros muertos toda la semana entre muchos perfectos.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es un <b>SNMP</b> y para qué se usa en el monitoreo de equipos?<small>Pista: busca «SNMP network management protocol».</small></li><li>¿Qué diferencia hay entre <b>SLA</b>, <b>SLO</b> y <b>SLI</b>?<small>Pista: lee sobre <i>service level objectives</i> en el libro de SRE de Google.</small></li><li>¿Qué es la <b>fatiga de alertas</b> y cómo se reduce?<small>Pista: busca «alert fatigue monitoring».</small></li><li>¿Qué es el mantenimiento <b>predictivo</b> en un cajero?<small>Pista: busca «predictive maintenance ATM».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://www.cencenelec.eu/media/CEN-CENELEC/AreasOfWork/CEN%20sectors/Digital%20Society/CWA%20Download%20Area/XFS/CWA17852/cwa17852_2024-03-release_2025.pdf" target="_blank" rel="noopener">CEN: especificación XFS4IoT, CWA 17852 (PDF, inglés) <small>norma</small></a><a class="vid" href="https://www.cencenelec.eu/areas-of-work/xfs_cwa16926_351_release" target="_blank" rel="noopener">CEN: XFS 3.x, CWA 16926 (inglés) <small>norma</small></a><a class="vid" href="https://sre.google/sre-book/monitoring-distributed-systems/" target="_blank" rel="noopener">Google, libro SRE: monitoreo de sistemas distribuidos (inglés) <small>lectura</small></a><a class="vid" href="https://sre.google/sre-book/embracing-risk/" target="_blank" rel="noopener">Google, libro SRE: aceptar el riesgo y medir la disponibilidad (inglés) <small>lectura</small></a><a class="vid" href="https://www.atmmarketplace.com/articles/rethinking-atm-availability-as-a-measure-of-success-2" target="_blank" rel="noopener">ATM Marketplace: repensar la disponibilidad como medida de éxito (inglés) <small>artículo</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  // monto pedido : peso de la demanda (suma 100)
+  const DEM=[[10,4],[20,10],[30,6],[40,10],[50,12],[60,14],[80,8],[100,20],[200,12],[300,4]];
+  const pct=v=>v.toFixed(1).replace('.',',')+' %';
+  function se_puede(m,den){
+    // ¿se arma el monto con las denominaciones disponibles en 40 billetes o menos?
+    const min=Array(m/10+1).fill(1e9);min[0]=0;
+    for(let i=1;i<=m/10;i++)den.forEach(d=>{if(d/10<=i)min[i]=Math.min(min[i],min[i-d/10]+1);});
+    return min[m/10]<=40;
+  }
+  function limpia(){$('#ca08b-o').innerHTML='<span>Ajusta el cajero, pon tu apuesta y pulsa «Comparar».</span>';}
+  function valores(){['r','d','x','a'].forEach(k=>$('#ca08b-'+k+'o').textContent=$('#ca08b-'+k).value+' %');}
+  $('#ca08b-v').addEventListener('click',()=>{
+    const off=$('#ca08b-red').checked;
+    const den=[10,20,50].filter(d=>!$('#ca08b-'+d).checked);
+    const retiro=+$('#ca08b-r').value/100,dep=(1-retiro)*+$('#ca08b-d').value/100,consulta=1-retiro-dep;
+    const posibles=DEM.filter(([m])=>den.length&&se_puede(m,den)).reduce((s,[,p])=>s+p,0)/100;
+    const recibo=$('#ca08b-pap').checked?1-+$('#ca08b-x').value/100:1;
+    const vive=off?0:recibo*(retiro*posibles+dep*($('#ca08b-dep').checked?0:1)+consulta)*100;
+    const rep=off?0:100;
+    const imposibles=DEM.filter(([m])=>!den.length||!se_puede(m,den)).map(([m])=>m);
+    const a=+$('#ca08b-a').value;
+    $('#ca08b-o').innerHTML='<span>Reporta (encendido y en línea): '+pct(rep)+'</span><div class="ca08b-b"><i style="width:'+rep+'%"></i></div><span>Cumple lo que la gente vino a hacer: '+pct(vive)+'</span><div class="ca08b-b"><i style="width:'+vive+'%"></i></div><span class="'+(rep-vive>1?'warn':'ok')+'">Diferencia: '+(rep-vive).toFixed(1).replace('.',',')+' puntos.</span><span>'+(off?'Sin conexión no se autoriza nada.':imposibles.length?'Montos que ya no se pueden entregar: '+imposibles.join(', ')+'.':'Todos los montos se pueden entregar.')+'</span><span>Apostaste '+a+' %'+(Math.abs(a-vive)<=5?': acertaste.':'.')+'</span>';
+  });
+  const root=document.getElementById('08-lab-2');
+  root.addEventListener('input',()=>{valores();limpia();});
+  root.addEventListener('change',()=>{limpia();});
+  valores();limpia();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  // t: minutos desde el sábado 00:00
+  const H=60,D=24*H;
+  const A=[
+    {id:'a',t:14*H,c:'BEJ00061',d:'Impresora con poco papel',w:0,ok:'prog',why:'El cajero sigue sirviendo: basta con reponer en la próxima visita programada.'},
+    {id:'b',t:14*H,c:'BEJ00134',d:'Pantalla en blanco, la aplicación no responde',w:25,ok:'rem',why:'Un reinicio a distancia la recupera.'},
+    {id:'c',t:14*H,c:'BEJ00204',d:'Casete de 20 vacío; los demás casetes tienen billetes',w:8,ok:'cit',why:'Solo la transportadora puede cargar; los otros casetes permiten seguir entregando.'},
+    {id:'d',t:22*H+47,c:'BEJ00022',d:'La fibra cayó; trabaja por datos móviles',w:0,ok:'prog',why:'Sigue atendiendo; se avisa al proveedor y se programa la revisión.'},
+    {id:'e',t:22*H+47,c:'BEJ00147',d:'Atasco en la recogida del C2, conteo incierto',w:12,ok:'tec',why:'Un reinicio permite seguir sin el C2, pero sacar el billete atascado exige técnico y control dual.'},
+    {id:'f',t:22*H+50,c:'BEJ00170',d:'Puerta superior abierta fuera de horario',w:0,ok:'seg',why:'Es una alerta de seguridad: primero se avisa a quien puede ir a ver.'},
+    {id:'g',t:D+9*H+30,c:'BEJ00110',d:'Lector atascado con una tarjeta retenida dentro',w:35,ok:'tec',why:'Una pieza atorada solo se libera en sitio.'},
+    {id:'h',t:D+9*H+30,c:'BEJ00052',d:'La aplicación quedó congelada tras una actualización',w:20,ok:'rem',why:'Un reinicio a distancia la recupera.'}];
+  const ACC={rem:'Reiniciar a distancia',tec:'Enviar técnico',cit:'Pedir a la transportadora',seg:'Avisar a seguridad',prog:'Programar y dejar en servicio'};
+  const FIN=D+23*H;
+  let reloj,est,log,visitas;
+  const hora=m=>(m>=D?'dom ':'sáb ')+String(Math.floor((m%D)/H)).padStart(2,'0')+':'+String(m%H).padStart(2,'0');
+  const llegaTec=m=>{let x=m;const h=x%D;if(h<7*H)x=x-h+7*H;else if(h>=22*H)x=x-h+D+7*H;return x+120;};
+  // minutos con el vestíbulo abierto (07:00 a 23:00) entre dos instantes
+  const abiertos=(x,y)=>[0,D,2*D].reduce((s,d)=>s+Math.max(0,Math.min(y,d+23*H)-Math.max(x,d+7*H)),0);
+  const perdidos=(a,hasta)=>(a.antes||0)+a.w*abiertos(a.desde||a.t,hasta)/H;
+  function reinicia(){reloj=14*H;est={};log=[];visitas=0;pinta();}
+  function pendientes(){return A.filter(a=>a.t<=reloj&&!(a.id in est));}
+  function avanza(){if(!pendientes().length){const n=A.filter(a=>!(a.id in est)).sort((x,y)=>x.t-y.t)[0];if(n&&n.t>reloj)reloj=n.t;}}
+  function actua(a,k){
+    const ahora=reloj;reloj+=10;
+    let msg;
+    if(a.id==='e'&&k==='rem'&&!a.sinc2){a.antes=perdidos(a,reloj);a.desde=reloj;a.sinc2=true;a.w=1;msg='Reinicio hecho: el C2 no volvió. El cajero atiende sin él; falta sacar el billete.';}
+    else if(k===a.ok){
+      const vuelve=k==='tec'?llegaTec(reloj):k==='cit'?reloj+360:reloj;
+      if(k==='tec'||k==='cit')visitas++;
+      est[a.id]={vuelve:(k==='prog'||k==='seg')?a.t:vuelve,ok:true};
+      msg='Bien. '+a.why+(k==='tec'||k==='cit'?' Llega el '+hora(vuelve)+'.':'');
+    }else if(k==='prog'){est[a.id]={vuelve:a.w?FIN:a.t,ok:false};msg='Quedó programado para el lunes. '+a.why;}
+    else if(k==='tec'&&a.ok==='rem'){const v=llegaTec(reloj);visitas++;est[a.id]={vuelve:v,ok:false};msg='Funcionó, pero con una visita que no hacía falta y esperando hasta el '+hora(v)+'.';}
+    else{msg='No resolvió: la alerta sigue abierta.';}
+    if(k==='tec'&&a.ok!=='tec'&&a.ok!=='rem'){visitas++;msg='El técnico no puede resolver esto: visita perdida. La alerta sigue abierta.';}
+    log.unshift(hora(ahora)+' · '+a.c+' · '+ACC[k]+': '+msg);
+    avanza();pinta();
+  }
+  function ideal(){
+    let t=14*H,tot=0;
+    A.slice().sort((x,y)=>x.t-y.t||originales[A.indexOf(y)]-originales[A.indexOf(x)]).forEach(a=>{t=Math.max(t,a.t)+10;
+      let desde=a.t,w=originales[A.indexOf(a)];
+      if(a.id==='e'){tot+=w*abiertos(desde,t)/H;desde=t;w=1;t+=10;}
+      const v=a.ok==='tec'?llegaTec(t):a.ok==='cit'?t+360:t;
+      if(a.ok!=='prog'&&a.ok!=='seg')tot+=w*abiertos(desde,v)/H;});
+    return tot;
+  }
+  function pinta(){
+    const p=pendientes();
+    const total=A.reduce((s,a)=>{const hasta=a.id in est?est[a.id].vuelve:Math.min(reloj,FIN);return s+perdidos(a,hasta);},0);
+    $('#ca08a-r').innerHTML='<span class="big">Reloj: '+hora(reloj)+'</span><span>Clientes sin atender hasta ahora (y ya comprometidos): '+Math.round(total)+' · visitas pedidas: '+visitas+'</span>'+(log[0]?'<span>'+log[0]+'</span>':'<span>Elige una alerta y qué hacer con ella.</span>');
+    const c=$('#ca08a-c');c.innerHTML='';
+    p.forEach(a=>{
+      const d=document.createElement('div');d.className='ca08a-a';
+      d.innerHTML='<div><b>'+a.c+'</b> · '+hora(a.t)+' · '+(a.sinc2?'C2 apartado, falta técnico':a.d)+' · '+a.w+' clientes por hora</div><div class="ca08a-btns"></div>';
+      Object.keys(ACC).forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent=ACC[k];b.addEventListener('click',()=>actua(a,k));d.lastChild.appendChild(b);});
+      c.appendChild(d);
+    });
+    const fin=A.every(a=>a.id in est);
+    $('#ca08a-f').innerHTML=fin?'<span class="big">Fin del turno</span><span>Clientes sin atender: '+Math.round(total)+'. Sin errores y atendiendo primero lo que más gente afecta habrían sido '+Math.round(ideal())+'.</span><div class="tbl"><table><thead><tr><th>Cajero</th><th>Acción indicada</th><th>Tu resultado</th></tr></thead><tbody>'+A.map(a=>'<tr><td>'+a.c+'</td><td>'+ACC[a.ok]+'</td><td>'+(est[a.id].ok?'bien':'con costo')+'</td></tr>').join('')+'</tbody></table></div>':'<span>Quedan alertas por atender. El resumen aparece al final.</span>';
+  }
+  const originales=A.map(a=>a.w);
+  $('#ca08a-rei').addEventListener('click',()=>{A.forEach((a,i)=>{a.w=originales[i];a.sinc2=false;a.antes=0;a.desde=0;});reinicia();});
+  reinicia();
+})();
+</script>
+</body>
+</html>
